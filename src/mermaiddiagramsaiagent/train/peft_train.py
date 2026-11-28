@@ -10,6 +10,7 @@ in float16 and the LoRA weights are trained in float32 with mixed precision.
 
 import argparse
 import json
+import math
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -39,6 +40,12 @@ def encode(tokenizer: Any, messages: list[dict[str, str]], max_length: int) -> d
 def token_ids(encoded: Any) -> list[int]:
     """`apply_chat_template` returns a list of ids in older transformers and a dict-like encoding in newer ones."""
     return list(encoded["input_ids"] if hasattr(encoded, "keys") else encoded)
+
+
+def warmup_steps(examples: int, batch_size: int, grad_accum: int, epochs: int, ratio: float) -> int:
+    """Warmup as a number of optimizer steps: newer transformers have no `warmup_ratio` (lora-smoke)."""
+    total = math.ceil(examples / (batch_size * grad_accum)) * epochs
+    return max(1, round(total * ratio))
 
 
 def main() -> None:
@@ -90,7 +97,8 @@ def main() -> None:
         learning_rate=training["lr"],
         per_device_train_batch_size=training["batch_size"],
         gradient_accumulation_steps=training["grad_accum"],
-        warmup_ratio=training["warmup_ratio"],
+        warmup_steps=warmup_steps(len(dataset), training["batch_size"], training["grad_accum"], training["epochs"],
+                                  training["warmup_ratio"]),
         lr_scheduler_type="cosine",
         weight_decay=0.0,
         fp16=True,
@@ -101,7 +109,6 @@ def main() -> None:
         seed=training.get("seed", 0),
         data_seed=training.get("seed", 0),
         remove_unused_columns=False,
-        group_by_length=False,
         dataloader_num_workers=2,
     )
     trainer = Trainer(model=model, args=arguments, train_dataset=dataset, data_collator=collate)
