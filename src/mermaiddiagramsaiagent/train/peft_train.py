@@ -5,7 +5,8 @@
 Runs with the Python of the GPU machine (on Kaggle the system Python, whose torch matches the GPU), not in the
 project environment: torch, transformers and peft are not project dependencies, so that the rest of the project
 installs without them. Loss on the assistant tokens only. T4 GPUs have no bfloat16, so the base model is loaded
-in float16 and the LoRA weights are trained in float32 with mixed precision.
+in float16 and the LoRA weights are trained in float32 with mixed precision. With several GPUs (Kaggle T4 x2) the
+layers are split between them: on one T4 the 4B model ran out of memory at the first step (lora-smoke version 2).
 """
 
 import argparse
@@ -48,6 +49,21 @@ def warmup_steps(examples: int, batch_size: int, grad_accum: int, epochs: int, r
     return max(1, round(total * ratio))
 
 
+def device_map(gpus: int) -> str | dict[str, int]:
+    return "auto" if gpus > 1 else {"": 0}
+
+
+def max_memory(gpus: int) -> dict[int | str, str] | None:
+    """Split the layers evenly over several GPUs, leaving room on each for activations and the logits."""
+    return {**{gpu: "5GiB" for gpu in range(gpus)}, "cpu": "0GiB"} if gpus > 1 else None
+
+
+def memory(torch: Any) -> dict[str, float]:
+    """GiB allocated and peak per GPU."""
+    return {f"cuda:{i}": [round(torch.cuda.memory_allocated(i) / 2**30, 2), round(torch.cuda.max_memory_allocated(i) / 2**30, 2)]
+            for i in range(torch.cuda.device_count())}
+
+
 def main() -> None:
     import torch
     from peft import LoraConfig, get_peft_model
@@ -67,7 +83,12 @@ def main() -> None:
     dataset = [example for example in examples if example is not None]
     print(f"{len(dataset)} training examples, {too_long} longer than {training['max_length']} tokens left out", flush=True)
 
-    model = AutoModelForCausalLM.from_pretrained(config["base_model"], dtype=torch.float16, device_map={"": 0})
+    model = AutoModelForCausalLM.from_pretrained(
+        config["base_model"], dtype=torch.float16, device_map=device_map(torch.cuda.device_count()),
+        max_memory=max_memory(torch.cuda.device_count()),
+    )
+    print("devices:", sorted(set(getattr(model, "hf_device_map", {"": 0}).values()), key=str), "| memory after load:",
+          memory(torch), flush=True)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
     model = get_peft_model(
@@ -118,6 +139,7 @@ def main() -> None:
         "too_long": too_long,
         "train_runtime_s": round(result.metrics.get("train_runtime", 0)),
         "train_loss": result.metrics.get("train_loss"),
+        "gpu_memory_gib_allocated_peak": memory(torch),
         "log": trainer.state.log_history,
     }
     (args.out / "training.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

@@ -70,6 +70,8 @@ def main() -> None:
         clock = time.perf_counter()
         setup_training(args.system_python, work)
         timings["setup_training_s"] = round(time.perf_counter() - clock)
+        for model in (config["ollama_base"], EMBEDDING_MODEL):  # free the GPU memory Ollama holds (lora-smoke v2: OOM)
+            subprocess.run(["ollama", "stop", model], check=False)
         clock = time.perf_counter()
         checkpoints_dir = work / "checkpoints"
         system_run(args.system_python, "mermaiddiagramsaiagent.train.peft_train", "--config", str(args.config),
@@ -131,7 +133,7 @@ def setup_training(python: str, work: Path) -> None:
 
 def system_run(python: str, module: str, *arguments: str) -> None:
     """Run a module of this package with the system Python (the clone's `src` on its path)."""
-    env = {**os.environ, "PYTHONPATH": str(Path("src").resolve())}
+    env = {**os.environ, "PYTHONPATH": str(Path("src").resolve()), "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"}
     print("$", python, "-m", module, *arguments, flush=True)
     subprocess.run([python, "-m", module, *arguments], check=True, env=env)
 

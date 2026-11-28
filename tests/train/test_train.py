@@ -2,7 +2,7 @@ import pytest
 
 from mermaiddiagramsaiagent.kaggle_finetune import checkpoints
 from mermaiddiagramsaiagent.train.data import near_duplicates, prepare, take, to_chat
-from mermaiddiagramsaiagent.train.peft_train import IGNORE, encode, token_ids, warmup_steps
+from mermaiddiagramsaiagent.train.peft_train import IGNORE, device_map, encode, max_memory, token_ids, warmup_steps
 
 
 def record(record_id: str, description: str, mermaid: str = "", diagram_type: str = "flowchart") -> dict:
@@ -99,3 +99,8 @@ def test_checkpoints_are_in_training_order(tmp_path):
 def test_warmup_steps():
     assert warmup_steps(1000, 1, 4, 3, 0.03) == 22  # 250 steps per epoch, 750 in total
     assert warmup_steps(16, 1, 4, 2, 0.03) == 1
+
+
+def test_layers_are_split_over_two_gpus():
+    assert device_map(1) == {"": 0} and max_memory(1) is None
+    assert device_map(2) == "auto" and max_memory(2) == {0: "5GiB", 1: "5GiB", "cpu": "0GiB"}
