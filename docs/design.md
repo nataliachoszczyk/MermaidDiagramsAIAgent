@@ -142,19 +142,42 @@ Rejected: `Celiadraw/text-to-mermaid` (LLM-generated, contains diagrams that do 
 
 ## 3. Synthesis pipeline (train/val)
 
-Generator: a local open model (~30B) whose license allows training on its outputs. **[OPEN]** model choice.
+Generator: a local open model (~30B) whose license allows training on its outputs, served by Ollama (never the
+Kaggle Model Proxy). **[OPEN]** model choice; proposed `qwen3:30b-a3b-instruct-2507-q4_K_M` (Apache-2.0).
 
-1. **Topics:** grid of domain × scenario × complexity parameters (node count range, decisions, loop yes/no,
-   parallel paths yes/no, diagram type).
-2. **Diagram:** generator writes Mermaid with Polish labels matching the parameters.
-3. **Filters (all must pass):** renders with `mmdc`; parser succeeds (§4.2); node and decision counts within the
-   requested range; no empty labels; every node connected; not a duplicate.
-4. **Description:** generator writes a Polish description of the finished diagram in a randomly chosen style
-   (formal, casual, chaotic, bullet points, short, long).
-5. **Coverage check:** each node label must have a description sentence with embedding cosine similarity ≥ τ_cov,
-   otherwise drop. **[OPEN]** τ_cov = 0.6.
+Implemented in `synth/` (`uv run synthesize`, prompts `prompts/synth_*.txt`); not run on a real model yet.
 
-Every generated record keeps the generator model name and the generation parameters in `notes`.
+1. **Specification** (`synth/spec.py`), drawn from the record index and the seed only (a longer run starts with
+   the same records; val uses another seed): type (flowchart 60 %, sequenceDiagram 35 %, out-of-scope text 5 %),
+   domain (35 Polish domains), difficulty (easy 20 %, medium 50 %, hard 30 %) and the description style.
+   - flowchart: easy 4–6 nodes, no decision; medium 7–12 nodes, 1–2 decisions, return to an earlier step 30 %;
+     hard 13–20 nodes, 3–4 decisions, return 50 %. Start and Koniec are counted.
+   - sequenceDiagram: easy 2–3 participants, 4–8 messages, no block; medium 3–4 participants, 9–14 messages,
+     1 block (a `loop` in 30 %); hard 3–5 participants, 15–22 messages, 2–3 blocks (one is a `loop` in 50 %).
+   - The ranges are chosen so that the difficulty rules of §2.3 give back the requested difficulty.
+2. **Diagram:** the generator invents a concrete process of the domain (a title and the Mermaid code with Polish
+   labels). The last 30 processes of the same domain are listed in the request so that it picks another one.
+3. **Filters (all must pass):** the type matches; parses without warnings; the golden reference checks of §2.3
+   (every decision has two branches, labelled edges only leave decisions, every step leads somewhere, exactly one
+   start and one end); node, decision, participant, message and block counts as requested; a return to an
+   earlier step exactly when requested; every node reachable from Start; no empty labels, no `end` id, no
+   subgraphs; every participant takes part; not the same title or diagram as an earlier record; renders with
+   `mmdc`.
+4. **Description:** the generator describes the finished diagram in the style of the specification. The styles
+   are the three golden styles (§2.2.1), so that training matches the test set: `structured`, `natural`, `brief`.
+   Plain prose, no lists, no mention of Mermaid (the golden rules).
+5. **Coverage check:** every node label (Start, Koniec, Tak, Nie left out) or every participant and message text
+   must appear verbatim or have a description sentence with bge-m3 cosine similarity ≥ τ_cov. **[OPEN]**
+   τ_cov = 0.6.
+6. **Out-of-scope texts** (5 %): 2–6 Polish sentences about the domain that describe no process (an opinion, a
+   definition, a review, ...); `expected_mermaid` is `BRAK_PROCESU`, so that training keeps the refusal.
+
+A failed diagram, description or text is asked again twice with the problems named; then the record is skipped
+and written with its problems to `<out stem>_rejected.jsonl`. Generation uses temperature 0.7 for variety and a
+seed per record. Every record keeps the generator model, the prompt hashes and the specification in `notes`,
+and two fields outside §2.2: `domain` and `process` (the title).
+
+Not done yet: deduplication against the golden set (§2.1), the Kaggle job, a trial run that a human reads.
 
 ## 4. Evaluation
 

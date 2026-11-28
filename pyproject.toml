@@ -22,6 +22,7 @@ build-pilot = "mermaiddiagramsaiagent.data.pilot:main"
 describe = "mermaiddiagramsaiagent.data.describe:main"
 build-golden = "mermaiddiagramsaiagent.data.golden:main"
 evaluate = "mermaiddiagramsaiagent.eval.run:main"
+synthesize = "mermaiddiagramsaiagent.synth.generate:main"
 kaggle-eval = "mermaiddiagramsaiagent.kaggle_eval:main"
 
 [build-system]
