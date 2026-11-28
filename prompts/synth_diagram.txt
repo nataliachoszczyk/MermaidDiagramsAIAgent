@@ -12,7 +12,8 @@ Flowchart rules:
 
 Sequence diagram rules:
 - Header `sequenceDiagram`. Declare every participant first: `participant K as Klient` (or `actor` for a person). Every participant sends or receives at least one message.
-- One message per line: `K->>S: Złóż zamówienie`; replies with `-->>`. Message texts are short and in Polish, without quotation marks.
+- Participants are people, teams or systems that act (Klient, Księgowy, System płatności), never documents or things (not Faktura, not Zamówienie).
+- One message per line: `K->>S: Złóż zamówienie`; replies with `-->>`. Message texts are short and in Polish, without quotation marks: a request in the imperative (`Sprawdź dostępność`) or a noun phrase for a reply (`Potwierdzenie płatności`), never the past tense.
 - Conditions use `alt <condition> ... else <condition> ... end` or `opt <condition> ... end`, repetition uses `loop <what repeats> ... end`; each counts as one block. Blocks are not nested. No notes, no `autonumber`, no `activate`.
 - Names of products, protocols and systems may stay as they are (API, SMS, BLIK); everything else in Polish.
 

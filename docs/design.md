@@ -164,15 +164,19 @@ Implemented in `synth/` (`uv run synthesize`, prompts `prompts/synth_*.txt`; on 
    decision has exactly two branches labelled Tak and Nie; labelled edges only leave decisions; every step leads
    somewhere; every node reachable from Start; the counts inside the ranges; a required return or `loop` present;
    no empty labels, no `end` id, no subgraphs; every participant takes part; the golden reference checks of §2.3;
-   not the same title or diagram as an earlier record; renders with `mmdc`. The problems name the nodes.
+   not the same title or diagram as an earlier record; renders with `mmdc`. The problems name the nodes. One
+   common slip is repaired without asking the generator: `C --Tak| --> D` becomes `C -->|Tak| D`.
 4. **Description:** the generator describes the finished diagram in the style and voice of the specification.
    The styles are the three golden styles (§2.2.1), so that training matches the test set. The request lists the
-   texts the description must mention. Plain prose, no lists, no mention of Mermaid (the golden rules), and no
-   condition words (`jeśli`, `gdy`, `w przeciwnym razie`, ...) when the diagram has no decision or `alt` / `opt`
-   block: a description with an invented branch would teach the model to drop branches.
+   texts the description must mention. Plain prose, no lists, no mention of Mermaid (the golden rules). The
+   description must state as many conditions as the diagram has (decisions, `alt` / `opt` blocks), counted by
+   condition words (`jeśli`, `gdy`, `czy`, `w przeciwnym razie`, ...), and say that steps repeat when the diagram
+   has a return or a `loop` (`ponownie`, `wraca`, `dopóki`, ...); a diagram without conditions must not get
+   `jeśli`, `w przeciwnym razie`, ... An invented branch would teach the model to drop branches, a lost one to
+   draw a condition as a plain step. In sequence diagrams the voice is a participant or the third person.
 5. **Coverage check:** every node label (Start, Koniec, Tak, Nie left out) or every participant and message text
-   must appear verbatim, or with every word in some inflected form (the first four letters of each word of three
-   or more letters), or have a description sentence with bge-m3 cosine similarity ≥ τ_cov. **[OPEN]**
+   must appear verbatim, or with every word in some inflected form (the first three letters of each word of three
+   or more letters), or have a description sentence or clause with bge-m3 cosine similarity ≥ τ_cov. **[OPEN]**
    τ_cov = 0.6.
 6. **Out-of-scope texts** (5 %): 2–6 Polish sentences about the domain that describe no process (an opinion, a
    definition, a review, ...); `expected_mermaid` is `BRAK_PROCESU`, so that training keeps the refusal.
@@ -188,6 +192,12 @@ Trial 1 (job `synth-trial`, 2026-11-28, exact counts, a new diagram on every ret
 19 s per planned record; 5 flowcharts rejected only for a return that was not requested, 5 sequence descriptions
 for missing labels; 2 kept easy descriptions invented a condition. The ranges, repairs and checks above are the
 answer to it.
+
+Trial 2 on the CPU (job `synth-trial-cpu`, the code above without the last changes): 8 of 10 kept, 223 s
+per planned record on 4 CPU cores. Rejected: a flowchart with `--Tak| -->` four times (now repaired), a
+description that wrote `zgłaszam` for `Zgłoś` (now three-letter stems and clauses). Of the 22 diagram records of
+both trials the condition check rejects the 5 that were wrong when read: 2 invented conditions, 1 lost `opt`,
+2 repetitions not told.
 
 Not done yet: deduplication against the golden set (§2.1), a human read of a trial sample.
 

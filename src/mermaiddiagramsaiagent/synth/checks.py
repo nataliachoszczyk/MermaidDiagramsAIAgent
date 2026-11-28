@@ -24,8 +24,23 @@ SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?;:])\s+|\n+")
 BRANCH_WORDS = {"tak", "nie"}  # edge labels of decisions: every description has them, nothing to check
 MARKERS = {"start", "koniec"}  # not mentioned in descriptions on purpose (prompts/synth_describe.txt)
 WORD_RE = re.compile(r"\w+")
-STEM_LENGTH = 4
-CONDITION_RE = re.compile(r"\b(?:jeśli|jeżeli|gdyby|o ile|chyba że|w przeciwnym razie|w razie|gdy)\b", re.IGNORECASE)
+STEM_LENGTH = 3  # "zgłoś" ~ "zgłaszam": Polish alternations change the fourth letter
+CONDITION_RE = re.compile(
+    r"\b(?:jeśli|jeżeli|gdyby|gdy|kiedy|o ile|chyba że|w przeciwnym razie|w razie|czy|zależnie od|w zależności od)\b",
+    re.IGNORECASE,
+)
+# Words that only state a condition; "czy", "gdy" and "kiedy" also occur in plain steps ("sprawdzam, czy ...",
+# "kiedy to zrobię, ..."), so they count for a diagram with conditions but do not reject one without them.
+INVENTED_RE = re.compile(r"\b(?:jeśli|jeżeli|gdyby|o ile|chyba że|w przeciwnym razie|w razie)\b", re.IGNORECASE)
+REPEAT_RE = re.compile(
+    r"\b(?:ponown\w*|wraca\w*|wróc\w*|powr\w*|powtarz\w*|powtórz\w*|dopóki|aż|znowu|jeszcze raz|z powrotem|"
+    r"co \d+|wielokrotn\w*|kolejn\w*|każd\w*|cykliczn\w*|w pętli)\b",
+    re.IGNORECASE,
+)
+CONDITION_BLOCK_RE = re.compile(r"^\s*(?:alt|opt|break|critical)\b", re.MULTILINE)
+CLAUSE_SPLIT_RE = re.compile(r",\s+|\s+[–—-]\s+")
+# Common slips of the generator that are safe to repair without asking it: `C --Tak| --> D`, `C -- |Tak| --> D`.
+BRANCH_SLIP_RE = re.compile(r"--\s*\|?\s*(Tak|Nie)\s*\|\s*-->")
 
 
 # --- the diagram ------------------------------------------------------------------------------------
@@ -173,7 +188,16 @@ def labels_to_cover(code: str) -> list[str]:
 
 
 def sentences(description: str) -> list[str]:
-    return [part.strip() for part in SENTENCE_SPLIT_RE.split(description) if part.strip()]
+    """Sentences and their clauses: a `brief` description is often one long sentence joined with commas, and a
+    short label compared with the whole of it gets a low similarity."""
+    parts = [part.strip() for part in SENTENCE_SPLIT_RE.split(description) if part.strip()]
+    clauses = [c.strip() for part in parts for c in CLAUSE_SPLIT_RE.split(part) if c.strip() and c.strip() != part]
+    return list(dict.fromkeys(parts + clauses))
+
+
+def fix_slips(code: str) -> str:
+    """Repair the branch label slips of BRANCH_SLIP_RE; everything else is left to the checks."""
+    return BRANCH_SLIP_RE.sub(r"-->|\1|", code)
 
 
 def stems(text: str) -> set[str]:
@@ -208,15 +232,29 @@ def coverage_problems(scores: dict[str, float], threshold: float) -> list[str]:
     return [f"the description does not mention: {'; '.join(missing)}"] if missing else []
 
 
-def invented_condition_problems(code: str, description: str) -> list[str]:
-    """A diagram without decisions or alt / opt blocks must not get a description with conditions: the trained
-    model would learn to drop branches."""
+def branch_counts(code: str) -> tuple[int, bool]:
+    """(number of conditions, has a repetition): decisions and returns of a flowchart, alt / opt blocks and
+    loop blocks of a sequence diagram."""
     if diagram_type(code) == "flowchart":
-        branches = any(node.shape == "rhombus" for node in parse_flowchart(code).nodes.values())
-    else:
-        branches = bool(re.search(r"^\s*(?:alt|opt|break|critical)\b", code, re.MULTILINE))
-    if not branches and (found := CONDITION_RE.search(description)):
-        return [f"the diagram has no conditions, but the description has one ({found.group(0)!r}); describe only what the diagram shows"]
+        chart = parse_flowchart(code)
+        return sum(node.shape == "rhombus" for node in chart.nodes.values()), has_cycle(chart)
+    return len(CONDITION_BLOCK_RE.findall(code)), bool(LOOP_BLOCK_RE.search(code))
+
+
+def condition_problems(code: str, description: str) -> list[str]:
+    """The description has as many conditions as the diagram: none invented (the trained model would learn to
+    drop branches), none lost (it would learn to draw a branch as a plain step), and repetitions are told."""
+    conditions, repeats = branch_counts(code)
+    found = CONDITION_RE.findall(description)
+    if not conditions and (invented := INVENTED_RE.search(description)):
+        return [f"the diagram has no conditions, but the description has one ({invented.group(0)!r}); describe only what the diagram shows"]
+    if len(found) < conditions:
+        return [
+            f"the diagram has {conditions} conditions but the description states only {len(found)} "
+            "(with words such as jeśli, gdy, czy, w przeciwnym razie); say for every condition what happens in each case"
+        ]
+    if repeats and not REPEAT_RE.search(description):
+        return ["the diagram repeats steps, but the description does not say so (ponownie, wraca, powtarza, dopóki, ...)"]
     return []
 
 

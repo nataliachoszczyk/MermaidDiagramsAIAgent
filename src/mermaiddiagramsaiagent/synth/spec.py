@@ -72,6 +72,12 @@ VOICES = (
     "tryb rozkazujący, jak instrukcja dla nowej osoby (sprawdź, wyślij)",
     "trzecia osoba: opis tego, co robi pracownik, klient lub system",
 )
+# In a sequence diagram the speaker can only be one of the participants, or nobody.
+SEQUENCE_VOICES = (
+    "pierwsza osoba: mówi pierwszy uczestnik diagramu (ja wysyłam ...), pozostałych nazywa",
+    "pierwsza osoba liczby mnogiej: mówi zespół, który jest jednym z uczestników (my wysyłamy ...)",
+    "trzecia osoba: każdy uczestnik nazwany, kto komu co wysyła",
+)
 
 
 @dataclass(frozen=True)
@@ -136,7 +142,8 @@ def make_spec(index: int, seed: int, split: str) -> Spec:
     if diagram_type == "none":
         return Spec(record_id, "none", None, domain, None, refusal_kind=rng.choice(REFUSAL_KINDS))
     difficulty = weighted(rng, DIFFICULTY_WEIGHTS)
-    style, voice = rng.choice(STYLES), rng.choice(VOICES)
+    style = rng.choice(STYLES)
+    voice = rng.choice(VOICES if diagram_type == "flowchart" else SEQUENCE_VOICES)
     loop = rng.random() < LOOP_SHARE[difficulty]
     sizes = FLOWCHART_SIZES if diagram_type == "flowchart" else SEQUENCE_SIZES
     return Spec(record_id, diagram_type, difficulty, domain, style, voice, loop=loop, **sizes[difficulty])

@@ -6,9 +6,11 @@ import pytest
 from mermaiddiagramsaiagent.synth.checks import (
     coverage,
     coverage_problems,
-    invented_condition_problems,
+    condition_problems,
     diagram_problems,
+    fix_slips,
     has_cycle,
+    sentences,
     labels_to_cover,
     normalized_diagram,
     text_problems,
@@ -155,12 +157,29 @@ def test_coverage_accepts_inflected_words():
     assert scores["Zapisz dane przesyłki"] == 1.0
 
 
-def test_invented_condition_is_rejected_only_without_branches():
+def test_invented_condition_is_rejected():
     linear = "flowchart TD\n    A([Start]) --> B[Sprawdź paczkomat]\n    B --> Z([Koniec])"
-    assert invented_condition_problems(linear, "Sprawdzam paczkomat.") == []
-    assert invented_condition_problems(linear, "Jeśli paczkomat jest wolny, sprawdzam go.")
-    assert invented_condition_problems(FLOW, "Jeśli dane są kompletne, rejestruję.") == []
-    assert invented_condition_problems(SEQ, "Jeśli płatność przyjęta, ...") == []
+    assert condition_problems(linear, "Sprawdzam, czy paczkomat działa.") == []  # "czy" alone is a plain step
+    assert condition_problems(linear, "Jeśli paczkomat jest wolny, sprawdzam go.")
+
+
+def test_lost_condition_and_repetition_are_rejected():
+    assert condition_problems(FLOW, "Jeśli dane są kompletne, rejestruję; jeśli nie, wracam.") == []
+    assert "states only 0" in condition_problems(FLOW, "Przyjmuję, rejestruję i wysyłam.")[0]
+    assert "repeats steps" in condition_problems(FLOW, "Jeśli dane są kompletne, rejestruję.")[0]
+    assert condition_problems(SEQ, "Jeśli płatność przyjęta, sklep potwierdza.") == []
+    assert condition_problems(SEQ, "Sklep pobiera opłatę i potwierdza.")
+
+
+def test_fix_slips_repairs_branch_labels():
+    assert fix_slips("    C --Tak| --> D\n    C -- |Nie| --> B") == "    C -->|Tak| D\n    C -->|Nie| B"
+    assert fix_slips(FLOW) == FLOW
+
+
+def test_coverage_uses_clauses_and_short_stems():
+    one_sentence = "Ja zgłaszam potrzebę wdrożenia, menadżer przygotowuje środowisko, system odpowiada."
+    assert coverage(["Zgłoś potrzebę wdrożenia"], one_sentence, fake_embed)["Zgłoś potrzebę wdrożenia"] == 1.0
+    assert "menadżer przygotowuje środowisko" in sentences(one_sentence)
 
 
 def test_text_problems():

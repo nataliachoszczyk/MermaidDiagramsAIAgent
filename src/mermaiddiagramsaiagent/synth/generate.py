@@ -36,7 +36,8 @@ from mermaiddiagramsaiagent.synth.checks import (
     coverage,
     coverage_problems,
     diagram_problems,
-    invented_condition_problems,
+    fix_slips,
+    condition_problems,
     labels_to_cover,
     normalized_diagram,
     text_problems,
@@ -264,7 +265,7 @@ def checked_diagram(
     used = {title.lower() for title in used_titles}
 
     def check(answer: str) -> tuple[tuple[str, str] | None, list[str]]:
-        title, code = tag(answer, "title"), tag(answer, "mermaid")
+        title, code = tag(answer, "title"), fix_slips(tag(answer, "mermaid"))
         if not title or not code:
             return None, ["the answer must have a <title> block and a <mermaid> block"]
         problems = diagram_problems(code, spec)
@@ -287,7 +288,7 @@ def checked_description(
 
     def check(answer: str) -> tuple[str | None, list[str]]:
         description = tag(answer, "description")
-        problems = text_problems(description) or invented_condition_problems(code, description)
+        problems = text_problems(description) or condition_problems(code, description)
         if not problems:
             scores.clear()
             scores.update(coverage(labels, description, embed))
