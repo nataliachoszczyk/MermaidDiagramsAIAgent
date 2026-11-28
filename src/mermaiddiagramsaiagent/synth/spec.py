@@ -72,11 +72,13 @@ VOICES = (
     "tryb rozkazujący, jak instrukcja dla nowej osoby (sprawdź, wyślij)",
     "trzecia osoba: opis tego, co robi pracownik, klient lub system",
 )
-# In a sequence diagram the speaker can only be one of the participants, or nobody.
+# In a sequence diagram the description is in the third person: told by "ja" or "my", it reads like the process of
+# one person and the generator redraws it as a flowchart (3 of 9 in synth-verify-trial). Three entries, as before,
+# so that the other draws of a specification stay the same.
 SEQUENCE_VOICES = (
-    "pierwsza osoba: mówi pierwszy uczestnik diagramu (ja wysyłam ...), pozostałych nazywa",
-    "pierwsza osoba liczby mnogiej: mówi zespół, który jest jednym z uczestników (my wysyłamy ...)",
     "trzecia osoba: każdy uczestnik nazwany, kto komu co wysyła",
+    "trzecia osoba, od uczestnika, który zaczyna: kto komu co wysyła i co dostaje w odpowiedzi",
+    "trzecia osoba z perspektywy systemu: który system lub osoba wysyła co do kogo",
 )
 
 

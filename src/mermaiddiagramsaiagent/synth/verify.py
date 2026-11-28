@@ -18,8 +18,8 @@ from typing import Any
 
 from mermaiddiagramsaiagent.data.jsonl import read_jsonl, write_jsonl
 
-DEFAULT_MIN_NODE_F1 = 0.85  # [OPEN]
-DEFAULT_MIN_EDGE_F1 = 0.75  # [OPEN]; for a sequence diagram an edge is a message (sender, receiver, text)
+DEFAULT_MIN_NODE_F1 = 0.7  # [OPEN]; the generator itself redraws a correct description at 0.75-0.95
+DEFAULT_MIN_EDGE_F1 = 0.5  # [OPEN]; for a sequence diagram an edge is a message (sender, receiver, text)
 
 
 def verdict(example: dict[str, Any], min_node: float, min_edge: float) -> str:

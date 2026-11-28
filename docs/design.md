@@ -173,7 +173,7 @@ Implemented in `synth/` (`uv run synthesize`, prompts `prompts/synth_*.txt`; on 
    condition words (`jeśli`, `gdy`, `czy`, `w przeciwnym razie`, ...), and say that steps repeat when the diagram
    has a return or a `loop` (`ponownie`, `wraca`, `dopóki`, ...); a diagram without conditions must not get
    `jeśli`, `w przeciwnym razie`, ... An invented branch would teach the model to drop branches, a lost one to
-   draw a condition as a plain step. In sequence diagrams the voice is a participant or the third person.
+   draw a condition as a plain step. In sequence diagrams the voice is the third person.
 5. **Coverage check:** every node label (Start, Koniec, Tak, Nie left out) or every participant and message text
    must appear verbatim, or with every word in some inflected form (the first three letters of each word of three
    or more letters), or have a description sentence or clause with bge-m3 cosine similarity ≥ τ_cov. **[OPEN]**
@@ -183,9 +183,12 @@ Implemented in `synth/` (`uv run synthesize`, prompts `prompts/synth_*.txt`; on 
 
 7. **Round trip** (`kaggle-verify`, then `filter-synth`, `synth/verify.py`): the generator draws a diagram from
    the description alone with `prompts/system.txt`, `evaluate` scores it against the reference, and a record is
-   kept only if the type matches, it renders, node F1 ≥ 0.85 and edge F1 ≥ 0.75 (an out-of-scope text: the
+   kept only if the type matches, it renders, node F1 ≥ 0.7 and edge F1 ≥ 0.5 (an out-of-scope text: the
    refusal is given). It catches what steps 3–5 cannot see, mainly sequence descriptions that swap sender and
-   receiver (synth-trial2). **[OPEN]** thresholds; they are applied to saved scores, so changing them needs no
+   receiver. On the 34 records of synth-trial2 (job synth-verify-trial): 27 kept; with 0.85 / 0.75 only 14,
+   because the generator redraws correct flowchart descriptions at node F1 0.75–0.95 (it adds its own steps).
+   3 of 9 sequence descriptions in the first person were redrawn as flowcharts; sequence voices are now in the
+   third person only (records generated before keep the first-person voices and lose more in this step). **[OPEN]** thresholds; they are applied to saved scores, so changing them needs no
    new run.
 
 A failed diagram, description or text is sent back to the generator in the same conversation with the problems
