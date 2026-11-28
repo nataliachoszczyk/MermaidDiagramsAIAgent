@@ -9,12 +9,16 @@ output folder keeps what was generated even when the session ends early. Written
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 from mermaiddiagramsaiagent.kaggle_eval import DEFAULT_EMBEDDING_MODEL, gpu_names, install_mmdc, output, run, start_ollama
+
+PARALLEL = 4
+PARALLEL_CONTEXT = 8192  # a diagram, its description and three repairs fit; 4 x 8192 = the 32k of the trial
 
 
 def parse_args() -> argparse.Namespace:
@@ -35,6 +39,9 @@ def main() -> None:
         raise SystemExit("no GPU: check the phone verification of the account and `enable_gpu` in the metadata")
 
     install_mmdc()
+    # Several records at the same time (`synthesize --workers`); each request gets PARALLEL_CONTEXT tokens.
+    os.environ["OLLAMA_NUM_PARALLEL"] = str(PARALLEL)
+    os.environ["OLLAMA_CONTEXT_LENGTH"] = str(PARALLEL_CONTEXT)
     server = start_ollama()
     try:
         for model in (args.model, args.embedding_model):
@@ -42,7 +49,8 @@ def main() -> None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         proc = subprocess.run(
             [sys.executable, "-m", "mermaiddiagramsaiagent.synth.generate", "--model", args.model]
-            + ["--out", str(args.out), "--embedding-model", args.embedding_model, *args.synthesize_args]
+            + ["--out", str(args.out), "--embedding-model", args.embedding_model, "--workers", str(PARALLEL)]
+            + args.synthesize_args
         )
         loaded = output(["ollama", "ps"])
         print(loaded, flush=True)  # the PROCESSOR column shows whether the model ran on the GPU

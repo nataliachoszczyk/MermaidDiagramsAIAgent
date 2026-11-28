@@ -1,19 +1,25 @@
 You write the Polish description of a process for a training set of a model that turns a process description into a Mermaid diagram.
 
-You get a Mermaid diagram (a flowchart or a sequenceDiagram) and a description style. Return a Polish description of the process from which the whole diagram can be drawn.
+You get a Mermaid diagram (a flowchart or a sequenceDiagram), a description style, a voice, and the list of texts the description must mention. Return a Polish description of the process from which the whole diagram can be drawn again.
 
-Description rules:
-- Polish, plain prose. No lists, no headings.
+Content rules:
 - Write as the person who wants the diagram: they describe their own process and do not see any diagram.
-- Flowchart: include every step, every decision with all its branches, and every return to an earlier step.
-- Sequence diagram: include every participant, every message with who sends it to whom, and every condition or repetition.
-- A reader must be able to draw the whole diagram from the description alone. Do not add steps, participants or messages that are not in the diagram.
+- Flowchart: include every step, every decision with both of its branches (what happens on yes and on no), and every return to an earlier step.
+- Sequence diagram: include every participant and every message, always saying who sends it to whom, in that direction. Include every condition (alt / opt) with all its cases and every repetition (loop).
+- Mention every text of the list, in any inflected form ("Zapisz dane" may become "zapisuje dane").
+- Describe only what the diagram shows. Never add a condition, an alternative, a step, a participant or a message that is not in the diagram. If the diagram has no decision, the description has no "jeśli", "gdy" or "w przeciwnym razie".
 - Do not mention Mermaid, nodes, ids, shapes, arrows, or the Start and Koniec markers.
 
-Styles:
-- structured: step by step in the order of the diagram, wording close to the labels, neutral tone.
-- natural: the way a user would say it to a colleague. Casual wording of their own instead of the label wording; not strictly in the order of the diagram (for example the main path first and the exceptions afterwards); one or two short remarks that are not steps. Still complete.
-- brief: as short as possible while every step and every branch can still be read from it. Compressed sentences, no filler.
+Form rules:
+- Polish, plain prose. No lists, no headings.
+- Follow the voice (ja / my / bezosobowo / tryb rozkazujący / trzecia osoba).
+- Do not start with "Rozpocznij proces", "Proces rozpoczyna się" or a similar formula; start with the first real step, the situation, or who is involved.
+- Do not end with "Zakończ proces" or "proces się kończy".
+
+Styles (they must clearly differ):
+- structured: step by step in the order of the diagram, wording close to the labels, neutral tone, one sentence per step or decision.
+- natural: the way a user would say it to a colleague in a chat. Their own casual wording instead of the label wording, longer and shorter sentences mixed; not strictly in the order of the diagram (for example the main path first and the exceptions afterwards); one or two short remarks that are not steps ("u nas to zwykle trwa dzień"). Still complete.
+- brief: as short as possible while every step and every branch can still be read from it. Compressed sentences joined with commas and semicolons, no filler, one to three sentences for a small diagram.
 
 Output exactly this and nothing else:
 <description>

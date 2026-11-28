@@ -4,6 +4,7 @@ The `mmdc` render is checked separately (it is slow), after these checks pass.
 """
 
 import re
+from collections import Counter
 from collections.abc import Callable
 
 import numpy as np
@@ -22,6 +23,9 @@ LOOP_BLOCK_RE = re.compile(r"^\s*loop\b", re.MULTILINE)
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?;:])\s+|\n+")
 BRANCH_WORDS = {"tak", "nie"}  # edge labels of decisions: every description has them, nothing to check
 MARKERS = {"start", "koniec"}  # not mentioned in descriptions on purpose (prompts/synth_describe.txt)
+WORD_RE = re.compile(r"\w+")
+STEM_LENGTH = 4
+CONDITION_RE = re.compile(r"\b(?:jeśli|jeżeli|gdyby|o ile|chyba że|w przeciwnym razie|w razie|gdy)\b", re.IGNORECASE)
 
 
 # --- the diagram ------------------------------------------------------------------------------------
@@ -41,28 +45,48 @@ def diagram_problems(code: str, spec: Spec) -> list[str]:
 
 
 def flowchart_problems(chart: Flowchart, spec: Spec) -> list[str]:
+    """Problems name the nodes, so that the generator can repair its diagram instead of drawing a new one."""
     problems = [f"line not understood: {warning}" for warning in chart.warnings]
-    problems += reference_problems(chart)  # the same logic checks as the golden references
     nodes = list(chart.nodes.values())
-    decisions = sum(node.shape == "rhombus" for node in nodes)
+    outgoing = Counter(edge.src for edge in chart.edges)
+    terminals = [node.id for node in nodes if node.shape == "stadium"]
+    decisions = [node.id for node in nodes if node.shape == "rhombus"]
+    if len(terminals) != 2:
+        problems.append(f"{len(terminals)} stadium nodes ({', '.join(terminals)}); use exactly one ([Start]) and one ([Koniec])")
+    if bad := [d for d in decisions if outgoing[d] != 2]:
+        problems.append(f"decisions without exactly two branches (Tak and Nie): {', '.join(bad)}")
+    if bad := sorted({e.src for e in chart.edges if e.label and e.src in chart.nodes and chart.nodes[e.src].shape != "rhombus"}):
+        problems.append(f"labelled edges leave steps that are not decisions: {', '.join(bad)}; remove the labels or make them decisions")
+    if bad := [d for d in decisions if sorted(normalize(e.label) for e in chart.edges if e.src == d) != ["nie", "tak"]]:
+        if not any("exactly two branches" in p for p in problems):
+            problems.append(f"the branches of a decision must be labelled |Tak| and |Nie|: {', '.join(bad)}")
+    if bad := [n.id for n in nodes if n.shape != "stadium" and outgoing[n.id] == 0]:
+        problems.append(f"steps that lead nowhere (add an edge to the next step or to Koniec): {', '.join(bad)}")
     low, high = spec.nodes
     if not low <= len(nodes) <= high:
         problems.append(f"{len(nodes)} nodes, expected {low} to {high} (Start and Koniec included)")
-    if decisions != spec.decisions:
-        problems.append(f"{decisions} decisions, expected exactly {spec.decisions}")
-    if has_cycle(chart) != spec.loop:
-        problems.append("a return to an earlier step was expected" if spec.loop else "unexpected return to an earlier step")
-    if any(not node.label.strip() for node in nodes):
-        problems.append("a node has an empty label")
+    low, high = spec.decisions
+    if not low <= len(decisions) <= high:
+        problems.append(f"{len(decisions)} decisions, expected {low} to {high}")
+    if spec.loop and not has_cycle(chart):
+        problems.append("a return to an earlier step is required: add a decision branch that goes back")
+    if bad := [n.id for n in nodes if not n.label.strip()]:
+        problems.append(f"nodes with an empty label: {', '.join(bad)}")
     if any(node.id.lower() == "end" for node in nodes):
         problems.append("`end` used as a node id")
     if chart.subgraphs:
         problems.append("subgraphs are not allowed")
-    if unreachable(chart):
-        problems.append(f"nodes not reachable from Start: {', '.join(sorted(unreachable(chart)))}")
+    if bad := unreachable(chart):
+        problems.append(f"nodes not reachable from Start: {', '.join(sorted(bad))}")
+    if not problems and reference_problems(chart):  # the golden reference checks, as a last safety net
+        problems += reference_problems(chart)
     if not problems and flowchart_difficulty(chart) != spec.difficulty:
         problems.append(f"difficulty is {flowchart_difficulty(chart)}, expected {spec.difficulty}")
     return problems
+
+
+def normalize(text: str) -> str:
+    return text.strip().strip('"').strip().lower()
 
 
 def start_nodes(chart: Flowchart) -> list[str]:
@@ -109,17 +133,19 @@ def sequence_problems(code: str, spec: Spec) -> list[str]:
     problems = [f"line not understood: {warning}" for warning in diagram.warnings]
     participants, messages = len(diagram.participants), len(diagram.messages)
     blocks = len(BLOCK_RE.findall(code))
-    if participants != spec.participants:
-        problems.append(f"{participants} participants, expected exactly {spec.participants}")
+    low, high = spec.participants
+    if not low <= participants <= high:
+        problems.append(f"{participants} participants, expected {low} to {high}")
     if idle := idle_participants(diagram):
-        problems.append(f"participants that send and receive nothing: {', '.join(sorted(idle))}")
+        problems.append(f"participants that send and receive nothing (remove them or add messages): {', '.join(sorted(idle))}")
     low, high = spec.messages
     if not low <= messages <= high:
         problems.append(f"{messages} messages, expected {low} to {high}")
-    if blocks != spec.blocks:
-        problems.append(f"{blocks} blocks (alt, opt, loop, ...), expected exactly {spec.blocks}")
+    low, high = spec.blocks
+    if not low <= blocks <= high:
+        problems.append(f"{blocks} blocks (alt, opt, loop, ...), expected {low} to {high}")
     if spec.loop and not LOOP_BLOCK_RE.search(code):
-        problems.append("a `loop` block was expected")
+        problems.append("a `loop` block is required")
     if any(not message.text.strip() for message in diagram.messages):
         problems.append("a message has no text")
     if not problems and sequence_difficulty(code) != spec.difficulty:
@@ -150,10 +176,22 @@ def sentences(description: str) -> list[str]:
     return [part.strip() for part in SENTENCE_SPLIT_RE.split(description) if part.strip()]
 
 
+def stems(text: str) -> set[str]:
+    """Crude Polish stems: the first STEM_LENGTH letters of every word of at least three letters."""
+    return {word[:STEM_LENGTH] for word in WORD_RE.findall(text.lower()) if len(word) >= 3}
+
+
+def mentioned_by_words(label: str, description: str) -> bool:
+    """Every word of the label appears in the description in some inflected form ("Zapisz dane" ~ "zapisuje
+    dane"); embeddings of short labels such as "Zapisano" are too unreliable on their own."""
+    wanted = stems(label)
+    return bool(wanted) and wanted <= stems(description)
+
+
 def coverage(labels: list[str], description: str, embed: Embedder) -> dict[str, float]:
-    """For every label: the highest cosine similarity to a sentence of the description (1.0 if it appears
-    verbatim, ignoring case)."""
-    scores = {label: 1.0 for label in labels if label.lower() in description.lower()}
+    """For every label: 1.0 if it appears verbatim or word by word (inflection allowed), otherwise the highest
+    cosine similarity to a sentence of the description."""
+    scores = {label: 1.0 for label in labels if label.lower() in description.lower() or mentioned_by_words(label, description)}
     rest = [label for label in labels if label not in scores]
     parts = sentences(description)
     if rest and parts:
@@ -168,6 +206,18 @@ def coverage(labels: list[str], description: str, embed: Embedder) -> dict[str, 
 def coverage_problems(scores: dict[str, float], threshold: float) -> list[str]:
     missing = [label for label, score in scores.items() if score < threshold]
     return [f"the description does not mention: {'; '.join(missing)}"] if missing else []
+
+
+def invented_condition_problems(code: str, description: str) -> list[str]:
+    """A diagram without decisions or alt / opt blocks must not get a description with conditions: the trained
+    model would learn to drop branches."""
+    if diagram_type(code) == "flowchart":
+        branches = any(node.shape == "rhombus" for node in parse_flowchart(code).nodes.values())
+    else:
+        branches = bool(re.search(r"^\s*(?:alt|opt|break|critical)\b", code, re.MULTILINE))
+    if not branches and (found := CONDITION_RE.search(description)):
+        return [f"the diagram has no conditions, but the description has one ({found.group(0)!r}); describe only what the diagram shows"]
+    return []
 
 
 def text_problems(text: str) -> list[str]:

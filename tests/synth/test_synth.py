@@ -6,6 +6,7 @@ import pytest
 from mermaiddiagramsaiagent.synth.checks import (
     coverage,
     coverage_problems,
+    invented_condition_problems,
     diagram_problems,
     has_cycle,
     labels_to_cover,
@@ -13,7 +14,7 @@ from mermaiddiagramsaiagent.synth.checks import (
     text_problems,
 )
 from mermaiddiagramsaiagent.eval.flowchart import parse_flowchart
-from mermaiddiagramsaiagent.synth.generate import diagram_request, tag
+from mermaiddiagramsaiagent.synth.generate import converse, description_request, diagram_request, tag
 from mermaiddiagramsaiagent.synth.spec import Spec, make_spec, plan_specs
 
 FLOW = """flowchart TD
@@ -24,8 +25,8 @@ FLOW = """flowchart TD
     E --> B
     D --> F[Wyślij potwierdzenie]
     F --> Z([Koniec])"""
-FLOW_SPEC = Spec("synth-train-flow-00001", "flowchart", "medium", "urząd gminy", "natural",
-                 nodes=(7, 12), decisions=1, loop=True)
+FLOW_SPEC = Spec("synth-train-flow-00001", "flowchart", "medium", "urząd gminy", "natural", "ja",
+                 nodes=(5, 12), decisions=(1, 2), loop=True)
 
 SEQ = """sequenceDiagram
     actor K as Klient
@@ -43,8 +44,8 @@ SEQ = """sequenceDiagram
     S->>K: Wyślij fakturę
     K->>S: Potwierdź odbiór
     S-->>K: Dziękujemy"""
-SEQ_SPEC = Spec("synth-train-seq-00002", "sequenceDiagram", "medium", "sklep internetowy", "brief",
-                participants=3, messages=(9, 14), blocks=1)
+SEQ_SPEC = Spec("synth-train-seq-00002", "sequenceDiagram", "medium", "sklep internetowy", "brief", "my",
+                participants=(2, 4), messages=(5, 14), blocks=(1, 1))
 
 
 # --- specifications ---------------------------------------------------------------------------------
@@ -76,19 +77,25 @@ def test_good_flowchart_passes():
 
 
 def test_flowchart_size_and_decisions_are_checked():
-    problems = diagram_problems(FLOW, replace(FLOW_SPEC, decisions=2, nodes=(9, 12)))
+    problems = diagram_problems(FLOW, replace(FLOW_SPEC, decisions=(2, 2), nodes=(9, 12)))
     assert any("7 nodes" in p for p in problems)
     assert any("1 decisions" in p for p in problems)
 
 
-def test_flowchart_loop_is_checked():
+def test_flowchart_loop_is_required_only_when_asked():
     assert has_cycle(parse_flowchart(FLOW))
-    assert any("unexpected return" in p for p in diagram_problems(FLOW, replace(FLOW_SPEC, loop=False)))
+    assert diagram_problems(FLOW, replace(FLOW_SPEC, loop=False)) == []
+    straight = FLOW.replace("    E --> B\n", "    E --> Z\n")
+    assert any("return to an earlier step is required" in p for p in diagram_problems(straight, FLOW_SPEC))
 
 
 def test_flowchart_logic_defects_are_rejected():
     one_branch = FLOW.replace("    C -->|Nie| E[Poproś o uzupełnienie]\n    E --> B\n", "")
-    assert any("fewer than two branches" in p for p in diagram_problems(one_branch, FLOW_SPEC))
+    assert any("without exactly two branches (Tak and Nie): C" in p for p in diagram_problems(one_branch, FLOW_SPEC))
+    dead_end = FLOW.replace("    E --> B\n", "")
+    assert any("lead nowhere" in p and p.endswith(": E") for p in diagram_problems(dead_end, FLOW_SPEC))
+    wrong_labels = FLOW.replace("|Nie|", "|Brak|")
+    assert any("|Tak| and |Nie|: C" in p for p in diagram_problems(wrong_labels, FLOW_SPEC))
     unreachable = FLOW + "\n    X[Zapomniany krok] --> Z"
     assert any("not reachable" in p for p in diagram_problems(unreachable, FLOW_SPEC))
 
@@ -102,7 +109,7 @@ def test_good_sequence_passes():
 
 
 def test_sequence_counts_are_checked():
-    problems = diagram_problems(SEQ, replace(SEQ_SPEC, participants=4, blocks=2, loop=True))
+    problems = diagram_problems(SEQ, replace(SEQ_SPEC, participants=(4, 5), blocks=(2, 3), loop=True))
     assert any("3 participants" in p for p in problems)
     assert any("1 blocks" in p for p in problems)
     assert any("`loop` block" in p for p in problems)
@@ -110,7 +117,7 @@ def test_sequence_counts_are_checked():
 
 def test_idle_participant_is_rejected():
     code = SEQ.replace("participant P as Płatności", "participant P as Płatności\n    participant B as Bank")
-    assert any("send and receive nothing" in p for p in diagram_problems(code, replace(SEQ_SPEC, participants=4)))
+    assert any("send and receive nothing" in p for p in diagram_problems(code, replace(SEQ_SPEC, participants=(4, 4))))
 
 
 def test_normalized_diagram_ignores_spacing_and_case():
@@ -136,11 +143,24 @@ def fake_embed(texts: list[str]) -> list[list[float]]:
 
 def test_coverage_verbatim_and_by_embedding():
     description = "Najpierw przyjmij zgłoszenie. Potem zarejestruj je w systemie."
-    scores = coverage(["Przyjmij zgłoszenie", "Zarejestruj zgłoszenie", "Wyślij potwierdzenie"], description, fake_embed)
+    scores = coverage(["Przyjmij zgłoszenie", "Zarejestruj wniosek", "Wyślij potwierdzenie"], description, fake_embed)
     assert scores["Przyjmij zgłoszenie"] == 1.0
-    assert 0 < scores["Zarejestruj zgłoszenie"] < 1
+    assert 0 < scores["Zarejestruj wniosek"] < 1
     assert scores["Wyślij potwierdzenie"] == pytest.approx(0.0, abs=1e-3)
     assert coverage_problems(scores, 0.3) == ["the description does not mention: Wyślij potwierdzenie"]
+
+
+def test_coverage_accepts_inflected_words():
+    scores = coverage(["Zapisz dane przesyłki"], "Kurier zapisuje dane tej przesyłki.", fake_embed)
+    assert scores["Zapisz dane przesyłki"] == 1.0
+
+
+def test_invented_condition_is_rejected_only_without_branches():
+    linear = "flowchart TD\n    A([Start]) --> B[Sprawdź paczkomat]\n    B --> Z([Koniec])"
+    assert invented_condition_problems(linear, "Sprawdzam paczkomat.") == []
+    assert invented_condition_problems(linear, "Jeśli paczkomat jest wolny, sprawdzam go.")
+    assert invented_condition_problems(FLOW, "Jeśli dane są kompletne, rejestruję.") == []
+    assert invented_condition_problems(SEQ, "Jeśli płatność przyjęta, ...") == []
 
 
 def test_text_problems():
@@ -155,8 +175,39 @@ def test_text_problems():
 
 def test_diagram_request_lists_parameters_and_used_titles():
     request = diagram_request(FLOW_SPEC, ["Wydanie dowodu"])
-    assert "Decisions: exactly 1" in request and "exactly one" in request and "- Wydanie dowodu" in request
-    assert "Participants: exactly 3" in diagram_request(SEQ_SPEC, [])
+    assert "Decisions: 1-2" in request and "required" in request and "- Wydanie dowodu" in request
+    assert "Participants: 2-4" in diagram_request(SEQ_SPEC, [])
+
+
+def test_description_request_lists_texts_to_mention():
+    request = description_request(FLOW_SPEC, FLOW, labels_to_cover(FLOW))
+    assert "Voice: ja" in request and "- Poproś o uzupełnienie" in request
+
+
+class FakeGenerator:
+    """Answers from a list; records the conversations it was sent."""
+
+    def __init__(self, answers):
+        self.answers, self.calls = list(answers), []
+
+    def ask(self, prompt, messages, seed):
+        self.calls.append(list(messages))
+        return self.answers.pop(0)
+
+
+def test_converse_sends_problems_back_in_the_same_conversation():
+    generator = FakeGenerator(["<t>zły</t>", "<t>dobry</t>"])
+    check = lambda answer: (tag(answer, "t"), [] if tag(answer, "t") == "dobry" else ["za zły"])
+    result, problems, _, calls = converse(generator, "x", "prośba", 0, check)
+    assert (result, problems, calls) == ("dobry", [], 2)
+    second = generator.calls[1]
+    assert [m["role"] for m in second] == ["user", "assistant", "user"] and "za zły" in second[2]["content"]
+
+
+def test_converse_gives_up_after_the_last_attempt():
+    generator = FakeGenerator(["<t>zły</t>"] * 10)
+    result, problems, answer, calls = converse(generator, "x", "prośba", 0, lambda a: (None, ["nadal źle"]))
+    assert result is None and problems == ["nadal źle"] and calls == len(generator.calls) == 4
 
 
 def test_tag():

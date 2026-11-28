@@ -64,38 +64,67 @@ REFUSAL_KINDS = (
 )
 
 
+# Who speaks in the description, drawn per record so that descriptions do not all start the same way.
+VOICES = (
+    "pierwsza osoba liczby pojedynczej (ja: sprawdzam, wysyłam)",
+    "pierwsza osoba liczby mnogiej (my w zespole: sprawdzamy, wysyłamy)",
+    "forma bezosobowa (sprawdza się, należy wysłać)",
+    "tryb rozkazujący, jak instrukcja dla nowej osoby (sprawdź, wyślij)",
+    "trzecia osoba: opis tego, co robi pracownik, klient lub system",
+)
+
+
 @dataclass(frozen=True)
 class Spec:
-    """Parameters of one record. Counts are ranges (inclusive); unused ones are (0, 0)."""
+    """Parameters of one record. Counts are inclusive ranges; unused ones are (0, 0)."""
 
     id: str
     diagram_type: str  # "flowchart", "sequenceDiagram" or "none"
     difficulty: str | None  # None for "none"
     domain: str
     style: str | None  # None for "none"
+    voice: str | None = None  # None for "none"
     nodes: tuple[int, int] = (0, 0)  # flowchart: number of nodes, Start and Koniec included
-    decisions: int = 0  # flowchart: number of decisions
-    loop: bool = False  # flowchart: an edge back to an earlier step; sequence: a `loop` block
-    participants: int = 0  # sequence diagram only
+    decisions: tuple[int, int] = (0, 0)  # flowchart: number of decisions
+    loop: bool = False  # required: flowchart a return to an earlier step, sequence a `loop` block (else optional)
+    participants: tuple[int, int] = (0, 0)  # sequence diagram only
     messages: tuple[int, int] = (0, 0)  # sequence diagram only
-    blocks: int = 0  # sequence diagram: number of `alt` / `opt` / `loop` blocks
+    blocks: tuple[int, int] = (0, 0)  # sequence diagram: number of `alt` / `opt` / `loop` blocks
     refusal_kind: str | None = None  # "none" only
 
     def describe(self) -> str:
         """The parameters as one line for the record notes."""
+        loop = "required" if self.loop else "optional"
         if self.diagram_type == "flowchart":
-            loop = "yes" if self.loop else "no"
-            return f"domain={self.domain}; nodes={self.nodes[0]}-{self.nodes[1]}; decisions={self.decisions}; loop={loop}"
+            return f"domain={self.domain}; nodes={span(self.nodes)}; decisions={span(self.decisions)}; loop={loop}"
         if self.diagram_type == "sequenceDiagram":
-            loop = "yes" if self.loop else "no"
             return (
-                f"domain={self.domain}; participants={self.participants}; "
-                f"messages={self.messages[0]}-{self.messages[1]}; blocks={self.blocks}; loop={loop}"
+                f"domain={self.domain}; participants={span(self.participants)}; messages={span(self.messages)}; "
+                f"blocks={span(self.blocks)}; loop={loop}"
             )
         return f"domain={self.domain}; kind={self.refusal_kind}"
 
 
+def span(bounds: tuple[int, int]) -> str:
+    return str(bounds[0]) if bounds[0] == bounds[1] else f"{bounds[0]}-{bounds[1]}"
+
+
 ID_PREFIX = {"flowchart": "flow", "sequenceDiagram": "seq", "none": "none"}
+
+# Ranges per difficulty. They are chosen so that the difficulty rules of design.md §2.3 give back the requested
+# difficulty for any diagram inside them: flowchart easy = ≤6 nodes and no decision, medium = ≤12 nodes and
+# ≤2 decisions; sequence easy = ≤8 messages and no block, medium = ≤14 messages and ≤1 block.
+FLOWCHART_SIZES = {
+    "easy": {"nodes": (4, 6), "decisions": (0, 0)},
+    "medium": {"nodes": (5, 12), "decisions": (1, 2)},
+    "hard": {"nodes": (10, 22), "decisions": (3, 5)},
+}
+SEQUENCE_SIZES = {
+    "easy": {"participants": (2, 3), "messages": (3, 8), "blocks": (0, 0)},
+    "medium": {"participants": (2, 4), "messages": (5, 14), "blocks": (1, 1)},
+    "hard": {"participants": (3, 5), "messages": (12, 24), "blocks": (2, 4)},
+}
+LOOP_SHARE = {"easy": 0.0, "medium": 0.3, "hard": 0.5}
 
 
 def make_spec(index: int, seed: int, split: str) -> Spec:
@@ -107,36 +136,10 @@ def make_spec(index: int, seed: int, split: str) -> Spec:
     if diagram_type == "none":
         return Spec(record_id, "none", None, domain, None, refusal_kind=rng.choice(REFUSAL_KINDS))
     difficulty = weighted(rng, DIFFICULTY_WEIGHTS)
-    style = rng.choice(STYLES)
-    if diagram_type == "flowchart":
-        return flowchart_spec(rng, record_id, difficulty, domain, style)
-    return sequence_spec(rng, record_id, difficulty, domain, style)
-
-
-def flowchart_spec(rng: random.Random, record_id: str, difficulty: str, domain: str, style: str) -> Spec:
-    """Ranges chosen so that the difficulty rule of design.md §2.3 gives back `difficulty`."""
-    if difficulty == "easy":  # ≤ 6 nodes, no decision
-        return Spec(record_id, "flowchart", difficulty, domain, style, nodes=(4, 6))
-    if difficulty == "medium":  # ≤ 12 nodes, ≤ 2 decisions
-        decisions = rng.choice((1, 2))
-        return Spec(record_id, "flowchart", difficulty, domain, style, nodes=(7, 12), decisions=decisions,
-                    loop=rng.random() < 0.3)
-    decisions = rng.choice((3, 4))
-    return Spec(record_id, "flowchart", difficulty, domain, style, nodes=(13, 20), decisions=decisions,
-                loop=rng.random() < 0.5)
-
-
-def sequence_spec(rng: random.Random, record_id: str, difficulty: str, domain: str, style: str) -> Spec:
-    """Ranges chosen so that the proposed sequence difficulty rule (design.md §2.3) gives back `difficulty`."""
-    if difficulty == "easy":  # ≤ 8 messages, no block
-        return Spec(record_id, "sequenceDiagram", difficulty, domain, style, participants=rng.choice((2, 3)),
-                    messages=(4, 8))
-    if difficulty == "medium":  # ≤ 14 messages, ≤ 1 block
-        loop = rng.random() < 0.3
-        return Spec(record_id, "sequenceDiagram", difficulty, domain, style, participants=rng.choice((3, 4)),
-                    messages=(9, 14), blocks=1, loop=loop)
-    return Spec(record_id, "sequenceDiagram", difficulty, domain, style, participants=rng.choice((3, 4, 5)),
-                messages=(15, 22), blocks=rng.choice((2, 3)), loop=rng.random() < 0.5)
+    style, voice = rng.choice(STYLES), rng.choice(VOICES)
+    loop = rng.random() < LOOP_SHARE[difficulty]
+    sizes = FLOWCHART_SIZES if diagram_type == "flowchart" else SEQUENCE_SIZES
+    return Spec(record_id, diagram_type, difficulty, domain, style, voice, loop=loop, **sizes[difficulty])
 
 
 def weighted(rng: random.Random, weights: dict[str, float]) -> str:

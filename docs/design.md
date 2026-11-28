@@ -145,39 +145,51 @@ Rejected: `Celiadraw/text-to-mermaid` (LLM-generated, contains diagrams that do 
 Generator: a local open model (~30B) whose license allows training on its outputs, served by Ollama (never the
 Kaggle Model Proxy). **[OPEN]** model choice; proposed `qwen3:30b-a3b-instruct-2507-q4_K_M` (Apache-2.0).
 
-Implemented in `synth/` (`uv run synthesize`, prompts `prompts/synth_*.txt`); not run on a real model yet.
+Implemented in `synth/` (`uv run synthesize`, prompts `prompts/synth_*.txt`; on Kaggle `uv run kaggle-synth`).
 
 1. **Specification** (`synth/spec.py`), drawn from the record index and the seed only (a longer run starts with
    the same records; val uses another seed): type (flowchart 60 %, sequenceDiagram 35 %, out-of-scope text 5 %),
-   domain (35 Polish domains), difficulty (easy 20 %, medium 50 %, hard 30 %) and the description style.
-   - flowchart: easy 4–6 nodes, no decision; medium 7–12 nodes, 1–2 decisions, return to an earlier step 30 %;
-     hard 13–20 nodes, 3–4 decisions, return 50 %. Start and Koniec are counted.
-   - sequenceDiagram: easy 2–3 participants, 4–8 messages, no block; medium 3–4 participants, 9–14 messages,
-     1 block (a `loop` in 30 %); hard 3–5 participants, 15–22 messages, 2–3 blocks (one is a `loop` in 50 %).
+   domain (35 Polish domains), difficulty (easy 20 %, medium 50 %, hard 30 %), description style and voice
+   (ja / my / bezosobowo / tryb rozkazujący / trzecia osoba). Sizes are ranges, not exact numbers:
+   - flowchart: easy 4–6 nodes, no decision; medium 5–12 nodes, 1–2 decisions; hard 10–22 nodes, 3–5 decisions.
+     Start and Koniec are counted. A return to an earlier step is required in 30 % of medium and 50 % of hard
+     records and allowed in all others.
+   - sequenceDiagram: easy 2–3 participants, 3–8 messages, no block; medium 2–4 participants, 5–14 messages,
+     1 block; hard 3–5 participants, 12–24 messages, 2–4 blocks. A `loop` block is required in 30 % of medium and
+     50 % of hard records.
    - The ranges are chosen so that the difficulty rules of §2.3 give back the requested difficulty.
 2. **Diagram:** the generator invents a concrete process of the domain (a title and the Mermaid code with Polish
    labels). The last 30 processes of the same domain are listed in the request so that it picks another one.
-3. **Filters (all must pass):** the type matches; parses without warnings; the golden reference checks of §2.3
-   (every decision has two branches, labelled edges only leave decisions, every step leads somewhere, exactly one
-   start and one end); node, decision, participant, message and block counts as requested; a return to an
-   earlier step exactly when requested; every node reachable from Start; no empty labels, no `end` id, no
-   subgraphs; every participant takes part; not the same title or diagram as an earlier record; renders with
-   `mmdc`.
-4. **Description:** the generator describes the finished diagram in the style of the specification. The styles
-   are the three golden styles (§2.2.1), so that training matches the test set: `structured`, `natural`, `brief`.
-   Plain prose, no lists, no mention of Mermaid (the golden rules).
+3. **Filters (all must pass):** the type matches; parses without warnings; exactly one start and one end; every
+   decision has exactly two branches labelled Tak and Nie; labelled edges only leave decisions; every step leads
+   somewhere; every node reachable from Start; the counts inside the ranges; a required return or `loop` present;
+   no empty labels, no `end` id, no subgraphs; every participant takes part; the golden reference checks of §2.3;
+   not the same title or diagram as an earlier record; renders with `mmdc`. The problems name the nodes.
+4. **Description:** the generator describes the finished diagram in the style and voice of the specification.
+   The styles are the three golden styles (§2.2.1), so that training matches the test set. The request lists the
+   texts the description must mention. Plain prose, no lists, no mention of Mermaid (the golden rules), and no
+   condition words (`jeśli`, `gdy`, `w przeciwnym razie`, ...) when the diagram has no decision or `alt` / `opt`
+   block: a description with an invented branch would teach the model to drop branches.
 5. **Coverage check:** every node label (Start, Koniec, Tak, Nie left out) or every participant and message text
-   must appear verbatim or have a description sentence with bge-m3 cosine similarity ≥ τ_cov. **[OPEN]**
+   must appear verbatim, or with every word in some inflected form (the first four letters of each word of three
+   or more letters), or have a description sentence with bge-m3 cosine similarity ≥ τ_cov. **[OPEN]**
    τ_cov = 0.6.
 6. **Out-of-scope texts** (5 %): 2–6 Polish sentences about the domain that describe no process (an opinion, a
    definition, a review, ...); `expected_mermaid` is `BRAK_PROCESU`, so that training keeps the refusal.
 
-A failed diagram, description or text is asked again twice with the problems named; then the record is skipped
-and written with its problems to `<out stem>_rejected.jsonl`. Generation uses temperature 0.7 for variety and a
-seed per record. Every record keeps the generator model, the prompt hashes and the specification in `notes`,
-and two fields outside §2.2: `domain` and `process` (the title).
+A failed diagram, description or text is sent back to the generator in the same conversation with the problems
+named, so that it repairs its answer instead of starting again (four answers in all); then the record is skipped
+and written with its problems and last answer to `<out stem>_rejected.jsonl`. Several records are generated at
+the same time (`--workers`, 4 on Kaggle with `OLLAMA_NUM_PARALLEL=4`). Generation uses temperature 0.7 for
+variety and a seed per record. Every record keeps the generator model, the prompt hashes and the specification
+in `notes`, and two fields outside §2.2: `domain` and `process` (the title).
 
-Not done yet: deduplication against the golden set (§2.1), the Kaggle job, a trial run that a human reads.
+Trial 1 (job `synth-trial`, 2026-11-28, exact counts, a new diagram on every retry): 16 of 30 records kept,
+19 s per planned record; 5 flowcharts rejected only for a return that was not requested, 5 sequence descriptions
+for missing labels; 2 kept easy descriptions invented a condition. The ranges, repairs and checks above are the
+answer to it.
+
+Not done yet: deduplication against the golden set (§2.1), a human read of a trial sample.
 
 ## 4. Evaluation
 

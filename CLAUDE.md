@@ -61,7 +61,7 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
   run file instead of calling the model (`KAGGLE.md` §9)
 - `uv run kaggle-eval --model <name> --data <jsonl> --out <dir> [--replay <run file>] [-- <evaluate arguments>]` – only inside
   a Kaggle kernel: installs Node, `mmdc` and Ollama, pulls the models, runs `evaluate`, copies the run file to `<dir>`
-- `uv run synthesize --model <name> --count N --out <jsonl> [--split train|val] [--seed S] [--no-think]` – synthetic
+- `uv run synthesize --model <name> --count N --out <jsonl> [--split train|val] [--seed S] [--workers W] [--no-think]` – synthetic
   training or validation records (`docs/design.md` §3); Ollama only, never the Kaggle proxy; rejected records go to
   `<stem>_rejected.jsonl`; keeps records already in the output file; read a sample afterwards
 - `uv run pytest` – tests
