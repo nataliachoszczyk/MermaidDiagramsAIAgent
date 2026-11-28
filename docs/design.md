@@ -181,6 +181,13 @@ Implemented in `synth/` (`uv run synthesize`, prompts `prompts/synth_*.txt`; on 
 6. **Out-of-scope texts** (5 %): 2–6 Polish sentences about the domain that describe no process (an opinion, a
    definition, a review, ...); `expected_mermaid` is `BRAK_PROCESU`, so that training keeps the refusal.
 
+7. **Round trip** (`kaggle-verify`, then `filter-synth`, `synth/verify.py`): the generator draws a diagram from
+   the description alone with `prompts/system.txt`, `evaluate` scores it against the reference, and a record is
+   kept only if the type matches, it renders, node F1 ≥ 0.85 and edge F1 ≥ 0.75 (an out-of-scope text: the
+   refusal is given). It catches what steps 3–5 cannot see, mainly sequence descriptions that swap sender and
+   receiver (synth-trial2). **[OPEN]** thresholds; they are applied to saved scores, so changing them needs no
+   new run.
+
 A failed diagram, description or text is sent back to the generator in the same conversation with the problems
 named, so that it repairs its answer instead of starting again (four answers in all); then the record is skipped
 and written with its problems and last answer to `<out stem>_rejected.jsonl`. Several records are generated at
