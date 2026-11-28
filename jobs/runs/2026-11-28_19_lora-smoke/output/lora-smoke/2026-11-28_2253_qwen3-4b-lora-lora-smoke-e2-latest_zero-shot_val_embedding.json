@@ -1,0 +1,296 @@
+{
+  "config": {
+    "date": "2026-11-28T22:53:58",
+    "model": "qwen3-4b-lora-lora-smoke-e2:latest",
+    "model_digest": "c2bced6c16d2bfeb7a449e039ba46bc3a55097dc4d84c3e8c0d75c1076a63c1f",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://127.0.0.1:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": null,
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": false,
+    "limit": null,
+    "sample": 2,
+    "ids": null,
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "/tmp/finetune/lora-smoke/data/val.jsonl",
+    "data_sha256": "eda5c5804c51de550d71d49b9f2347180970af72e2ebe20a1af8e4591e8e8c34",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://127.0.0.1:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "12.2.0",
+    "git_commit": "a5bb058ab1138c2bb26bd39d08c39d1228c2340e-dirty"
+  },
+  "summary": {
+    "overall": {
+      "n": 2,
+      "n_refusal": 0,
+      "mermaid_only": 1,
+      "render_rate": 1,
+      "type_acc": 0.5,
+      "node_f1": 0.42857142857142855,
+      "edge_f1": 0.3043478260869565,
+      "shape_acc": 1.0,
+      "node_f1_rendering_only": 0.42857142857142855,
+      "edge_f1_rendering_only": 0.3043478260869565,
+      "refusal_acc": null,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "flowchart": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.8571428571428571,
+        "edge_f1": 0.608695652173913,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.8571428571428571,
+        "edge_f1_rendering_only": 0.608695652173913,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "sequenceDiagram": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0,
+        "node_f1": 0.0,
+        "edge_f1": 0.0,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.0,
+        "edge_f1_rendering_only": 0.0,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "medium": {
+        "n": 2,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0.5,
+        "node_f1": 0.42857142857142855,
+        "edge_f1": 0.3043478260869565,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.42857142857142855,
+        "edge_f1_rendering_only": 0.3043478260869565,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {
+      "brief": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0,
+        "node_f1": 0.0,
+        "edge_f1": 0.0,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.0,
+        "edge_f1_rendering_only": 0.0,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "natural": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.8571428571428571,
+        "edge_f1": 0.608695652173913,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.8571428571428571,
+        "edge_f1_rendering_only": 0.608695652173913,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "synth-train-flow-00003",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Sprawdza się dostępność sali, a jeśli sala jest dostępna, zatwierdza się rezerwację sali. Jeśli sala nie jest dostępna, sprawdza się ponownie dostępność sali. Po zatwierdzeniu rezerwacji wybiera się referenta i kontaktuje się z nim. Czy referent potwierdził udział? Jeśli tak, przygotowuje się materiały prezentacji. Jeśli nie, ponownie wybiera się referenta i kontaktuje się z nim. Po przygotowaniu materiałów otwiera się sesję dla uczestników.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność sali]\n    B --> C{Czy sala jest dostępna?}\n    C -->|Tak| D[Zatwierdź rezerwację sali]\n    C -->|Nie| B\n    D --> E[Wybierz referenta i skontaktuj się z nim]\n    E --> F{Czy referent potwierdził udział?}\n    F -->|Tak| G[Przygotuj materiały prezentacji]\n    F -->|Nie| E\n    G --> H[Otwórz sesję dla uczestników]\n    H --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność sali]\n    B --> C{Czy sala dostępna?}\n    C -->|Tak| D[Zatwierdź rezerwację]\n    C -->|Nie| E[Sprawdź ponownie dostępność sali]\n    E --> C\n    D --> F[Wybierz referenta]\n    F --> G[Kontaktuj się z referentem]\n    G --> H{Czy referent potwierdził?}\n    H -->|Tak| I[Przygotuj materiały]\n    H -->|Nie| J[Wybierz nowego referenta]\n    J --> G\n    I --> K[Otwórz sesję]\n    K --> L([Koniec])",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 172,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 6.6,
+      "code": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność sali]\n    B --> C{Czy sala dostępna?}\n    C -->|Tak| D[Zatwierdź rezerwację]\n    C -->|Nie| E[Sprawdź ponownie dostępność sali]\n    E --> C\n    D --> F[Wybierz referenta]\n    F --> G[Kontaktuj się z referentem]\n    G --> H{Czy referent potwierdził?}\n    H -->|Tak| I[Przygotuj materiały]\n    H -->|Nie| J[Wybierz nowego referenta]\n    J --> G\n    I --> K[Otwórz sesję]\n    K --> L([Koniec])",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571
+        },
+        "edge": {
+          "precision": 0.5384615384615384,
+          "recall": 0.7,
+          "f1": 0.608695652173913
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "A",
+            "predicted_label": "Start",
+            "reference_label": "Start",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "B",
+            "predicted_label": "Sprawdź dostępność sali",
+            "reference_label": "Sprawdź dostępność sali",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "L",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "C",
+            "predicted_label": "Czy sala dostępna?",
+            "reference_label": "Czy sala jest dostępna?",
+            "method": "embedding",
+            "similarity": 0.9963,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "D",
+            "predicted_label": "Zatwierdź rezerwację",
+            "reference_label": "Zatwierdź rezerwację sali",
+            "method": "embedding",
+            "similarity": 0.8914,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "E",
+            "predicted_label": "Wybierz referenta",
+            "reference_label": "Wybierz referenta i skontaktuj się z nim",
+            "method": "embedding",
+            "similarity": 0.9061,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "F",
+            "predicted_label": "Czy referent potwierdził?",
+            "reference_label": "Czy referent potwierdził udział?",
+            "method": "embedding",
+            "similarity": 0.9102,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "G",
+            "predicted_label": "Przygotuj materiały",
+            "reference_label": "Przygotuj materiały prezentacji",
+            "method": "embedding",
+            "similarity": 0.8761,
+            "matched": true
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "H",
+            "predicted_label": "Otwórz sesję",
+            "reference_label": "Otwórz sesję dla uczestników",
+            "method": "embedding",
+            "similarity": 0.893,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-seq-00009",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "medium",
+      "description_style": "brief",
+      "description": "Ja wysłałem zamówienie z danymi, Faktura przesłała dane do generowania faktury, System księgowy sprawdził dane i zaktualizował numerację, wygenerował fakturę do weryfikacji, Pracownik księgowy zwrócił fakturę z uwagami, System księgowy dokonał poprawek, przesłał ponownie do zatwierdzenia, zatwierdził fakturę, wysłał potwierdzenie weryfikacji, a Faktura wysłała fakturę VAT w formacie PDF Klientowi.",
+      "expected_mermaid": "sequenceDiagram\n    participant K as Klient\n    participant F as Faktura\n    participant S as System księgowy\n    participant P as Pracownik księgowy\n\n    K->>F: Wysłał zamówienie z danymi\n    F->>S: Przesłał dane do generowania faktury\n    S->>S: Sprawdził dane i zaktualizował numerację\n    S->>P: Wygenerował fakturę do weryfikacji\n    opt Weryfikacja wymaga zmian\n        P->>S: Zwrócił fakturę z uwagami\n        S->>S: Dokonał poprawek\n        S->>P: Przesłał ponownie do zatwierdzenia\n    end\n    P->>S: Zatwierdził fakturę\n    S->>F: Wysłał potwierdzenie weryfikacji\n    F->>K: Wysłał fakturę VAT w formacie PDF",
+      "raw_output": "flowchart TD\n    A([Start]) --> B[Wyślij zamówienie z danymi]\n    B --> C[Faktura przesłała dane do generowania faktury]\n    C --> D[System księgowy sprawdził dane i zaktualizował numerację]\n    D --> E[System księgowy wygenerował fakturę do weryfikacji]\n    E --> F[Pracownik księgowy zwrócił fakturę z uwagami]\n    F --> G[System księgowy dokonał poprawek]\n    G --> H[System księgowy przesłał ponownie do zatwierdzenia]\n    H --> I[System księgowy zatwierdził fakturę]\n    I --> J[System księgowy wysłał potwierdzenie weryfikacji]\n    J --> K[Faktura wysłała fakturę VAT w formacie PDF klientowi]\n    K --> L([Koniec])",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 208,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 4.87,
+      "code": "flowchart TD\n    A([Start]) --> B[Wyślij zamówienie z danymi]\n    B --> C[Faktura przesłała dane do generowania faktury]\n    C --> D[System księgowy sprawdził dane i zaktualizował numerację]\n    D --> E[System księgowy wygenerował fakturę do weryfikacji]\n    E --> F[Pracownik księgowy zwrócił fakturę z uwagami]\n    F --> G[System księgowy dokonał poprawek]\n    G --> H[System księgowy przesłał ponownie do zatwierdzenia]\n    H --> I[System księgowy zatwierdził fakturę]\n    I --> J[System księgowy wysłał potwierdzenie weryfikacji]\n    J --> K[Faktura wysłała fakturę VAT w formacie PDF klientowi]\n    K --> L([Koniec])",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": false,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    }
+  ]
+}

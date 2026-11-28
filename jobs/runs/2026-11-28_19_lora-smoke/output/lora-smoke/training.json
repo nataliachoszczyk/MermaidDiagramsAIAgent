@@ -1,0 +1,27 @@
+{
+  "examples": 16,
+  "too_long": 0,
+  "train_runtime_s": 37,
+  "train_loss": 0.358860582113266,
+  "gpu_memory_gib_allocated_peak": {
+    "cuda:0": [
+      4.51,
+      5.89
+    ],
+    "cuda:1": [
+      3.39,
+      3.83
+    ]
+  },
+  "log": [
+    {
+      "train_runtime": 36.8642,
+      "train_samples_per_second": 0.868,
+      "train_steps_per_second": 0.217,
+      "total_flos": 283966351011840.0,
+      "train_loss": 0.358860582113266,
+      "epoch": 2.0,
+      "step": 8
+    }
+  ]
+}
