@@ -259,3 +259,32 @@ def test_main_stops_starting_records_after_the_time_limit(tmp_path, monkeypatch)
     kept = read_jsonl(out)
     assert 1 <= len(kept) <= 3  # the first result arrives after the limit; at most the running ones finish
     assert all(record["split"] == "train" and record["license"] == "Apache-2.0" for record in kept)
+
+
+def example(record_id: str, diagram_type: str = "flowchart", node: float = 1.0, edge: float = 1.0, **score) -> dict:
+    base = {"type_ok": True, "renders": True, "refusal_ok": None, "node": {"f1": node}, "edge": {"f1": edge}}
+    return {"id": record_id, "diagram_type": diagram_type, "score": {**base, **score}}
+
+
+def test_round_trip_filter():
+    from mermaiddiagramsaiagent.synth.verify import filter_records
+
+    records = [
+        {"id": i, "diagram_type": t, "notes": "n"}
+        for i, t in [("a", "flowchart"), ("b", "flowchart"), ("c", "sequenceDiagram"), ("d", "none"), ("e", "flowchart"),
+                     ("f", "flowchart")]
+    ]
+    examples = [
+        example("a"),
+        example("b", edge=0.5),
+        example("c", "sequenceDiagram", type_ok=False),
+        example("d", "none", refusal_ok=True),
+        example("e", renders=False),
+    ]
+    kept, report = filter_records(records, examples, 0.85, 0.75)
+    assert [r["id"] for r in kept] == ["a", "d"]
+    assert report["records_detail"]["b"]["verdict"] == "edge_f1 below threshold"
+    assert report["records_detail"]["c"]["verdict"] == "redrawn as another diagram type"
+    assert report["records_detail"]["e"]["verdict"] == "redrawn diagram does not render"
+    assert report["records_detail"]["f"]["verdict"] == "not evaluated"
+    assert "round trip node_f1 1.0" in kept[0]["notes"]
