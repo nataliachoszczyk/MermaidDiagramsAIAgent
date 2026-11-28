@@ -100,6 +100,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="records generated at the same time")
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
     parser.add_argument("--coverage", type=float, default=DEFAULT_COVERAGE_THRESHOLD, help="τ_cov")
+    parser.add_argument(
+        "--max-minutes", type=float, help="start no new record after this time (a Kaggle session ends after 12 h)"
+    )
     return parser.parse_args()
 
 
@@ -133,6 +136,11 @@ def main() -> None:
 
         futures = [submit(spec) for spec in todo]
         for done, future in enumerate(futures, start=1):
+            if args.max_minutes is not None and time.perf_counter() - started > args.max_minutes * 60 and not counts["stopped"]:
+                counts["stopped"] = sum(f.cancel() for f in futures)  # records not started yet; running ones finish
+                print(f"Time limit of {args.max_minutes} min reached: {counts['stopped']} records not started", flush=True)
+            if future.cancelled():
+                continue
             outcome = future.result()
             spec = outcome.spec
             prefix = f"[{done:>4}/{len(todo)}] {spec.id:<26}"
@@ -161,8 +169,9 @@ def main() -> None:
             print(f"{prefix} {record['difficulty'] or '-':<6} {record['process'][:60]}", flush=True)
 
     elapsed = time.perf_counter() - started
-    print(f"\nThis run: {counts['kept']} kept, {counts['rejected']} rejected, {elapsed:.0f} s "
-          f"({elapsed / max(len(todo), 1):.1f} s per planned record)")
+    finished = counts["kept"] + counts["rejected"]
+    print(f"\nThis run: {counts['kept']} kept, {counts['rejected']} rejected, {counts['stopped']} not started, "
+          f"{elapsed:.0f} s ({elapsed / max(finished, 1):.1f} s per finished record)")
     print("Calls per kept record:", ", ".join(f"{k}: {v}" for k, v in sorted(counts.items()) if k.startswith("attempts")))
     print(f"{len(records)} records in {args.out}, {len(rejected)} rejected in {rejected_path}")
     print("Read a sample of the records before training on them.")

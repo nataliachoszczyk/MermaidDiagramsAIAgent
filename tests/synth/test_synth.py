@@ -232,3 +232,30 @@ def test_converse_gives_up_after_the_last_attempt():
 def test_tag():
     assert tag("x <title> Nazwa </title> y", "title") == "Nazwa"
     assert tag("no tags", "title") == ""
+
+
+def test_main_stops_starting_records_after_the_time_limit(tmp_path, monkeypatch):
+    """With a time limit of zero only the records already running finish; the output files stay valid."""
+    import sys
+    import time as time_module
+
+    from mermaiddiagramsaiagent.data.jsonl import read_jsonl
+    from mermaiddiagramsaiagent.synth import generate
+
+    def slow_record(generator, embed, spec, used, work_dir, threshold):
+        time_module.sleep(0.05)
+        record = generate.build_record(spec, f"Proces {spec.id}", "Opis.", FLOW.replace("Koniec", spec.id), "checked")
+        return generate.Outcome(spec, record, [], "", 1)
+
+    monkeypatch.setattr(generate, "make_client", lambda: None)
+    monkeypatch.setattr(generate, "check_model_available", lambda client, model: None)
+    monkeypatch.setattr(generate, "check_mmdc_works", lambda: None)
+    monkeypatch.setattr(generate, "make_embedder", lambda client, model: None)
+    monkeypatch.setattr(generate, "make_record", slow_record)
+    out = tmp_path / "train.jsonl"
+    argv = ["synthesize", "--model", "m", "--count", "40", "--out", str(out), "--workers", "2", "--max-minutes", "0"]
+    monkeypatch.setattr(sys, "argv", argv)
+    generate.main()
+    kept = read_jsonl(out)
+    assert 1 <= len(kept) <= 3  # the first result arrives after the limit; at most the running ones finish
+    assert all(record["split"] == "train" and record["license"] == "Apache-2.0" for record in kept)
