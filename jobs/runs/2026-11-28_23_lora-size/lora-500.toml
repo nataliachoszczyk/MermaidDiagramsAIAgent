@@ -1,4 +1,4 @@
-# E2 data size: 500 training records (fixed random subset, nested in lora-1000).
+# E2 data size: 500 training records (fixed random subset of the 880 of lora-full).
 base_model = "Qwen/Qwen3-4B-Instruct-2507"   # HF weights of the base model of E1
 ollama_base = "qwen3:4b-instruct-2507-q8_0"  # its Ollama build: chat template and quantization of the export
 train = ["data/synthetic/train.jsonl"]       # synth-full after the round trip (filter-synth)

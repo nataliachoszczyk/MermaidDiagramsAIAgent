@@ -1,5 +1,5 @@
-"""E2 data size (design.md §6): the steps of lora-full with 500 and then 1000 training records (fixed random
-subsets, the smaller nested in the larger). A failed run is reported and the next one still starts."""
+"""E2 data size (design.md §6): the steps of lora-full with 500 training records (a fixed random
+subset of the 880 of lora-full)."""
 
 import subprocess
 import sys
@@ -8,7 +8,7 @@ REPO = "https://github.com/nataliachoszczyk/MermaidDiagramsAIAgent.git"
 BRANCH = "e2-finetuning"
 CLONE = "/tmp/repo"
 JOB = "jobs/runs/2026-11-28_23_lora-size"
-CODENAMES = ["lora-500", "lora-1000"]
+CODENAMES = ["lora-500"]
 
 subprocess.run(["git", "clone", "--depth", "1", "--branch", BRANCH, REPO, CLONE], check=True)
 print("commit", subprocess.run(["git", "-C", CLONE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip())
