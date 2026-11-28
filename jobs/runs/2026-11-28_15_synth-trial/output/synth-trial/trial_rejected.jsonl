@@ -1,0 +1,14 @@
+{"id": "synth-train-flow-00003", "spec": "domain=organizacja konferencji; nodes=7-12; decisions=2; loop=no", "problems": ["1 decisions, expected exactly 2", "unexpected return to an earlier step"]}
+{"id": "synth-train-flow-00004", "spec": "domain=gospodarstwo rolne; nodes=13-20; decisions=3; loop=no", "problems": ["step that leads nowhere", "unexpected return to an earlier step"]}
+{"id": "synth-train-flow-00005", "spec": "domain=księgowość; nodes=7-12; decisions=2; loop=no", "problems": ["unexpected return to an earlier step"]}
+{"id": "synth-train-flow-00011", "spec": "domain=hotel; nodes=13-20; decisions=4; loop=no", "problems": ["step that leads nowhere", "3 decisions, expected exactly 4", "unexpected return to an earlier step"]}
+{"id": "synth-train-flow-00015", "spec": "domain=szpital i przychodnia; nodes=13-20; decisions=4; loop=yes", "problems": ["3 decisions, expected exactly 4", "a return to an earlier step was expected"]}
+{"id": "synth-train-flow-00029", "spec": "domain=księgowość; nodes=7-12; decisions=1; loop=no", "problems": ["unexpected return to an earlier step"]}
+{"id": "synth-train-flow-00030", "spec": "domain=obsługa klienta; nodes=7-12; decisions=2; loop=yes", "problems": ["step that leads nowhere", "15 nodes, expected 7 to 12 (Start and Koniec included)", "3 decisions, expected exactly 2"]}
+{"id": "synth-train-seq-00006", "spec": "domain=wydawnictwo; participants=3; messages=15-22; blocks=2; loop=yes", "problems": ["25 messages, expected 15 to 22", "3 blocks (alt, opt, loop, ...), expected exactly 2"]}
+{"id": "synth-train-seq-00008", "spec": "domain=kurier i paczkomaty; participants=5; messages=15-22; blocks=2; loop=yes", "problems": ["the description does not mention: System Adresowy; Dostępne; Wprowadź kod; Potwierdzone; Zapisz dane przesyłki; Zapisano"]}
+{"id": "synth-train-seq-00010", "spec": "domain=dostawy energii; participants=4; messages=9-14; blocks=1; loop=no", "problems": ["the description does not mention: Operator Sieci; Pracownik Obsługi; Prześlij do obsługi; Wyślij błąd"]}
+{"id": "synth-train-seq-00014", "spec": "domain=sklep internetowy; participants=3; messages=9-14; blocks=1; loop=no", "problems": ["the description does not mention: Informacja o błędzie"]}
+{"id": "synth-train-seq-00018", "spec": "domain=restauracja; participants=4; messages=15-22; blocks=3; loop=no", "problems": ["the description does not mention: Platność"]}
+{"id": "synth-train-seq-00024", "spec": "domain=szpital i przychodnia; participants=5; messages=15-22; blocks=3; loop=yes", "problems": ["23 messages, expected 15 to 22"]}
+{"id": "synth-train-seq-00026", "spec": "domain=rekrutacja i kadry; participants=4; messages=9-14; blocks=1; loop=no", "problems": ["the description does not mention: Zweryfikuj dane; Potwierdź udział"]}
