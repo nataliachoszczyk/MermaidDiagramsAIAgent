@@ -26,6 +26,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", required=True, help="Ollama generator model")
     parser.add_argument("--out", type=Path, required=True, help="output JSONL, under /kaggle/working")
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
+    parser.add_argument("--parallel", type=int, default=PARALLEL, help="records generated at the same time")
+    parser.add_argument("--allow-cpu", action="store_true", help="do not stop when the session has no GPU")
     parser.add_argument("synthesize_args", nargs="*", help="after `--`: extra arguments for `synthesize`")
     return parser.parse_args()
 
@@ -35,12 +37,12 @@ def main() -> None:
     started = time.perf_counter()
     gpu = gpu_names()
     print("GPU:", gpu or "none", flush=True)
-    if not gpu:
+    if not gpu and not args.allow_cpu:
         raise SystemExit("no GPU: check the phone verification of the account and `enable_gpu` in the metadata")
 
     install_mmdc()
     # Several records at the same time (`synthesize --workers`); each request gets PARALLEL_CONTEXT tokens.
-    os.environ["OLLAMA_NUM_PARALLEL"] = str(PARALLEL)
+    os.environ["OLLAMA_NUM_PARALLEL"] = str(args.parallel)
     os.environ["OLLAMA_CONTEXT_LENGTH"] = str(PARALLEL_CONTEXT)
     server = start_ollama()
     try:
@@ -49,7 +51,7 @@ def main() -> None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         proc = subprocess.run(
             [sys.executable, "-m", "mermaiddiagramsaiagent.synth.generate", "--model", args.model]
-            + ["--out", str(args.out), "--embedding-model", args.embedding_model, "--workers", str(PARALLEL)]
+            + ["--out", str(args.out), "--embedding-model", args.embedding_model, "--workers", str(args.parallel)]
             + args.synthesize_args
         )
         loaded = output(["ollama", "ps"])
