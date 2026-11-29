@@ -70,7 +70,7 @@ duplicates; the closest description shares 24 % of its words with a golden one).
 | `val.jsonl` (seed 1) | synth-full | 163 of 200 planned | 127 | 90 of 99 | 28 of 51 | 9 of 13 |
 
 `train_more2.jsonl` is a file of its own so that the fixed training subsets stay nested: `prepare-train` draws from
-`train.jsonl` first, so the 2000 records of lora-2000 are its 1175 and 825 of `train_more2.jsonl` (500 ⊂ 1000 ⊂ 1175 ⊂
+`train.jsonl` first, so the 2000 records of lora-2000 are its 1175 and 825 of `train_more2.jsonl` (500 ⊂ 1000 ⊂
 2000; closest synth-more2 description to a golden one: 36 % of the words).
 
 `train_verify.json` (records 1-1500), `train_more_verify.json` (1501-1950), `train_more2_verify.json` (1951-3350) and `val_verify.json` have the scores and verdict of every record. Most dropped sequence diagrams (162 of 200 in train)
