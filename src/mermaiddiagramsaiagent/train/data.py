@@ -78,9 +78,13 @@ def near_duplicates(
 
 
 def take(records: list[dict[str, Any]], limit: int | None) -> list[dict[str, Any]]:
-    """A fixed random subset of `limit` records (all when None); smaller subsets are part of larger ones."""
-    if limit is None or limit >= len(records):
+    """A fixed random subset of `limit` records (all when None); smaller subsets are part of larger ones.
+
+    Fewer records than `limit` is an error: a data size run must train on exactly the size it is named after."""
+    if limit is None:
         return records
+    if limit > len(records):
+        raise ValueError(f"train_limit {limit} but only {len(records)} training records after deduplication")
     order = sorted(records, key=lambda r: r["id"])
     random.Random(LIMIT_SEED).shuffle(order)
     return sorted(order[:limit], key=lambda r: r["id"])

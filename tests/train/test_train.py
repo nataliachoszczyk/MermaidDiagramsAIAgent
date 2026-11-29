@@ -55,7 +55,13 @@ def test_take_is_fixed_and_nested():
     records = [record(f"t{i:03d}", f"Opis{i} x") for i in range(50)]
     small, large = take(records, 10), take(records, 30)
     assert small == take(records, 10) and {r["id"] for r in small} <= {r["id"] for r in large}
-    assert take(records, None) == records
+    assert take(records, None) == records and len(take(records, 50)) == 50
+
+
+def test_take_refuses_too_few_records():
+    records = [record(f"t{i:03d}", f"Opis{i} x") for i in range(5)]
+    with pytest.raises(ValueError, match="only 5"):
+        take(records, 6)
 
 
 def test_prepare_drops_val_records_close_to_train():
