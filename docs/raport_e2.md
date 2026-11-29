@@ -82,8 +82,6 @@ Wspólne dla wszystkich przebiegów (pliki `jobs/runs/*/lora-*.toml`):
   ma na nim ok. 0,97–0,99 węzłów F1. Wybór epoki jest przez to bliski losowemu.
 - **Jeden generator.** Opis i diagram pisze ta sama rodzina modeli, więc styl danych (np. krok „Sprawdź …”
   przed decyzją, §5) przechodzi do modelu. Round trip tego nie wyłapie.
-- **Pominięte z planu** (`docs/design.md` §6): rozmiar 3000 (ok. 33 h GPU na samo generowanie, ponad
-  tygodniowy limit Kaggle) i ablacje źródła danych (jest jedno źródło: synteza).
 
 ## 7. Jak odtworzyć
 
