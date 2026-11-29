@@ -61,12 +61,14 @@ trip of synth-verify-full (`uv run filter-synth`, node / edge F1 ≥ 0.7 / 0.5).
 invented. Not deduplicated against the golden set here: `prepare-train` does that before training (no exact
 duplicates; the closest description shares 24 % of its words with a golden one).
 
-| File | Generated | After the round trip | Flowcharts | Sequence diagrams | Refusal texts |
-|---|---|---|---|---|---|
-| `train.jsonl` (seed 0) | 1176 of 1500 planned | 880 | 576 of 655 | 253 of 453 | 51 of 68 |
-| `val.jsonl` (seed 1) | 163 of 200 planned | 127 | 90 of 99 | 28 of 51 | 9 of 13 |
+| File | Job | Generated | After the round trip | Flowcharts | Sequence diagrams | Refusal texts |
+|---|---|---|---|---|---|---|
+| `train.jsonl` (seed 0), records 1-1500 | synth-full | 1176 of 1500 planned | 880 | 576 of 655 | 253 of 453 | 51 of 68 |
+| `train.jsonl` (seed 0), records 1501-1950 | synth-more | 362 of 450 planned | 295 | 191 of 225 | 90 of 118 | 14 of 19 |
+| `train.jsonl` in total | | | **1175** | 767 | 343 | 65 |
+| `val.jsonl` (seed 1) | synth-full | 163 of 200 planned | 127 | 90 of 99 | 28 of 51 | 9 of 13 |
 
-`<file>_verify.json` has the scores and verdict of every record. Most dropped sequence diagrams (162 of 200 in train)
+`train_verify.json` (records 1-1500), `train_more_verify.json` (1501-1950) and `val_verify.json` have the scores and verdict of every record. Most dropped sequence diagrams (162 of 200 in train)
 are redrawn as flowcharts: their descriptions are in the first person or impersonal (`Ja złożę rezerwację`), kept
-50-60 %; third-person descriptions are kept at 76 %. The generator now writes sequence descriptions in the third
-person only (after synth-full).
+50-60 %; third-person descriptions are kept at 76 %. The generator writes sequence descriptions in the third person
+only since synth-more: there 90 of 118 sequence diagrams are kept (76 %).
