@@ -1,0 +1,25 @@
+{
+  "threshold": 0.9,
+  "train_in": 1175,
+  "train_dropped": {},
+  "train_out": 100,
+  "limit": 100,
+  "val_in": 127,
+  "val_dropped": {
+    "synth-val-flow-00023": "description similarity 0.938 to train synth-train-flow-00048",
+    "synth-val-flow-00031": "description similarity 0.901 to train synth-train-flow-00834",
+    "synth-val-flow-00119": "description similarity 0.902 to train synth-train-flow-01529",
+    "synth-val-flow-00142": "description similarity 0.921 to train synth-train-flow-00834",
+    "synth-val-flow-00159": "description similarity 0.938 to train synth-train-flow-00707",
+    "synth-val-flow-00160": "description similarity 0.901 to train synth-train-flow-00707",
+    "synth-val-seq-00026": "description similarity 0.926 to train synth-train-seq-00092",
+    "synth-val-seq-00033": "description similarity 0.931 to train synth-train-seq-00989",
+    "synth-val-seq-00068": "description similarity 0.970 to train synth-train-seq-00213",
+    "synth-val-seq-00072": "description similarity 0.921 to train synth-train-seq-00871",
+    "synth-val-seq-00095": "description similarity 0.908 to train synth-train-seq-00213",
+    "synth-val-seq-00102": "description similarity 0.911 to train synth-train-seq-01361",
+    "synth-val-seq-00117": "description similarity 0.911 to train synth-train-seq-01872",
+    "synth-val-seq-00121": "description similarity 0.930 to train synth-train-seq-00515"
+  },
+  "val_out": 113
+}
