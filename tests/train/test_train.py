@@ -53,22 +53,30 @@ def test_similar_descriptions_are_dropped_by_embedding():
 
 def test_take_is_fixed_and_nested():
     records = [record(f"t{i:03d}", f"Opis{i} x") for i in range(50)]
-    small, large = take(records, 10), take(records, 30)
-    assert small == take(records, 10) and {r["id"] for r in small} <= {r["id"] for r in large}
-    assert take(records, None) == records and len(take(records, 50)) == 50
+    small, large = take([records], 10), take([records], 30)
+    assert small == take([records], 10) and {r["id"] for r in small} <= {r["id"] for r in large}
+    assert take([records], None) == records and len(take([records], 50)) == 50
+
+
+def test_take_keeps_earlier_subsets_when_a_pool_is_added():
+    old = [record(f"t{i:03d}", f"Opis{i} x") for i in range(50)]
+    new = [record(f"t{i:03d}", f"Opis{i} x") for i in range(50, 90)]
+    before = {r["id"] for r in take([old], 30)}
+    after = {r["id"] for r in take([old, new], 70)}
+    assert before <= after and {r["id"] for r in old} <= after
 
 
 def test_take_refuses_too_few_records():
     records = [record(f"t{i:03d}", f"Opis{i} x") for i in range(5)]
     with pytest.raises(ValueError, match="only 5"):
-        take(records, 6)
+        take([records], 6)
 
 
 def test_prepare_drops_val_records_close_to_train():
     golden = [record("g1", "Golden proces.")]
     train = [record("t1", "Faktura dla klienta."), record("t2", "Golden kopia.")]
     val = [record("v1", "Faktura korygująca."), record("v2", "Urlop pracownika.")]
-    kept_train, kept_val, report = prepare(train, val, golden, fake_embed, 0.9, None)
+    kept_train, kept_val, report = prepare([train], val, golden, fake_embed, 0.9, None)
     assert [r["id"] for r in kept_train] == ["t1"] and [r["id"] for r in kept_val] == ["v2"]
     assert "to train t1" in report["val_dropped"]["v1"] and report["train_out"] == 1
 

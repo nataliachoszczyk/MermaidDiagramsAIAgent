@@ -1,7 +1,7 @@
-# E2 data size: exactly 2000 training records (fixed random subset; stops before training when fewer remain after deduplication).
+# E2 data size: exactly 2000 training records: all of train.jsonl (1175, so lora-n500 and lora-n1000 are inside) and the rest from train_more2.jsonl; stops before training when fewer remain after deduplication.
 base_model = "Qwen/Qwen3-4B-Instruct-2507"   # HF weights of the base model of E1
 ollama_base = "qwen3:4b-instruct-2507-q8_0"  # its Ollama build: chat template and quantization of the export
-train = ["data/synthetic/train.jsonl"]       # synth-full + synth-more + synth-more2 after the round trip
+train = ["data/synthetic/train.jsonl", "data/synthetic/train_more2.jsonl"]  # in this order: see take() in train/data.py
 train_limit = 2000
 val = ["data/synthetic/val.jsonl"]
 

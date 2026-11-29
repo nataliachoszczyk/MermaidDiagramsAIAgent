@@ -1,5 +1,5 @@
-"""E2 data size (design.md §6): the settings of lora-full with exactly 2000 training records (synth-full + synth-more
-+ synth-more2, fixed random subset). Not nested in lora-sizes: the subset is drawn from the larger pool."""
+"""E2 data size (design.md §6): the settings of lora-full with exactly 2000 training records: the 1175 of
+train.jsonl (which contain the 500 and 1000 of lora-sizes) and 825 of train_more2.jsonl (synth-more2)."""
 
 import subprocess
 import sys

@@ -77,30 +77,38 @@ def near_duplicates(
     return reasons
 
 
-def take(records: list[dict[str, Any]], limit: int | None) -> list[dict[str, Any]]:
+def take(pools: list[list[dict[str, Any]]], limit: int | None) -> list[dict[str, Any]]:
     """A fixed random subset of `limit` records (all when None); smaller subsets are part of larger ones.
 
-    Fewer records than `limit` is an error: a data size run must train on exactly the size it is named after."""
+    The pools (one per train file) are used in order: each is shuffled on its own and the subset takes from a pool
+    only once the earlier ones are used up. So adding a file of new records keeps every earlier subset inside the
+    new one (500 and 1000 of train.jsonl inside 2000 of train.jsonl + train_more2.jsonl). Fewer records than
+    `limit` is an error: a data size run must train on exactly the size it is named after."""
+    records = [r for pool in pools for r in pool]
     if limit is None:
         return records
     if limit > len(records):
         raise ValueError(f"train_limit {limit} but only {len(records)} training records after deduplication")
-    order = sorted(records, key=lambda r: r["id"])
-    random.Random(LIMIT_SEED).shuffle(order)
+    order = []
+    for pool in pools:
+        shuffled = sorted(pool, key=lambda r: r["id"])
+        random.Random(LIMIT_SEED).shuffle(shuffled)
+        order += shuffled
     return sorted(order[:limit], key=lambda r: r["id"])
 
 
 def prepare(
-    train: list[dict[str, Any]],
+    train_pools: list[list[dict[str, Any]]],
     val: list[dict[str, Any]],
     golden: list[dict[str, Any]],
     embed: Embedder | None,
     threshold: float,
     limit: int | None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    """(train records, val records, report) after deduplication; `limit` is applied after it."""
+    """(train records, val records, report) after deduplication; `limit` is applied after it (see `take`)."""
+    train = [r for pool in train_pools for r in pool]
     dropped_train = near_duplicates(train, golden, embed, threshold, "golden")
-    kept_train = take([r for r in train if r["id"] not in dropped_train], limit)
+    kept_train = take([[r for r in pool if r["id"] not in dropped_train] for pool in train_pools], limit)
     dropped_val = near_duplicates(val, golden, embed, threshold, "golden")
     dropped_val |= near_duplicates([r for r in val if r["id"] not in dropped_val], kept_train, embed, threshold, "train")
     kept_val = [r for r in val if r["id"] not in dropped_val]
@@ -135,10 +143,10 @@ def main() -> None:
     args = parse_args()
     client = make_client()
     check_model_available(client, args.embedding_model)
-    train = [r for path in args.train for r in read_jsonl(path)]
+    train_pools = [read_jsonl(path) for path in args.train]
     val = [r for path in args.val for r in read_jsonl(path)]
     kept_train, kept_val, report = prepare(
-        train, val, read_jsonl(GOLDEN_PATH), make_embedder(client, args.embedding_model), args.threshold, args.limit
+        train_pools, val, read_jsonl(GOLDEN_PATH), make_embedder(client, args.embedding_model), args.threshold, args.limit
     )
     system_prompt = SYSTEM_PROMPT_PATH.read_text(encoding="utf-8")
     write_jsonl(args.out_dir / "train_chat.jsonl", [to_chat(r, system_prompt) for r in kept_train])
