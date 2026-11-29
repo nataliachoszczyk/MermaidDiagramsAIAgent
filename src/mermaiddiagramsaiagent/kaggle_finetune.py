@@ -84,9 +84,10 @@ def main() -> None:
         previous_best = ""
         for epoch, checkpoint in enumerate(checkpoints(checkpoints_dir), start=1):
             clock = time.perf_counter()
-            name = f"qwen3-4b-lora-{codename}-e{epoch}:latest"
+            name = f"{config.get('model_prefix', 'qwen3-4b-lora')}-{codename}-e{epoch}:latest"
             register(args.system_python, config, checkpoint, name, template, work)
-            val_file = evaluate(name, data_dir / "val.jsonl", ["--sample", str(config["val_sample"])] if config.get("val_sample") else [])
+            val_args = ["--sample", str(config["val_sample"])] if config.get("val_sample") else []
+            val_file = evaluate(name, data_dir / "val.jsonl", val_args + think_args(config))
             shutil.copy(val_file, args.out / val_file.name)
             score = summary(val_file)["node_f1"]
             if scores and score <= max(scores.values()):
@@ -104,7 +105,7 @@ def main() -> None:
         best_name = previous_best
         clock = time.perf_counter()
         golden_args = ["--sample", str(config["golden_sample"])] if config.get("golden_sample") else []
-        golden_file = evaluate(best_name, Path(GOLDEN), golden_args)
+        golden_file = evaluate(best_name, Path(GOLDEN), golden_args + think_args(config))
         timings["golden_eval_s"] = round(time.perf_counter() - clock)
         shutil.copy(golden_file, args.out / golden_file.name)
         shutil.copytree(best, args.out / "adapter", ignore=shutil.ignore_patterns("optimizer.pt", "*.pth"))
@@ -169,6 +170,11 @@ def evaluate(model: str, data: Path, extra: list[str]) -> Path:
     if len(new) != 1:
         raise RuntimeError(f"expected one new run file, found {len(new)}")
     return new[0]
+
+
+def think_args(config: dict[str, Any]) -> list[str]:
+    """`--no-think` for a hybrid base model (`no_think = true`), as its E1 baseline was evaluated."""
+    return ["--no-think"] if config.get("no_think") else []
 
 
 def summary(run_file: Path) -> dict[str, Any]:

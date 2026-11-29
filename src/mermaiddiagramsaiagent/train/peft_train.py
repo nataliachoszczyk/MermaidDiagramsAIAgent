@@ -27,10 +27,18 @@ def load_config(path: Path) -> dict[str, Any]:
         return tomllib.load(file)
 
 
-def encode(tokenizer: Any, messages: list[dict[str, str]], max_length: int) -> dict[str, list[int]] | None:
-    """Token ids and labels with the prompt masked; None if the example is longer than `max_length`."""
-    prompt = token_ids(tokenizer.apply_chat_template(messages[:-1], add_generation_prompt=True, tokenize=True))
-    full = token_ids(tokenizer.apply_chat_template(messages, tokenize=True))
+def encode(
+    tokenizer: Any, messages: list[dict[str, str]], max_length: int, no_think: bool = False
+) -> dict[str, list[int]] | None:
+    """Token ids and labels with the prompt masked; None if the example is longer than `max_length`.
+
+    `no_think` is for hybrid models (Qwen3-1.7B): the template then puts an empty thinking block after the prompt,
+    as Ollama does when the model is evaluated with thinking off (`evaluate --no-think`)."""
+    template = {"enable_thinking": False} if no_think else {}
+    prompt = token_ids(
+        tokenizer.apply_chat_template(messages[:-1], add_generation_prompt=True, tokenize=True, **template)
+    )
+    full = token_ids(tokenizer.apply_chat_template(messages, tokenize=True, **template))
     if full[: len(prompt)] != prompt:
         raise ValueError("the chat template does not extend the prompt with the answer; loss masking would be wrong")
     if len(full) > max_length:
@@ -78,7 +86,8 @@ def main() -> None:
     lora, training = config["lora"], config["training"]
 
     tokenizer = AutoTokenizer.from_pretrained(config["base_model"])
-    examples = [encode(tokenizer, row["messages"], training["max_length"]) for row in read_jsonl(args.data)]
+    no_think = config.get("no_think", False)
+    examples = [encode(tokenizer, row["messages"], training["max_length"], no_think) for row in read_jsonl(args.data)]
     too_long = sum(example is None for example in examples)
     dataset = [example for example in examples if example is not None]
     print(f"{len(dataset)} training examples, {too_long} longer than {training['max_length']} tokens left out", flush=True)

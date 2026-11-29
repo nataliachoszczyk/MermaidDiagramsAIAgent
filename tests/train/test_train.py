@@ -82,12 +82,16 @@ def test_prepare_drops_val_records_close_to_train():
 
 
 class FakeTokenizer:
-    """Chat template: every message is `<role>content</role>`; the generation prompt is `<assistant>`."""
+    """Chat template: every message is `<role>content</role>`; the generation prompt is `<assistant>`. With thinking
+    off an empty `<think></think>` follows `<assistant>`, as in the Qwen3 hybrid template."""
 
-    def apply_chat_template(self, messages, add_generation_prompt=False, tokenize=True):
-        text = "".join(f"<{m['role']}>{m['content']}</{m['role']}>" for m in messages)
+    def apply_chat_template(self, messages, add_generation_prompt=False, tokenize=True, enable_thinking=True):
+        think = "" if enable_thinking else "<think></think>"
+        text = "".join(
+            f"<{m['role']}>{think if m['role'] == 'assistant' else ''}{m['content']}</{m['role']}>" for m in messages
+        )
         if add_generation_prompt:
-            text += "<assistant>"
+            text += f"<assistant>{think}"
         return {"input_ids": [ord(c) for c in text]}
 
 
@@ -97,6 +101,14 @@ def test_encode_masks_the_prompt():
     answer = "".join(chr(i) for i, label in zip(encoded["input_ids"], encoded["labels"]) if label != IGNORE)
     assert answer == messages[2]["content"] + "</assistant>"
     assert encode(FakeTokenizer(), messages, 10) is None
+
+
+def test_encode_without_thinking_puts_the_empty_think_block_in_the_prompt():
+    messages = to_chat(record("r1", "Opis."), "S")["messages"]
+    encoded = encode(FakeTokenizer(), messages, 10_000, no_think=True)
+    text = "".join(chr(i) for i in encoded["input_ids"])
+    answer = "".join(chr(i) for i, label in zip(encoded["input_ids"], encoded["labels"]) if label != IGNORE)
+    assert "<assistant><think></think>" in text and answer == messages[2]["content"] + "</assistant>"
 
 
 def test_token_ids_accepts_lists_and_encodings():
