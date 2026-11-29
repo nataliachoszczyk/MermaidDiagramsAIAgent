@@ -319,8 +319,14 @@ its hash, date and git commit (`replay`), and the server of the run that asked t
 - Format: chat JSONL, `{"messages": [{"role": "system"}, {"role": "user"}, {"role": "assistant"}]}`,
   assistant content = `expected_mermaid`.
 - Loss on assistant tokens only.
-- LoRA defaults: rank 16, alpha 32, dropout 0.05, target attention and MLP projections, lr 2e-4,
-  1–3 epochs, max length 2048. **[OPEN]** all values.
+- LoRA (used in every E2 run): rank 16, alpha 32, dropout 0.05, target attention and MLP projections, lr 2e-4,
+  3 epochs, effective batch 8, warmup 3 %, max length 2048, seed 0. Not tuned: E2 changes only the data size and
+  the base model.
+- Data size: `train_limit` takes a fixed random subset; train files are drawn in order (each shuffled on its own),
+  so smaller subsets stay inside larger ones when a file is added (500 ⊂ 1000 ⊂ 2000). A `train_limit` larger than
+  the deduplicated data is an error.
+- Hybrid base models (Qwen3-1.7B): `no_think = true` trains with the empty thinking block of the chat template
+  (`enable_thinking=False`) and evaluates with `--no-think`, as the E1 baseline of that model.
 - Backends: MLX (`mlx-lm`) on Apple Silicon, PEFT/Unsloth on NVIDIA. Same data files and config for both.
 - Checkpoint selection: best `node_f1` on `val`, not lowest val loss.
 - Export: merge adapter, convert to GGUF, register in Ollama, evaluate with the same script as the base model.
@@ -328,7 +334,9 @@ its hash, date and git commit (`replay`), and the server of the run that asked t
 ## 6. Planned experiments
 
 - E1: base model zero-shot and few-shot; large model as upper bound.
-- E2: fine-tuned model; data size 500 / 1,000 / 3,000; data source ablations.
+- E2: fine-tuned model; data size 500 / 1,000 / 2,000, for Qwen3 4B and Qwen3 1.7B (results: `docs/raport_e2.md`).
+  3,000 and data source ablations were dropped: generating 3,000 clean records takes about 33 h of GPU, more than
+  the weekly Kaggle quota, and synthesis is the only data source.
 - E3: self-repair loop — on render failure the model gets the `mmdc` error and retries (max 3); compare with E2.
 
 Ideas, not decided (**[OPEN]**):
@@ -372,3 +380,7 @@ Ideas, not decided (**[OPEN]**):
 | 2026-11-14 | Only RonnieAllen diagrams without logic defects go into golden (84 of 174) | 71 source diagrams have a decision with one branch; a broken reference would be unfair to the model |
 | 2026-11-14 | A golden record whose source diagram has a logic defect is corrected by hand (diagram and description); `notes` says what and why | The human read found 14 such diagrams among the 84; an illogical reference makes the description unnatural. These records no longer have the structure of the source |
 | 2026-11-15 | Upper-bound reference model: `google/gemini-3-flash-preview` through the Kaggle Model Proxy, thinking off | No Claude Opus on the proxy. `claude-sonnet-5` wrote the golden descriptions, so it would be scored on its own texts, and it rejects `temperature`; Gemini accepts temperature 0. Thinking off as for every other model, so the model is the only change; with thinking on it used 842 of 1024 max tokens on one golden record |
+| 2026-11-29 | E2 data sizes 500 / 1,000 / 2,000 instead of 500 / 1,000 / 3,000; no data source ablation | About 300 clean records per 1.4 h of GPU; 3,000 does not fit the weekly Kaggle quota before the E2 deadline. Doubling steps show the trend; a run on all 1,175 records of `train.jsonl` was dropped as not one of the sizes |
+| 2026-11-29 | New synthetic records go to their own file (`train_more2.jsonl`), drawn after `train.jsonl` | Keeps 500 ⊂ 1,000 ⊂ 2,000, so a size step adds records and does not swap them |
+| 2026-11-29 | Qwen3-1.7B fine-tuned too, with thinking off | Weakest base model in E1 (0.23 / 0.12 zero-shot on GPU), so the effect of fine-tuning is largest; evaluated exactly as its E1 baseline |
+| 2026-11-29 | No review of synthetic records by a hosted model | Team decision; the automatic filters and the round trip are the quality check |
