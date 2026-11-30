@@ -67,7 +67,6 @@ Wspólne dla wszystkich przebiegów (pliki `jobs/runs/*/lora-*.toml`):
 
 ## 4. Wyniki
 
-<!-- RESULTS -->
 Wszystko na golden secie (125 diagramów + 5 tekstów spoza zakresu), zero-shot dla LoRA; E1 to te same
 modele bez douczania (przebiegi na GPU z joba eval-full-q4-q17). LoRA N = trening na N rekordach.
 
@@ -85,17 +84,15 @@ modele bez douczania (przebiegi na GPU z joba eval-full-q4-q17). LoRA N = trenin
 
 ### 4.2 Ogółem: Qwen3 1.7B
 
-| Miara | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 |
-|---|---|---|---|---|
-| typ diagramu OK | 89 z 125 | 109 z 125 | 124 z 125 | 120 z 125 |
-| renderuje się | 50 z 125 | 115 z 125 | 125 z 125 | 124 z 125 |
-| **węzły F1** | **0,23** | **0,73** | **0,89** | **0,87** |
-| **krawędzie F1** | **0,12** | **0,54** | **0,65** | **0,67** |
-| kształty OK (flowchart) | 0,74 | 0,90 | 0,97 | 0,98 |
-| odmowa poprawna | 3 z 5 | 4 z 5 | 4 z 5 | 4 z 5 |
-| ucięte odpowiedzi | 2 | 1 | 0 | 0 |
-
-Qwen3 1.7B z 2000 rekordami (job lora-q17-2000) jeszcze trwa; kolumna dojdzie po jego końcu.
+| Miara | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 | LoRA 2000 |
+|---|---|---|---|---|---|
+| typ diagramu OK | 89 z 125 | 109 z 125 | 124 z 125 | 120 z 125 | 123 z 125 |
+| renderuje się | 50 z 125 | 115 z 125 | 125 z 125 | 124 z 125 | 124 z 125 |
+| **węzły F1** | **0,23** | **0,73** | **0,89** | **0,87** | **0,90** |
+| **krawędzie F1** | **0,12** | **0,54** | **0,65** | **0,67** | **0,74** |
+| kształty OK (flowchart) | 0,74 | 0,90 | 0,97 | 0,98 | 1,00 |
+| odmowa poprawna | 3 z 5 | 4 z 5 | 4 z 5 | 4 z 5 | 4 z 5 |
+| ucięte odpowiedzi | 2 | 1 | 0 | 0 | 0 |
 
 ### 4.3 Według typu diagramu (węzły F1 / krawędzie F1)
 
@@ -108,10 +105,10 @@ Qwen3 4B:
 
 Qwen3 1.7B:
 
-| Typ | n | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 |
-|---|---|---|---|---|---|
-| flowchart | 91 | 0,31 / 0,17 | 0,82 / 0,65 | 0,88 / 0,69 | 0,91 / 0,73 |
-| sequenceDiagram | 34 | 0,00 / 0,00 | 0,48 / 0,26 | 0,92 / 0,54 | 0,77 / 0,49 |
+| Typ | n | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 | LoRA 2000 |
+|---|---|---|---|---|---|---|
+| flowchart | 91 | 0,31 / 0,17 | 0,82 / 0,65 | 0,88 / 0,69 | 0,91 / 0,73 | 0,91 / 0,79 |
+| sequenceDiagram | 34 | 0,00 / 0,00 | 0,48 / 0,26 | 0,92 / 0,54 | 0,77 / 0,49 | 0,88 / 0,59 |
 
 ### 4.4 Według stylu opisu (węzły F1 / krawędzie F1)
 
@@ -125,11 +122,11 @@ Qwen3 4B:
 
 Qwen3 1.7B:
 
-| Styl | n | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 |
-|---|---|---|---|---|---|
-| brief | 41 | 0,21 / 0,11 | 0,70 / 0,51 | 0,89 / 0,58 | 0,89 / 0,62 |
-| natural | 41 | 0,15 / 0,07 | 0,72 / 0,50 | 0,86 / 0,61 | 0,81 / 0,60 |
-| structured | 43 | 0,32 / 0,18 | 0,75 / 0,60 | 0,91 / 0,76 | 0,91 / 0,78 |
+| Styl | n | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 | LoRA 2000 |
+|---|---|---|---|---|---|---|
+| brief | 41 | 0,21 / 0,11 | 0,70 / 0,51 | 0,89 / 0,58 | 0,89 / 0,62 | 0,92 / 0,70 |
+| natural | 41 | 0,15 / 0,07 | 0,72 / 0,50 | 0,86 / 0,61 | 0,81 / 0,60 | 0,88 / 0,68 |
+| structured | 43 | 0,32 / 0,18 | 0,75 / 0,60 | 0,91 / 0,76 | 0,91 / 0,78 | 0,91 / 0,83 |
 
 ### 4.5 Według trudności (węzły F1 / krawędzie F1)
 
@@ -143,22 +140,20 @@ Qwen3 4B:
 
 Qwen3 1.7B:
 
-| Trudność | n | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 |
-|---|---|---|---|---|---|
-| easy | 12 | 0,00 / 0,00 | 0,50 / 0,41 | 0,91 / 0,65 | 0,74 / 0,58 |
-| hard | 13 | 0,34 / 0,19 | 0,67 / 0,42 | 0,90 / 0,59 | 0,85 / 0,60 |
-| medium | 100 | 0,24 / 0,13 | 0,76 / 0,57 | 0,88 / 0,66 | 0,89 / 0,69 |
-<!-- /RESULTS -->
+| Trudność | n | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 | LoRA 2000 |
+|---|---|---|---|---|---|---|
+| easy | 12 | 0,00 / 0,00 | 0,50 / 0,41 | 0,91 / 0,65 | 0,74 / 0,58 | 0,86 / 0,70 |
+| hard | 13 | 0,34 / 0,19 | 0,67 / 0,42 | 0,90 / 0,59 | 0,85 / 0,60 | 0,86 / 0,66 |
+| medium | 100 | 0,24 / 0,13 | 0,76 / 0,57 | 0,88 / 0,66 | 0,89 / 0,69 | 0,92 / 0,75 |
 
 ## 5. Analiza
 
-<!-- ANALYSIS -->
 **1. LoRA bez przykładów w prompcie dorównuje few-shot (4B) albo wyraźnie go przewyższa (1.7B).**
 
 | Model | zero-shot (E1) | few-shot (E1) | najlepsza LoRA | zmiana względem zero-shot | względem few-shot |
 |---|---|---|---|---|---|
 | Qwen3 4B | 0,77 / 0,63 | 0,90 / 0,79 | 0,93 / 0,78 (1000), 0,92 / 0,79 (2000) | +0,15–0,16 / +0,15–0,16 | +0,02–0,03 / −0,01–0,00 |
-| Qwen3 1.7B | 0,23 / 0,12 | 0,73 / 0,54 | 0,89 / 0,65 (500), 0,87 / 0,67 (1000) | +0,64–0,66 / +0,53–0,55 | +0,14–0,16 / +0,11–0,13 |
+| Qwen3 1.7B | 0,23 / 0,12 | 0,73 / 0,54 | 0,90 / 0,74 (2000) | +0,67 / +0,62 | +0,17 / +0,20 |
 
 (węzły F1 / krawędzie F1)
 
@@ -166,18 +161,21 @@ Qwen3 1.7B:
   same. Mniej diagramów się nie renderuje (1 przy 2000 wobec 5 w few-shot), a kształty są prawie bez błędów
   (0,99 wobec 0,95). Prompt jest za to krótszy o 3 przykłady.
 - **1.7B:** największy zysk. Bez douczania model w połowie przypadków nie dawał renderującego się diagramu
-  (50 z 125) i źle wybierał typ (89 z 125). Po LoRA na 500 rekordach: 125 z 125 i 124 z 125. Douczony 1.7B ma
-  węzły na poziomie 4B few-shot (0,89 wobec 0,90), ale krawędzie zostają niżej (0,65–0,67 wobec 0,79).
+  (50 z 125) i źle wybierał typ (89 z 125). Po LoRA już na 500 rekordach: 125 z 125 i 124 z 125. Douczony 1.7B
+  (2000) ma węzły na poziomie 4B few-shot (0,90 wobec 0,90), krawędzie zostają niżej (0,74 wobec 0,79), a na
+  flowchartach jest blisko (0,91 / 0,79 wobec 0,92 / 0,84). Model ponad dwa razy mniejszy, bez przykładów.
 - **Diagramy sekwencji zyskują najwięcej:** 4B z 0,84 / 0,65 (few-shot) do 0,95 / 0,76 (2000). W few-shot 4
   z 34 diagramów sekwencji nie renderowały się przez składnię `alt`/`else` (`stopelse`, `profilend`); po LoRA
   żaden.
 - **Flowcharty po LoRA mają słabsze krawędzie niż w few-shot** (4B: 0,80 wobec 0,84). Przyczyna w punkcie 3.
 
-**2. Rozmiar danych: 1000 rekordów wystarcza, 2000 nie daje więcej.**
+**2. Rozmiar danych: dla 4B wystarcza 1000 rekordów, 1.7B zyskuje jeszcze na 2000.**
 - 4B: 500 → 1000: +0,04 węzłów, +0,08 krawędzi, więcej niż rozrzut między seedami (ok. 0,01 / 0,06).
   1000 → 2000: −0,01 / +0,01, czyli w granicach szumu.
-- 1.7B: 500 → 1000: −0,02 / +0,02, bez poprawy. Przy 1000 model 5 razy narysował diagram sekwencji jako
-  flowchart (przy 500 – ani razu), co obniża węzły sekwencji (0,92 → 0,77).
+- 1.7B: 500 → 1000: −0,02 / +0,02, bez poprawy; przy 1000 model 5 razy narysował diagram sekwencji jako
+  flowchart (przy 500 – ani razu), co obniża węzły sekwencji (0,92 → 0,77). 1000 → 2000: +0,04 / +0,07,
+  krawędzie rosną bardziej niż rozrzut między seedami. **Mniejszy model korzysta z większej liczby danych,
+  4B już nie.**
 - Wybór epoki na val niewiele mówi: val (syntetyczny) ma 0,97–0,996 dla prawie każdej epoki, a różnice na
   golden są większe niż na val.
 
@@ -191,10 +189,11 @@ W golden takich miejsc jest mało, bo opis zwykle mówi tylko „sprawdzam, czy�
 | golden (referencje) | 11 z 91 |
 | 4B zero-shot / few-shot | 0 / 11 z 91 |
 | 4B LoRA 500 / 1000 / 2000 | 54 / 44 / 36 z 91 |
-| 1.7B LoRA 500 / 1000 | 57 / 44 z 91 |
+| 1.7B LoRA 500 / 1000 / 2000 | 57 / 44 / 37 z 91 |
 
 - Model przejął ten nawyk z danych. Na flowchartach, których referencja nie ma takiego kroku, odpowiedź
-  4B LoRA 2000 z dodanym krokiem ma krawędzie F1 0,65, a bez niego 0,87 (1.7B LoRA 1000: 0,59 wobec 0,79).
+  4B LoRA 2000 z dodanym krokiem ma krawędzie F1 0,65, a bez niego 0,87 (1.7B LoRA 2000: 0,69 wobec 0,82).
+  Z większą liczbą danych nawyk słabnie (4B: 54 → 44 → 36), choć udział takich diagramów w danych jest ten sam.
   Dodatkowy węzeł zmienia krawędzie wokół decyzji, więc metryka traktuje je jako błędne, choć diagram jest
   logicznie poprawny. To korelacja: część tych rekordów może być po prostu trudniejsza.
 - Przykład (golden-flow-0058, `structured`): referencja `B[Wyślij e-mail] --> C{Czy e-mail został odebrany?}`,
@@ -210,22 +209,26 @@ lepiej 44 rekordy, gorzej 27, bez zmian 54.
 - Gorzej: 22 flowcharty i 5 diagramów sekwencji, głównie przez dodatkowy krok przed decyzją (punkt 3) albo inne
   sformułowanie etykiet niż w referencji. Najczęściej w stylu `brief` (14) i `natural` (11), rzadko w
   `structured` (2).
-- 1.7B LoRA 500 wobec 1.7B few-shot: lepiej 62, gorzej 36. Zysk to głównie poprawny typ diagramu (few-shot
-  rysował diagramy sekwencji jako flowcharty) i diagramy, które się renderują.
+- 1.7B LoRA 2000 wobec 1.7B few-shot: lepiej 74 (51 flowchartów, 23 diagramy sekwencji), gorzej 19, bez
+  zmian 32. Zysk to głównie poprawny typ diagramu (few-shot rysował diagramy sekwencji jako flowcharty) i
+  diagramy, które się renderują.
 
 **5. Pozostałe błędy.**
 - 4B LoRA 2000: jeden diagram się nie renderuje (golden-flow-0026: nawias w etykiecie bez cudzysłowów,
   `D[Zmień plan (upgrade/downgrade)]`), dwa flowcharty narysowane jako diagram sekwencji. Odmowy 5 z 5.
-- 1.7B LoRA: ten sam tekst spoza zakresu (golden-none-0004, wierszyk) model przepisuje zamiast odpowiedzieć
-  `BRAK_PROCESU`; fałszywych odmów przy prawdziwych procesach nie ma.
+- 1.7B LoRA 2000: jeden diagram sekwencji się nie renderuje (golden-seq-0004, blok `alt`/`else`), po jednym
+  diagramie każdego typu narysowanym jako drugi typ. We wszystkich rozmiarach ten sam tekst spoza zakresu
+  (golden-none-0004, wierszyk) model przepisuje zamiast odpowiedzieć `BRAK_PROCESU`; fałszywych odmów przy
+  prawdziwych procesach nie ma.
 
 **6. Wnioski.**
 - Fine-tuning LoRA na ok. 1000 rekordach syntetycznych daje modelowi 4B jakość few-shot bez przykładów
-  w prompcie, a małemu modelowi 1.7B – skok z bezużytecznego (0,23 / 0,12) do bliskiego 4B few-shot na węzłach.
-- Więcej danych z tego samego generatora (2000) nie poprawia wyniku. Większy zysk dałaby lepsza różnorodność
-  danych (punkt 3) niż ich ilość.
+  w prompcie (0,93 / 0,78 wobec 0,90 / 0,79), a na diagramach sekwencji wyraźnie lepszą.
+- Mały model 1.7B po LoRA na 2000 rekordach przechodzi od bezużytecznego (0,23 / 0,12) do 0,90 / 0,74, czyli
+  poziomu 4B few-shot na węzłach.
+- Dla 4B więcej danych z tego samego generatora (2000) już nie pomaga; większy zysk dałaby różnorodność
+  danych (punkt 3) niż ich ilość. 1.7B jeszcze na danych zyskuje.
 - Błędy renderowania są już rzadkie (1 z 125 dla 4B); naprawę z komunikatem błędu `mmdc` sprawdzimy w E3.
-<!-- /ANALYSIS -->
 
 ## 6. Ograniczenia
 
