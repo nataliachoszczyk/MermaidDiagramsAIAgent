@@ -1,0 +1,327 @@
+{
+  "config": {
+    "date": "2026-11-29T18:13:25",
+    "model": "qwen3-1.7b-lora-lora-q17-smoke-e2:latest",
+    "model_digest": "dbb25ef4996a59ad7689bf24fddf5f00a9824026d3aa737fcedfef25585effcb",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://127.0.0.1:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": null,
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": true,
+    "limit": null,
+    "sample": 2,
+    "ids": null,
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "/tmp/finetune/lora-q17-smoke/data/val.jsonl",
+    "data_sha256": "acbbbfd51a0e7283fbe6076fde04ce17bbae7b1548d535235a431c24cb6349a3",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://127.0.0.1:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "12.2.0",
+    "git_commit": "476ddf378bd07a261237ba2e30009a243da16739-dirty"
+  },
+  "summary": {
+    "overall": {
+      "n": 2,
+      "n_refusal": 1,
+      "mermaid_only": 1,
+      "render_rate": 1,
+      "type_acc": 1,
+      "node_f1": 0.888888888888889,
+      "edge_f1": 0.9090909090909091,
+      "shape_acc": null,
+      "node_f1_rendering_only": 0.888888888888889,
+      "edge_f1_rendering_only": 0.9090909090909091,
+      "refusal_acc": 1,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "none": {
+        "n": 1,
+        "n_refusal": 1,
+        "mermaid_only": null,
+        "render_rate": null,
+        "type_acc": null,
+        "node_f1": null,
+        "edge_f1": null,
+        "shape_acc": null,
+        "node_f1_rendering_only": null,
+        "edge_f1_rendering_only": null,
+        "refusal_acc": 1,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "sequenceDiagram": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.888888888888889,
+        "edge_f1": 0.9090909090909091,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.888888888888889,
+        "edge_f1_rendering_only": 0.9090909090909091,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "medium": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.888888888888889,
+        "edge_f1": 0.9090909090909091,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.888888888888889,
+        "edge_f1_rendering_only": 0.9090909090909091,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {
+      "brief": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.888888888888889,
+        "edge_f1": 0.9090909090909091,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.888888888888889,
+        "edge_f1_rendering_only": 0.9090909090909091,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "synth-val-none-00132",
+      "diagram_type": "none",
+      "difficulty": null,
+      "description_style": null,
+      "description": "Dom wygląda na solidny, ale wnętrze wydaje się trochę zbyt ciemne. Wnętrza są dobrze zaprojektowane, ale nie wszystkie materiały wykończeniowe są idealnie dopasowane. Wszystko wygląda na wykonane z pasji, choć widać ślady nieprecyzyjnej pracy przy montażu drzwi. Całość ma charakter, ale nie jest bez zalet i wad.",
+      "expected_mermaid": "BRAK_PROCESU",
+      "raw_output": "BRAK_PROCESU",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 7,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 4.17,
+      "code": "BRAK_PROCESU",
+      "render_error": "",
+      "score": {
+        "mermaid_only": false,
+        "fenced": false,
+        "extra_text": false,
+        "renders": false,
+        "predicted_type": "none",
+        "type_ok": true,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": true
+      }
+    },
+    {
+      "id": "synth-val-seq-00131",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "medium",
+      "description_style": "brief",
+      "description": "Ja zgłaszam awarię, System obsługi zgłoszeń przekazuje zgłoszenie Operatorowi sieci, który przypisuje technika. Technik skontaktuje się z Klientem; jeśli zgłoszenie dotyczy dużego obszaru, Technik potwierdza potrzebę wizyty, Operator sieci wysyła wizytę technika, a Technik Zaproponuje termin wizyty; jeśli zgłoszenie dotyczy jednego użytkownika, Technik Wyśle informację o naprawie zdalnej. Klient Potwierdza termin lub akceptację naprawy, Technik Zaktualizuje status zgłoszenia, a System obsługi zgłoszeń Wyśle potwierdzenie naprawy.",
+      "expected_mermaid": "sequenceDiagram\n    participant K as Klient\n    participant S as System obsługi zgłoszeń\n    participant N as Operator sieci\n    participant T as Technik\n\n    K->>S: Zgłoś awarię\n    S->>N: Przekaż zgłoszenie\n    N->>T: Przypisz technika\n    T->>K: Skontaktuj się z klientem\n    alt Zgłoszenie dotyczy dużego obszaru\n        T->>N: Potwierdź potrzebę wizyty\n        N->>T: Wyślij wizytę technika\n        T->>K: Zaproponuj termin wizyty\n    else Zgłoszenie dotyczy jednego użytkownika\n        T->>K: Wyślij informację o naprawie zdalnej\n    end\n    K->>T: Potwierdź termin lub akceptację naprawy\n    T->>S: Zaktualizuj status zgłoszenia\n    S->>K: Wyślij potwierdzenie naprawy",
+      "raw_output": "sequenceDiagram\n    participant Z as Zgłoszenie\n    participant S as System obsługi zgłoszeń\n    participant O as Operator sieci\n    participant T as Technik\n    participant K as Klient\n\n    Z->>S: Zgłoś awarię\n    S->>O: Przekaż zgłoszenie\n    O->>T: Przypisz technik\n    T->>K: Skontaktuj się z klientem\n    alt Zgłoszenie dotyczy dużego obszaru\n        T->>O: Potwierdź potrzebę wizyty\n        O->>T: Wyślij wizytę\n        T->>K: Zaproponuj termin wizyty\n    else Zgłoszenie dotyczy jednego użytkownika\n        T->>K: Wyślij informację o naprawie zdalnej\n    end\n    K->>T: Potwierdź termin lub akceptację naprawy\n    T->>S: Zaktualizuj status zgłoszenia\n    S->>K: Wyślij potwierdzenie naprawy",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 246,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 2.52,
+      "code": "sequenceDiagram\n    participant Z as Zgłoszenie\n    participant S as System obsługi zgłoszeń\n    participant O as Operator sieci\n    participant T as Technik\n    participant K as Klient\n\n    Z->>S: Zgłoś awarię\n    S->>O: Przekaż zgłoszenie\n    O->>T: Przypisz technik\n    T->>K: Skontaktuj się z klientem\n    alt Zgłoszenie dotyczy dużego obszaru\n        T->>O: Potwierdź potrzebę wizyty\n        O->>T: Wyślij wizytę\n        T->>K: Zaproponuj termin wizyty\n    else Zgłoszenie dotyczy jednego użytkownika\n        T->>K: Wyślij informację o naprawie zdalnej\n    end\n    K->>T: Potwierdź termin lub akceptację naprawy\n    T->>S: Zaktualizuj status zgłoszenia\n    S->>K: Wyślij potwierdzenie naprawy",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889
+        },
+        "edge": {
+          "precision": 0.9090909090909091,
+          "recall": 0.9090909090909091,
+          "f1": 0.9090909090909091
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "S",
+            "reference_id": "S",
+            "predicted_label": "System obsługi zgłoszeń",
+            "reference_label": "System obsługi zgłoszeń",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "O",
+            "reference_id": "N",
+            "predicted_label": "Operator sieci",
+            "reference_label": "Operator sieci",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "T",
+            "reference_id": "T",
+            "predicted_label": "Technik",
+            "reference_label": "Technik",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "K",
+            "predicted_label": "Klient",
+            "reference_label": "Klient",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "Przekaż zgłoszenie",
+            "reference_label": "Przekaż zgłoszenie",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "2",
+            "reference_id": "2",
+            "predicted_label": "Przypisz technik",
+            "reference_label": "Przypisz technika",
+            "method": "embedding",
+            "similarity": 0.9871,
+            "matched": true
+          },
+          {
+            "predicted_id": "5",
+            "reference_id": "5",
+            "predicted_label": "Wyślij wizytę",
+            "reference_label": "Wyślij wizytę technika",
+            "method": "embedding",
+            "similarity": 0.8744,
+            "matched": true
+          },
+          {
+            "predicted_id": "3",
+            "reference_id": "3",
+            "predicted_label": "Skontaktuj się z klientem",
+            "reference_label": "Skontaktuj się z klientem",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "6",
+            "reference_id": "6",
+            "predicted_label": "Zaproponuj termin wizyty",
+            "reference_label": "Zaproponuj termin wizyty",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "7",
+            "reference_id": "7",
+            "predicted_label": "Wyślij informację o naprawie zdalnej",
+            "reference_label": "Wyślij informację o naprawie zdalnej",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "4",
+            "reference_id": "4",
+            "predicted_label": "Potwierdź potrzebę wizyty",
+            "reference_label": "Potwierdź potrzebę wizyty",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "8",
+            "reference_id": "8",
+            "predicted_label": "Potwierdź termin lub akceptację naprawy",
+            "reference_label": "Potwierdź termin lub akceptację naprawy",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "9",
+            "reference_id": "9",
+            "predicted_label": "Zaktualizuj status zgłoszenia",
+            "reference_label": "Zaktualizuj status zgłoszenia",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "10",
+            "reference_id": "10",
+            "predicted_label": "Wyślij potwierdzenie naprawy",
+            "reference_label": "Wyślij potwierdzenie naprawy",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      }
+    }
+  ]
+}

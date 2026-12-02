@@ -1,0 +1,23 @@
+{
+  "gpu": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "ollama": "ollama version is 0.40.19",
+  "torch": "2.11.0+cu130 5.24.1 0.22.0",
+  "val_node_f1_per_epoch": {
+    "e1": 0.9839515110363469,
+    "e2": 0.9636259601536528,
+    "e3": 0.9905579542039089
+  },
+  "best_epoch": 3,
+  "timings": {
+    "setup_training_s": 12,
+    "training_s": 4597,
+    "epoch1_export_and_val_s": 711,
+    "epoch2_export_and_val_s": 690,
+    "epoch3_export_and_val_s": 701,
+    "golden_eval_s": 730
+  },
+  "total_seconds": 7650
+}

@@ -1,0 +1,25 @@
+# Smoke test of fine-tuning Qwen3-1.7B (hybrid model, thinking off as in its E1 baseline): 100 training records,
+# 2 records per diagram type for val and golden. Not for reported numbers.
+base_model = "Qwen/Qwen3-1.7B"     # HF weights of the 1.7B base model of E1
+ollama_base = "qwen3:1.7b-q8_0"    # its Ollama build: chat template and quantization of the export
+model_prefix = "qwen3-1.7b-lora"
+no_think = true                    # empty thinking block in training, `evaluate --no-think` on val and golden
+train = ["data/synthetic/train.jsonl"]
+train_limit = 100
+val = ["data/synthetic/val.jsonl"]
+val_sample = 2
+golden_sample = 2
+
+[lora]
+r = 16
+alpha = 32
+dropout = 0.05
+
+[training]
+epochs = 2
+lr = 2e-4
+batch_size = 1
+grad_accum = 8
+max_length = 2048
+warmup_ratio = 0.03
+seed = 0

@@ -224,3 +224,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# LoRA adapters from Kaggle jobs (over 100 MB); kept locally, the job output keeps them on Kaggle
+jobs/runs/*/output/**/adapter/

@@ -1,0 +1,8 @@
+You write one short Polish text for a training set of a model that turns process descriptions into diagrams. This text must NOT describe a process: the model has to learn to refuse it.
+
+You get a domain and a kind of text. Write 2 to 6 sentences of that kind about something from the domain, the way a real user might paste it. The text must contain no sequence of steps, no procedure, no instructions and no "first ..., then ...". It may mention activities, but never as an ordered process.
+
+Output exactly this and nothing else:
+<text>
+the text
+</text>

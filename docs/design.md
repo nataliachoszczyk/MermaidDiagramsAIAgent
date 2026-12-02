@@ -19,7 +19,7 @@ proposed default. When a decision is made, update this file and the decision log
 
 | Split | Size | Source | Use |
 |---|---|---|---|
-| train | 1,000–3,000 | local synthesis (§3) | training |
+| train | 2,049 (runs use 500 / 1,000 / 2,000) | local synthesis (§3) | training |
 | val | 100–200 | held-out part of synthesis | checkpoint and hyperparameter selection, few-shot examples |
 | golden | ~150 | public datasets + hand-written, all human-verified (§2.3) | final before/after numbers only |
 | pilot | 22 | RonnieAllen `test` split, unverified (`data/pilot/`, three files, see below) | checking the evaluation pipeline and metrics; numbers are not reported |
@@ -142,19 +142,74 @@ Rejected: `Celiadraw/text-to-mermaid` (LLM-generated, contains diagrams that do 
 
 ## 3. Synthesis pipeline (train/val)
 
-Generator: a local open model (~30B) whose license allows training on its outputs. **[OPEN]** model choice.
+Generator: a local open model (~30B) whose license allows training on its outputs, served by Ollama (never the
+Kaggle Model Proxy). **[OPEN]** model choice; proposed `qwen3:30b-a3b-instruct-2507-q4_K_M` (Apache-2.0).
 
-1. **Topics:** grid of domain × scenario × complexity parameters (node count range, decisions, loop yes/no,
-   parallel paths yes/no, diagram type).
-2. **Diagram:** generator writes Mermaid with Polish labels matching the parameters.
-3. **Filters (all must pass):** renders with `mmdc`; parser succeeds (§4.2); node and decision counts within the
-   requested range; no empty labels; every node connected; not a duplicate.
-4. **Description:** generator writes a Polish description of the finished diagram in a randomly chosen style
-   (formal, casual, chaotic, bullet points, short, long).
-5. **Coverage check:** each node label must have a description sentence with embedding cosine similarity ≥ τ_cov,
-   otherwise drop. **[OPEN]** τ_cov = 0.6.
+Implemented in `synth/` (`uv run synthesize`, prompts `prompts/synth_*.txt`; on Kaggle `uv run kaggle-synth`).
 
-Every generated record keeps the generator model name and the generation parameters in `notes`.
+1. **Specification** (`synth/spec.py`), drawn from the record index and the seed only (a longer run starts with
+   the same records; val uses another seed): type (flowchart 60 %, sequenceDiagram 35 %, out-of-scope text 5 %),
+   domain (35 Polish domains), difficulty (easy 20 %, medium 50 %, hard 30 %), description style and voice
+   (ja / my / bezosobowo / tryb rozkazujący / trzecia osoba). Sizes are ranges, not exact numbers:
+   - flowchart: easy 4–6 nodes, no decision; medium 5–12 nodes, 1–2 decisions; hard 10–22 nodes, 3–5 decisions.
+     Start and Koniec are counted. A return to an earlier step is required in 30 % of medium and 50 % of hard
+     records and allowed in all others.
+   - sequenceDiagram: easy 2–3 participants, 3–8 messages, no block; medium 2–4 participants, 5–14 messages,
+     1 block; hard 3–5 participants, 12–24 messages, 2–4 blocks. A `loop` block is required in 30 % of medium and
+     50 % of hard records.
+   - The ranges are chosen so that the difficulty rules of §2.3 give back the requested difficulty.
+2. **Diagram:** the generator invents a concrete process of the domain (a title and the Mermaid code with Polish
+   labels). The last 30 processes of the same domain are listed in the request so that it picks another one.
+3. **Filters (all must pass):** the type matches; parses without warnings; exactly one start and one end; every
+   decision has exactly two branches labelled Tak and Nie; labelled edges only leave decisions; every step leads
+   somewhere; every node reachable from Start; the counts inside the ranges; a required return or `loop` present;
+   no empty labels, no `end` id, no subgraphs; every participant takes part; the golden reference checks of §2.3;
+   not the same title or diagram as an earlier record; renders with `mmdc`. The problems name the nodes. One
+   common slip is repaired without asking the generator: `C --Tak| --> D` becomes `C -->|Tak| D`.
+4. **Description:** the generator describes the finished diagram in the style and voice of the specification.
+   The styles are the three golden styles (§2.2.1), so that training matches the test set. The request lists the
+   texts the description must mention. Plain prose, no lists, no mention of Mermaid (the golden rules). The
+   description must state as many conditions as the diagram has (decisions, `alt` / `opt` blocks), counted by
+   condition words (`jeśli`, `gdy`, `czy`, `w przeciwnym razie`, ...), and say that steps repeat when the diagram
+   has a return or a `loop` (`ponownie`, `wraca`, `dopóki`, ...); a diagram without conditions must not get
+   `jeśli`, `w przeciwnym razie`, ... An invented branch would teach the model to drop branches, a lost one to
+   draw a condition as a plain step. In sequence diagrams the voice is the third person.
+5. **Coverage check:** every node label (Start, Koniec, Tak, Nie left out) or every participant and message text
+   must appear verbatim, or with every word in some inflected form (the first three letters of each word of three
+   or more letters), or have a description sentence or clause with bge-m3 cosine similarity ≥ τ_cov. **[OPEN]**
+   τ_cov = 0.6.
+6. **Out-of-scope texts** (5 %): 2–6 Polish sentences about the domain that describe no process (an opinion, a
+   definition, a review, ...); `expected_mermaid` is `BRAK_PROCESU`, so that training keeps the refusal.
+
+7. **Round trip** (`kaggle-verify`, then `filter-synth`, `synth/verify.py`): the generator draws a diagram from
+   the description alone with `prompts/system.txt`, `evaluate` scores it against the reference, and a record is
+   kept only if the type matches, it renders, node F1 ≥ 0.7 and edge F1 ≥ 0.5 (an out-of-scope text: the
+   refusal is given). It catches what steps 3–5 cannot see, mainly sequence descriptions that swap sender and
+   receiver. On the 34 records of synth-trial2 (job synth-verify-trial): 27 kept; with 0.85 / 0.75 only 14,
+   because the generator redraws correct flowchart descriptions at node F1 0.75–0.95 (it adds its own steps).
+   3 of 9 sequence descriptions in the first person were redrawn as flowcharts; sequence voices are now in the
+   third person only (records generated before keep the first-person voices and lose more in this step). **[OPEN]** thresholds; they are applied to saved scores, so changing them needs no
+   new run.
+
+A failed diagram, description or text is sent back to the generator in the same conversation with the problems
+named, so that it repairs its answer instead of starting again (four answers in all); then the record is skipped
+and written with its problems and last answer to `<out stem>_rejected.jsonl`. Several records are generated at
+the same time (`--workers`, 4 on Kaggle with `OLLAMA_NUM_PARALLEL=4`). Generation uses temperature 0.7 for
+variety and a seed per record. Every record keeps the generator model, the prompt hashes and the specification
+in `notes`, and two fields outside §2.2: `domain` and `process` (the title).
+
+Trial 1 (job `synth-trial`, 2026-11-28, exact counts, a new diagram on every retry): 16 of 30 records kept,
+19 s per planned record; 5 flowcharts rejected only for a return that was not requested, 5 sequence descriptions
+for missing labels; 2 kept easy descriptions invented a condition. The ranges, repairs and checks above are the
+answer to it.
+
+Trial 2 on the CPU (job `synth-trial-cpu`, the code above without the last changes): 8 of 10 kept, 223 s
+per planned record on 4 CPU cores. Rejected: a flowchart with `--Tak| -->` four times (now repaired), a
+description that wrote `zgłaszam` for `Zgłoś` (now three-letter stems and clauses). Of the 22 diagram records of
+both trials the condition check rejects the 5 that were wrong when read: 2 invented conditions, 1 lost `opt`,
+2 repetitions not told.
+
+Not done yet: deduplication against the golden set (§2.1), a human read of a trial sample.
 
 ## 4. Evaluation
 
@@ -264,8 +319,14 @@ its hash, date and git commit (`replay`), and the server of the run that asked t
 - Format: chat JSONL, `{"messages": [{"role": "system"}, {"role": "user"}, {"role": "assistant"}]}`,
   assistant content = `expected_mermaid`.
 - Loss on assistant tokens only.
-- LoRA defaults: rank 16, alpha 32, dropout 0.05, target attention and MLP projections, lr 2e-4,
-  1–3 epochs, max length 2048. **[OPEN]** all values.
+- LoRA (used in every E2 run): rank 16, alpha 32, dropout 0.05, target attention and MLP projections, lr 2e-4,
+  3 epochs, effective batch 8, warmup 3 %, max length 2048, seed 0. Not tuned: E2 changes only the data size and
+  the base model.
+- Data size: `train_limit` takes a fixed random subset; train files are drawn in order (each shuffled on its own),
+  so smaller subsets stay inside larger ones when a file is added (500 ⊂ 1000 ⊂ 2000). A `train_limit` larger than
+  the deduplicated data is an error.
+- Hybrid base models (Qwen3-1.7B): `no_think = true` trains with the empty thinking block of the chat template
+  (`enable_thinking=False`) and evaluates with `--no-think`, as the E1 baseline of that model.
 - Backends: MLX (`mlx-lm`) on Apple Silicon, PEFT/Unsloth on NVIDIA. Same data files and config for both.
 - Checkpoint selection: best `node_f1` on `val`, not lowest val loss.
 - Export: merge adapter, convert to GGUF, register in Ollama, evaluate with the same script as the base model.
@@ -273,7 +334,7 @@ its hash, date and git commit (`replay`), and the server of the run that asked t
 ## 6. Planned experiments
 
 - E1: base model zero-shot and few-shot; large model as upper bound.
-- E2: fine-tuned model; data size 500 / 1,000 / 3,000; data source ablations.
+- E2: fine-tuned model; data size 500 / 1,000 / 2,000, for Qwen3 4B and Qwen3 1.7B (results: `docs/raport_e2.md`).
 - E3: self-repair loop — on render failure the model gets the `mmdc` error and retries (max 3); compare with E2.
 
 Ideas, not decided (**[OPEN]**):
@@ -317,3 +378,6 @@ Ideas, not decided (**[OPEN]**):
 | 2026-11-14 | Only RonnieAllen diagrams without logic defects go into golden (84 of 174) | 71 source diagrams have a decision with one branch; a broken reference would be unfair to the model |
 | 2026-11-14 | A golden record whose source diagram has a logic defect is corrected by hand (diagram and description); `notes` says what and why | The human read found 14 such diagrams among the 84; an illogical reference makes the description unnatural. These records no longer have the structure of the source |
 | 2026-11-15 | Upper-bound reference model: `google/gemini-3-flash-preview` through the Kaggle Model Proxy, thinking off | No Claude Opus on the proxy. `claude-sonnet-5` wrote the golden descriptions, so it would be scored on its own texts, and it rejects `temperature`; Gemini accepts temperature 0. Thinking off as for every other model, so the model is the only change; with thinking on it used 842 of 1024 max tokens on one golden record |
+| 2026-11-29 | New synthetic records go to their own file (`train_more2.jsonl`), drawn after `train.jsonl` | Keeps 500 ⊂ 1,000 ⊂ 2,000, so a size step adds records and does not swap them |
+| 2026-11-29 | Qwen3-1.7B fine-tuned too, with thinking off | Weakest base model in E1 (0.23 / 0.12 zero-shot on GPU), so the effect of fine-tuning is largest; evaluated exactly as its E1 baseline |
+| 2026-11-29 | No review of synthetic records by a hosted model | Team decision; the automatic filters and the round trip are the quality check |

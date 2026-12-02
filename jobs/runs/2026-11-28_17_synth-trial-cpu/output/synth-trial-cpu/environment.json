@@ -1,0 +1,7 @@
+{
+  "gpu": [],
+  "ollama_ps": "NAME                                  ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nbge-m3:latest                         790764642607    1.2 GB    100% CPU     8192       llamacpp    4 minutes from now    \nqwen3:30b-a3b-instruct-2507-q4_K_M    19e422b02313    20 GB     100% CPU     8192       llamacpp    4 minutes from now",
+  "ollama": "ollama version is 0.40.19",
+  "synthesize_exit_code": 0,
+  "total_seconds": 2586
+}

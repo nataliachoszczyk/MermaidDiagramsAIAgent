@@ -22,7 +22,14 @@ build-pilot = "mermaiddiagramsaiagent.data.pilot:main"
 describe = "mermaiddiagramsaiagent.data.describe:main"
 build-golden = "mermaiddiagramsaiagent.data.golden:main"
 evaluate = "mermaiddiagramsaiagent.eval.run:main"
+synthesize = "mermaiddiagramsaiagent.synth.generate:main"
 kaggle-eval = "mermaiddiagramsaiagent.kaggle_eval:main"
+kaggle-synth = "mermaiddiagramsaiagent.kaggle_synth:main"
+filter-synth = "mermaiddiagramsaiagent.synth.verify:main"
+kaggle-verify = "mermaiddiagramsaiagent.kaggle_verify:main"
+prepare-train = "mermaiddiagramsaiagent.train.data:main"
+kaggle-finetune = "mermaiddiagramsaiagent.kaggle_finetune:main"
+e2-charts = "mermaiddiagramsaiagent.report.e2_charts:main"
 
 [build-system]
 requires = ["uv_build>=0.9.5,<0.10.0"]
@@ -31,4 +38,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+]
+report = [
+    "matplotlib>=3.11.2",
 ]

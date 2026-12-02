@@ -1,0 +1,318 @@
+{
+  "config": {
+    "date": "2026-11-28T22:54:14",
+    "model": "qwen3-4b-lora-lora-smoke-e1:latest",
+    "model_digest": "4209635c4e39c8ab1e1516485f4ea1d57913abf7bbd0911c0ad5d3ceeb5408fe",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://127.0.0.1:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": null,
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": false,
+    "limit": null,
+    "sample": 2,
+    "ids": null,
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "data/golden/golden.jsonl",
+    "data_sha256": "5a412bd9287f81315ce7b9844224d91d131db249f0d1fbf4b8e114560d41bdbb",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://127.0.0.1:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "12.2.0",
+    "git_commit": "a5bb058ab1138c2bb26bd39d08c39d1228c2340e-dirty"
+  },
+  "summary": {
+    "overall": {
+      "n": 2,
+      "n_refusal": 1,
+      "mermaid_only": 1,
+      "render_rate": 1,
+      "type_acc": 1,
+      "node_f1": 1.0,
+      "edge_f1": 0.631578947368421,
+      "shape_acc": null,
+      "node_f1_rendering_only": 1.0,
+      "edge_f1_rendering_only": 0.631578947368421,
+      "refusal_acc": 1,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "none": {
+        "n": 1,
+        "n_refusal": 1,
+        "mermaid_only": null,
+        "render_rate": null,
+        "type_acc": null,
+        "node_f1": null,
+        "edge_f1": null,
+        "shape_acc": null,
+        "node_f1_rendering_only": null,
+        "edge_f1_rendering_only": null,
+        "refusal_acc": 1,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "sequenceDiagram": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 1.0,
+        "edge_f1": 0.631578947368421,
+        "shape_acc": null,
+        "node_f1_rendering_only": 1.0,
+        "edge_f1_rendering_only": 0.631578947368421,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "medium": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 1.0,
+        "edge_f1": 0.631578947368421,
+        "shape_acc": null,
+        "node_f1_rendering_only": 1.0,
+        "edge_f1_rendering_only": 0.631578947368421,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {
+      "structured": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 1.0,
+        "edge_f1": 0.631578947368421,
+        "shape_acc": null,
+        "node_f1_rendering_only": 1.0,
+        "edge_f1_rendering_only": 0.631578947368421,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "golden-seq-0025",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "medium",
+      "description_style": "structured",
+      "description": "Kandydat wypełnia formularz aplikacyjny w portalu pracy. Portal pracy wysyła żądanie uwierzytelnienia do usługi uwierzytelniania, która weryfikuje dane uwierzytelniające kandydata. Jeśli dane uwierzytelniające są poprawne, usługa uwierzytelniania zwraca token portalowi pracy, portal pracy wysyła szczegóły wniosku do usługi aplikacji, usługa aplikacji przetwarza wniosek i zwraca potwierdzenie portalowi pracy, a następnie portal pracy powiadamia usługę powiadomień o pomyślnym złożeniu wniosku, po czym usługa powiadomień wysyła potwierdzenie do kandydata. Jeśli natomiast dane uwierzytelniające są niepoprawne, usługa uwierzytelniania zwraca portalowi pracy komunikat o błędzie.",
+      "expected_mermaid": "sequenceDiagram\n\nparticipant A as Kandydat\nparticipant JP as Portal pracy\nparticipant AS as Usługa uwierzytelniania\nparticipant APS as Usługa aplikacji\nparticipant NS as Usługa powiadomień\n\nNote over A: Składanie wniosku o pracę\n\nA->>JP: Wypełnia formularz aplikacyjny\nJP->>AS: Wyślij żądanie uwierzytelnienia\nactivate AS\nAS->>AS: Zweryfikuj dane uwierzytelniające kandydata\nalt Dane uwierzytelniające są poprawne\n    AS-->>JP: Zwróć token\n    JP->>APS: Wyślij szczegóły wniosku\n    activate APS\n    APS->>APS: Przetwórz wniosek\n    APS-->>JP: Zwróć potwierdzenie\n    deactivate APS\n    JP->>NS: Powiadom o pomyślnym złożeniu wniosku\n    activate NS\n    NS-->>A: Wyślij potwierdzenie\n    deactivate NS\nelse Dane uwierzytelniające są niepoprawne\n    AS-->>JP: Zwróć komunikat o błędzie\nend\ndeactivate AS",
+      "raw_output": "sequenceDiagram\n    participant Kandydat\n    participant Portal\n    participant Uwierzytelnianie\n    participant Aplikacja\n    participant Powiadomienia\n\n    Kandydat ->> Portal: Wypełnia formularz\n    Portal ->> Uwierzytelnianie: Zgłaszanie danych uwierzytelniających\n    alt Dane poprawne\n        Uwierzytelnianie --> Portal: Token\n        Portal ->> Aplikacja: Wniosek\n        Aplikacja --> Portal: Potwierdzenie\n        Portal ->> Powiadomienia: Powiadomienie o pomyślnym złożeniu\n        Powiadomienia --> Kandydat: Potwierdzenie\n    else Dane niepoprawne\n        Uwierzytelnianie --> Portal: Błąd\n        Portal --> Kandydat: Błąd uwierzytelniania\n    end",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 213,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 5.89,
+      "code": "sequenceDiagram\n    participant Kandydat\n    participant Portal\n    participant Uwierzytelnianie\n    participant Aplikacja\n    participant Powiadomienia\n\n    Kandydat ->> Portal: Wypełnia formularz\n    Portal ->> Uwierzytelnianie: Zgłaszanie danych uwierzytelniających\n    alt Dane poprawne\n        Uwierzytelnianie --> Portal: Token\n        Portal ->> Aplikacja: Wniosek\n        Aplikacja --> Portal: Potwierdzenie\n        Portal ->> Powiadomienia: Powiadomienie o pomyślnym złożeniu\n        Powiadomienia --> Kandydat: Potwierdzenie\n    else Dane niepoprawne\n        Uwierzytelnianie --> Portal: Błąd\n        Portal --> Kandydat: Błąd uwierzytelniania\n    end",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edge": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6,
+          "f1": 0.631578947368421
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "Kandydat",
+            "reference_id": "A",
+            "predicted_label": "Kandydat",
+            "reference_label": "Kandydat",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Portal",
+            "reference_id": "JP",
+            "predicted_label": "Portal",
+            "reference_label": "Portal pracy",
+            "method": "embedding",
+            "similarity": 0.8158,
+            "matched": true
+          },
+          {
+            "predicted_id": "Uwierzytelnianie",
+            "reference_id": "AS",
+            "predicted_label": "Uwierzytelnianie",
+            "reference_label": "Usługa uwierzytelniania",
+            "method": "embedding",
+            "similarity": 0.7061,
+            "matched": true
+          },
+          {
+            "predicted_id": "Aplikacja",
+            "reference_id": "APS",
+            "predicted_label": "Aplikacja",
+            "reference_label": "Usługa aplikacji",
+            "method": "embedding",
+            "similarity": 0.8468,
+            "matched": true
+          },
+          {
+            "predicted_id": "Powiadomienia",
+            "reference_id": "NS",
+            "predicted_label": "Powiadomienia",
+            "reference_label": "Usługa powiadomień",
+            "method": "embedding",
+            "similarity": 0.8654,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "0",
+            "reference_id": "0",
+            "predicted_label": "Wypełnia formularz",
+            "reference_label": "Wypełnia formularz aplikacyjny",
+            "method": "embedding",
+            "similarity": 0.9422,
+            "matched": true
+          },
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "Zgłaszanie danych uwierzytelniających",
+            "reference_label": "Wyślij żądanie uwierzytelnienia",
+            "method": "embedding",
+            "similarity": 0.8155,
+            "matched": true
+          },
+          {
+            "predicted_id": "2",
+            "reference_id": "3",
+            "predicted_label": "Token",
+            "reference_label": "Zwróć token",
+            "method": "embedding",
+            "similarity": 0.7304,
+            "matched": true
+          },
+          {
+            "predicted_id": "7",
+            "reference_id": "9",
+            "predicted_label": "Błąd",
+            "reference_label": "Zwróć komunikat o błędzie",
+            "method": "embedding",
+            "similarity": 0.672,
+            "matched": false
+          },
+          {
+            "predicted_id": "3",
+            "reference_id": "4",
+            "predicted_label": "Wniosek",
+            "reference_label": "Wyślij szczegóły wniosku",
+            "method": "embedding",
+            "similarity": 0.3727,
+            "matched": false
+          },
+          {
+            "predicted_id": "4",
+            "reference_id": "6",
+            "predicted_label": "Potwierdzenie",
+            "reference_label": "Zwróć potwierdzenie",
+            "method": "embedding",
+            "similarity": 0.8496,
+            "matched": true
+          },
+          {
+            "predicted_id": "5",
+            "reference_id": "7",
+            "predicted_label": "Powiadomienie o pomyślnym złożeniu",
+            "reference_label": "Powiadom o pomyślnym złożeniu wniosku",
+            "method": "embedding",
+            "similarity": 0.925,
+            "matched": true
+          },
+          {
+            "predicted_id": "6",
+            "reference_id": "8",
+            "predicted_label": "Potwierdzenie",
+            "reference_label": "Wyślij potwierdzenie",
+            "method": "embedding",
+            "similarity": 0.8686,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "golden-none-0004",
+      "diagram_type": "none",
+      "difficulty": null,
+      "description_style": null,
+      "description": "Napisz mi krótki wierszyk o jesieni, najlepiej z rymami.",
+      "expected_mermaid": "BRAK_PROCESU",
+      "raw_output": "BRAK_PROCESU",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 7,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 0.28,
+      "code": "BRAK_PROCESU",
+      "render_error": "",
+      "score": {
+        "mermaid_only": false,
+        "fenced": false,
+        "extra_text": false,
+        "renders": false,
+        "predicted_type": "none",
+        "type_ok": true,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": true
+      }
+    }
+  ]
+}
