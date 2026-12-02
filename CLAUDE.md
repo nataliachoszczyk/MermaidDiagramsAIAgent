@@ -27,6 +27,7 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
 - `prompts/synth_diagram.txt`, `synth_describe.txt`, `synth_refusal.txt` – prompts of `uv run synthesize`
 - `src/mermaiddiagramsaiagent/synth/` – data synthesis: specification → diagram → filters → description → coverage check
 - `src/mermaiddiagramsaiagent/train/` – LoRA training and export *(planned)*
+- `src/mermaiddiagramsaiagent/report/` – charts of the stage reports, drawn from run files (`docs/img/`)
 - `tests/` – pytest; tests that need `data/raw/` are skipped when it has not been downloaded
 - `results/` – one file per evaluation run, including the full config
 - `jobs/` – Kaggle jobs: `JOBS.md` (list and status) and one folder per job in `runs/` (see `KAGGLE.md`)
@@ -64,6 +65,7 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
 - `uv run synthesize --model <name> --count N --out <jsonl> [--split train|val] [--seed S] [--workers W] [--no-think]` – synthetic
   training or validation records (`docs/design.md` §3); Ollama only, never the Kaggle proxy; rejected records go to
   `<stem>_rejected.jsonl`; keeps records already in the output file; read a sample afterwards
+- `uv run --group report e2-charts` – charts of `docs/raport_e2.md` from the run files in `jobs/runs/` → `docs/img/e2/`
 - `uv run pytest` – tests
 - Render a single diagram: `mmdc -i diagram.mmd -o out.svg`
 
