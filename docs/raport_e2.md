@@ -59,9 +59,48 @@ Wykresy rysuje `uv run --group report e2-charts` z tych samych plików wyników.
 
 ![Węzły F1 i krawędzie F1: zero-shot i few-shot z E1 oraz LoRA 2000 z E2, dla Qwen3 1.7B, Qwen3 4B i Gemini 3 Flash](img/e2/przed_po.png)
 
-*Rys. 1. Przed i po douczeniu. LoRA = 2000 rekordów, bez przykładów w prompcie; Gemini nie był douczany.*
+*Rys. 1. Skrót wyników: przed i po douczeniu. LoRA = 2000 rekordów, bez przykładów w prompcie; Gemini 3 Flash
+to model odniesienia bez douczania (szczegóły w §4.1).*
 
-### 4.1 Ogółem: Qwen3 4B
+### 4.1 Wszystkie douczone modele i Gemini 3 Flash
+
+Gemini z E1: ten sam golden set, prompt, few-shot (3 przykłady), temperatura 0, myślenie wyłączone; działa
+przez Kaggle Model Proxy, Qwen3 lokalnie w Ollama.
+
+Wszystkie douczone modele obok Gemini. Pogrubione: wiersz „ogółem” i kolumny głównego porównania z rys. 1
+(Gemini few-shot jako najsilniejszy punkt odniesienia, LoRA 2000 obu modeli). Wyniki Qwen3 bez douczania (E1)
+są w §4.2–4.6.
+
+| Miara | Gemini zero-shot | **Gemini few-shot** | 4B LoRA 500 | 4B LoRA 1000 | **4B LoRA 2000** | 1.7B LoRA 500 | 1.7B LoRA 1000 | **1.7B LoRA 2000** |
+|---|---|---|---|---|---|---|---|---|
+| typ diagramu OK | 125 z 125 | 124 z 125 | 124 z 125 | 125 z 125 | 123 z 125 | 124 z 125 | 120 z 125 | 123 z 125 |
+| renderuje się | 125 z 125 | 125 z 125 | 122 z 125 | 123 z 125 | 124 z 125 | 125 z 125 | 124 z 125 | 124 z 125 |
+| **węzły F1** | **0,88** | **0,96** | **0,89** | **0,93** | **0,92** | **0,89** | **0,87** | **0,90** |
+| **krawędzie F1** | **0,78** | **0,88** | **0,70** | **0,78** | **0,79** | **0,65** | **0,67** | **0,74** |
+| kształty OK (flowchart) | 0,87 | 0,99 | 0,98 | 0,99 | 0,99 | 0,97 | 0,98 | 1,00 |
+| odmowa poprawna | 5 z 5 | 5 z 5 | 5 z 5 | 5 z 5 | 5 z 5 | 4 z 5 | 4 z 5 | 4 z 5 |
+| przykłady w prompcie | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Ogółem oraz według typu, stylu i trudności (węzły F1 / krawędzie F1):
+
+| Grupa | n | Gemini zero-shot | **Gemini few-shot** | 4B LoRA 500 | 4B LoRA 1000 | **4B LoRA 2000** | 1.7B LoRA 500 | 1.7B LoRA 1000 | **1.7B LoRA 2000** |
+|---|---|---|---|---|---|---|---|---|---|
+| **ogółem** | **125** | **0,88 / 0,78** | **0,96 / 0,88** | **0,89 / 0,70** | **0,93 / 0,78** | **0,92 / 0,79** | **0,89 / 0,65** | **0,87 / 0,67** | **0,90 / 0,74** |
+| flowchart | 91 | 0,85 / 0,77 | 0,95 / 0,89 | 0,89 / 0,72 | 0,92 / 0,80 | 0,91 / 0,80 | 0,88 / 0,69 | 0,91 / 0,73 | 0,91 / 0,79 |
+| sequenceDiagram | 34 | 0,97 / 0,81 | 0,99 / 0,85 | 0,88 / 0,66 | 0,94 / 0,74 | 0,95 / 0,76 | 0,92 / 0,54 | 0,77 / 0,49 | 0,88 / 0,59 |
+| brief | 41 | 0,89 / 0,80 | 0,96 / 0,88 | 0,92 / 0,74 | 0,94 / 0,76 | 0,94 / 0,78 | 0,89 / 0,58 | 0,89 / 0,62 | 0,92 / 0,70 |
+| natural | 41 | 0,85 / 0,69 | 0,96 / 0,84 | 0,87 / 0,65 | 0,91 / 0,75 | 0,88 / 0,72 | 0,86 / 0,61 | 0,81 / 0,60 | 0,88 / 0,68 |
+| structured | 43 | 0,91 / 0,83 | 0,98 / 0,91 | 0,87 / 0,72 | 0,94 / 0,84 | 0,95 / 0,87 | 0,91 / 0,76 | 0,91 / 0,78 | 0,91 / 0,83 |
+| easy | 12 | 0,85 / 0,71 | 0,96 / 0,85 | 0,90 / 0,82 | 0,97 / 0,87 | 0,86 / 0,76 | 0,91 / 0,65 | 0,74 / 0,58 | 0,86 / 0,70 |
+| medium | 100 | 0,88 / 0,78 | 0,96 / 0,88 | 0,90 / 0,70 | 0,93 / 0,78 | 0,92 / 0,79 | 0,88 / 0,66 | 0,89 / 0,69 | 0,92 / 0,75 |
+| hard | 13 | 0,96 / 0,85 | 0,99 / 0,89 | 0,75 / 0,57 | 0,90 / 0,71 | 0,97 / 0,80 | 0,90 / 0,59 | 0,85 / 0,60 | 0,86 / 0,66 |
+
+![Mapa ciepła: węzły F1 i krawędzie F1 dla każdego modelu i ustawienia, ogółem oraz według typu diagramu, stylu opisu i trudności](img/e2/mapa_wynikow.png)
+
+*Rys. 2. Wszystkie wyniki z §4.1–4.6 na jednej mapie; ciemniejsze pole = wyższe F1. Grupy easy
+i hard mają tylko 12 i 13 diagramów.*
+
+### 4.2 Ogółem: Qwen3 4B
 
 | Miara | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 | LoRA 2000 |
 |---|---|---|---|---|---|
@@ -73,7 +112,7 @@ Wykresy rysuje `uv run --group report e2-charts` z tych samych plików wyników.
 | odmowa poprawna | 5 z 5 | 5 z 5 | 5 z 5 | 5 z 5 | 5 z 5 |
 | ucięte odpowiedzi | 0 | 0 | 2 | 0 | 0 |
 
-### 4.2 Ogółem: Qwen3 1.7B
+### 4.3 Ogółem: Qwen3 1.7B
 
 | Miara | zero-shot (E1) | few-shot (E1) | LoRA 500 | LoRA 1000 | LoRA 2000 |
 |---|---|---|---|---|---|
@@ -85,7 +124,7 @@ Wykresy rysuje `uv run --group report e2-charts` z tych samych plików wyników.
 | odmowa poprawna | 3 z 5 | 4 z 5 | 4 z 5 | 4 z 5 | 4 z 5 |
 | ucięte odpowiedzi | 2 | 1 | 0 | 0 | 0 |
 
-### 4.3 Według typu diagramu (węzły F1 / krawędzie F1)
+### 4.4 Według typu diagramu (węzły F1 / krawędzie F1)
 
 Qwen3 4B:
 
@@ -103,10 +142,10 @@ Qwen3 1.7B:
 
 ![Węzły F1 i krawędzie F1 według typu diagramu: zero-shot, few-shot i LoRA 2000 dla Qwen3 1.7B, Qwen3 4B i Gemini 3 Flash](img/e2/typ_diagramu.png)
 
-*Rys. 2. Wyniki według typu diagramu. Qwen3 1.7B zero-shot rysował każdy diagram sekwencji jako flowchart
+*Rys. 3. Wyniki według typu diagramu. Qwen3 1.7B zero-shot rysował każdy diagram sekwencji jako flowchart
 (0,00).*
 
-### 4.4 Według stylu opisu (węzły F1 / krawędzie F1)
+### 4.5 Według stylu opisu (węzły F1 / krawędzie F1)
 
 Qwen3 4B:
 
@@ -124,7 +163,7 @@ Qwen3 1.7B:
 | natural | 41 | 0,15 / 0,07 | 0,72 / 0,50 | 0,86 / 0,61 | 0,81 / 0,60 | 0,88 / 0,68 |
 | structured | 43 | 0,32 / 0,18 | 0,75 / 0,60 | 0,91 / 0,76 | 0,91 / 0,78 | 0,91 / 0,83 |
 
-### 4.5 Według trudności (węzły F1 / krawędzie F1)
+### 4.6 Według trudności (węzły F1 / krawędzie F1)
 
 Qwen3 4B:
 
@@ -141,39 +180,6 @@ Qwen3 1.7B:
 | easy | 12 | 0,00 / 0,00 | 0,50 / 0,41 | 0,91 / 0,65 | 0,74 / 0,58 | 0,86 / 0,70 |
 | hard | 13 | 0,34 / 0,19 | 0,67 / 0,42 | 0,90 / 0,59 | 0,85 / 0,60 | 0,86 / 0,66 |
 | medium | 100 | 0,24 / 0,13 | 0,76 / 0,57 | 0,88 / 0,66 | 0,89 / 0,69 | 0,92 / 0,75 |
-
-![Mapa ciepła: węzły F1 i krawędzie F1 dla każdego modelu i ustawienia, ogółem oraz według typu diagramu, stylu opisu i trudności](img/e2/mapa_wynikow.png)
-
-*Rys. 3. Wszystkie wyniki z §4.1–4.5 i Gemini na jednej mapie; ciemniejsze pole = wyższe F1. Grupy easy
-i hard mają tylko 12 i 13 diagramów.*
-
-### 4.6 Porównanie z Gemini 3 Flash
-
-Gemini z E1: ten sam golden set, prompt, few-shot (3 przykłady), temperatura 0, myślenie wyłączone; działa
-przez Kaggle Model Proxy, Qwen3 lokalnie w Ollama.
-
-| Miara | Gemini zero-shot | Gemini few-shot | 4B LoRA 1000 | 4B LoRA 2000 | 1.7B LoRA 2000 |
-|---|---|---|---|---|---|
-| typ diagramu OK | 125 z 125 | 124 z 125 | 125 z 125 | 123 z 125 | 123 z 125 |
-| renderuje się | 125 z 125 | 125 z 125 | 123 z 125 | 124 z 125 | 124 z 125 |
-| **węzły F1** | **0,88** | **0,96** | **0,93** | **0,92** | **0,90** |
-| **krawędzie F1** | **0,78** | **0,88** | **0,78** | **0,79** | **0,74** |
-| kształty OK (flowchart) | 0,87 | 0,99 | 0,99 | 0,99 | 1,00 |
-| odmowa poprawna | 5 z 5 | 5 z 5 | 5 z 5 | 5 z 5 | 4 z 5 |
-| przykłady w prompcie | 0 | 3 | 0 | 0 | 0 |
-
-Według typu, stylu i trudności (węzły F1 / krawędzie F1):
-
-| Grupa | n | Gemini zero-shot | Gemini few-shot | 4B LoRA 1000 | 4B LoRA 2000 | 1.7B LoRA 2000 |
-|---|---|---|---|---|---|---|
-| flowchart | 91 | 0,85 / 0,77 | 0,95 / 0,89 | 0,92 / 0,80 | 0,91 / 0,80 | 0,91 / 0,79 |
-| sequenceDiagram | 34 | 0,97 / 0,81 | 0,99 / 0,85 | 0,94 / 0,74 | 0,95 / 0,76 | 0,88 / 0,59 |
-| brief | 41 | 0,89 / 0,80 | 0,96 / 0,88 | 0,94 / 0,76 | 0,94 / 0,78 | 0,92 / 0,70 |
-| natural | 41 | 0,85 / 0,69 | 0,96 / 0,84 | 0,91 / 0,75 | 0,88 / 0,72 | 0,88 / 0,68 |
-| structured | 43 | 0,91 / 0,83 | 0,98 / 0,91 | 0,94 / 0,84 | 0,95 / 0,87 | 0,91 / 0,83 |
-| easy | 12 | 0,85 / 0,71 | 0,96 / 0,85 | 0,97 / 0,87 | 0,86 / 0,76 | 0,86 / 0,70 |
-| medium | 100 | 0,88 / 0,78 | 0,96 / 0,88 | 0,93 / 0,78 | 0,92 / 0,79 | 0,92 / 0,75 |
-| hard | 13 | 0,96 / 0,85 | 0,99 / 0,89 | 0,90 / 0,71 | 0,97 / 0,80 | 0,86 / 0,66 |
 
 ## 5. Analiza
 
@@ -235,7 +241,7 @@ krawędź prowadzi prosto do rombu (`report/patterns.py`).
 - Z większą liczbą danych nawyk słabnie (4B: 56 → 44 → 38). Round trip go nie wyłapie, bo duży model rysuje
   tak samo; trzeba go ograniczyć w prompcie syntezy (`prompts/synth_diagram.txt`).
 
-**4. Douczony 4B przegania Gemini 3 Flash bez przykładów, ale nie Gemini z przykładami** (§4.6, rys. 1, 3 i 4).
+**4. Douczony 4B przegania Gemini 3 Flash bez przykładów, ale nie Gemini z przykładami** (§4.1, rys. 1, 2 i 4).
 - **Wobec Gemini zero-shot:** 4B LoRA 2000 ma lepsze węzły (0,92 wobec 0,88) i takie same krawędzie
   (0,79 wobec 0,78); na flowchartach jest lepszy w obu miarach (0,91 / 0,80 wobec 0,85 / 0,77).
 - **Wobec Gemini few-shot zostaje luka** 0,04 / 0,09 (0,92 / 0,79 wobec 0,96 / 0,88), największa na
