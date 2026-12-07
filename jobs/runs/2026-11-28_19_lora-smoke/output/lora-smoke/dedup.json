@@ -1,0 +1,10 @@
+{
+  "threshold": 0.9,
+  "train_in": 16,
+  "train_dropped": {},
+  "train_out": 16,
+  "limit": null,
+  "val_in": 8,
+  "val_dropped": {},
+  "val_out": 8
+}

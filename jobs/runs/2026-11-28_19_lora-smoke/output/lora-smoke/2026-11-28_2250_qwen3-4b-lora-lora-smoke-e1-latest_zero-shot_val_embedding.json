@@ -1,0 +1,315 @@
+{
+  "config": {
+    "date": "2026-11-28T22:50:07",
+    "model": "qwen3-4b-lora-lora-smoke-e1:latest",
+    "model_digest": "4209635c4e39c8ab1e1516485f4ea1d57913abf7bbd0911c0ad5d3ceeb5408fe",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://127.0.0.1:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": null,
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": false,
+    "limit": null,
+    "sample": 2,
+    "ids": null,
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "/tmp/finetune/lora-smoke/data/val.jsonl",
+    "data_sha256": "eda5c5804c51de550d71d49b9f2347180970af72e2ebe20a1af8e4591e8e8c34",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://127.0.0.1:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "12.2.0",
+    "git_commit": "a5bb058ab1138c2bb26bd39d08c39d1228c2340e"
+  },
+  "summary": {
+    "overall": {
+      "n": 2,
+      "n_refusal": 0,
+      "mermaid_only": 1,
+      "render_rate": 1,
+      "type_acc": 0.5,
+      "node_f1": 0.4444444444444445,
+      "edge_f1": 0.3333333333333333,
+      "shape_acc": null,
+      "node_f1_rendering_only": 0.4444444444444445,
+      "edge_f1_rendering_only": 0.3333333333333333,
+      "refusal_acc": null,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "flowchart": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0,
+        "node_f1": 0.0,
+        "edge_f1": 0.0,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.0,
+        "edge_f1_rendering_only": 0.0,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "sequenceDiagram": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.888888888888889,
+        "edge_f1": 0.6666666666666666,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.888888888888889,
+        "edge_f1_rendering_only": 0.6666666666666666,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "medium": {
+        "n": 2,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0.5,
+        "node_f1": 0.4444444444444445,
+        "edge_f1": 0.3333333333333333,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.4444444444444445,
+        "edge_f1_rendering_only": 0.3333333333333333,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {
+      "brief": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.888888888888889,
+        "edge_f1": 0.6666666666666666,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.888888888888889,
+        "edge_f1_rendering_only": 0.6666666666666666,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "natural": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0,
+        "node_f1": 0.0,
+        "edge_f1": 0.0,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.0,
+        "edge_f1_rendering_only": 0.0,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "synth-train-flow-00003",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Sprawdza się dostępność sali, a jeśli sala jest dostępna, zatwierdza się rezerwację sali. Jeśli sala nie jest dostępna, sprawdza się ponownie dostępność sali. Po zatwierdzeniu rezerwacji wybiera się referenta i kontaktuje się z nim. Czy referent potwierdził udział? Jeśli tak, przygotowuje się materiały prezentacji. Jeśli nie, ponownie wybiera się referenta i kontaktuje się z nim. Po przygotowaniu materiałów otwiera się sesję dla uczestników.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność sali]\n    B --> C{Czy sala jest dostępna?}\n    C -->|Tak| D[Zatwierdź rezerwację sali]\n    C -->|Nie| B\n    D --> E[Wybierz referenta i skontaktuj się z nim]\n    E --> F{Czy referent potwierdził udział?}\n    F -->|Tak| G[Przygotuj materiały prezentacji]\n    F -->|Nie| E\n    G --> H[Otwórz sesję dla uczestników]\n    H --> Z([Koniec])",
+      "raw_output": "sequenceDiagram\n    participant U as Użytkownik\n    participant S as System\n    participant R as Referent\n    participant M as Materiały\n\n    U->>S: Prośba o rezerwację sali\n    S->>S: Sprawdza dostępność sali\n    alt Sala dostępna\n        S->>S: Zatwierdza rezerwację\n        S->>S: Wybiera referenta\n        S->>R: Kontaktuje się z referentem\n        R->>S: Potwierdza udział\n        alt Tak\n            S->>M: Przygotowuje materiały\n            S->>S: Otwiera sesję\n        else Nie\n            S->>S: Wybiera nowego referenta\n            S->>R: Kontaktuje się z nowym referentem\n            R->>S: Potwierdza udział\n            S->>M: Przygotowuje materiały\n            S->>S: Otwiera sesję\n        end\n    else Sala nie dostępna\n        S->>S: Sprawdza ponownie dostępność\n        loop Az dostępność\n            S->>S: Sprawdza dostępność\n        end\n    end",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 281,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 100.56,
+      "code": "sequenceDiagram\n    participant U as Użytkownik\n    participant S as System\n    participant R as Referent\n    participant M as Materiały\n\n    U->>S: Prośba o rezerwację sali\n    S->>S: Sprawdza dostępność sali\n    alt Sala dostępna\n        S->>S: Zatwierdza rezerwację\n        S->>S: Wybiera referenta\n        S->>R: Kontaktuje się z referentem\n        R->>S: Potwierdza udział\n        alt Tak\n            S->>M: Przygotowuje materiały\n            S->>S: Otwiera sesję\n        else Nie\n            S->>S: Wybiera nowego referenta\n            S->>R: Kontaktuje się z nowym referentem\n            R->>S: Potwierdza udział\n            S->>M: Przygotowuje materiały\n            S->>S: Otwiera sesję\n        end\n    else Sala nie dostępna\n        S->>S: Sprawdza ponownie dostępność\n        loop Az dostępność\n            S->>S: Sprawdza dostępność\n        end\n    end",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": false,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-seq-00009",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "medium",
+      "description_style": "brief",
+      "description": "Ja wysłałem zamówienie z danymi, Faktura przesłała dane do generowania faktury, System księgowy sprawdził dane i zaktualizował numerację, wygenerował fakturę do weryfikacji, Pracownik księgowy zwrócił fakturę z uwagami, System księgowy dokonał poprawek, przesłał ponownie do zatwierdzenia, zatwierdził fakturę, wysłał potwierdzenie weryfikacji, a Faktura wysłała fakturę VAT w formacie PDF Klientowi.",
+      "expected_mermaid": "sequenceDiagram\n    participant K as Klient\n    participant F as Faktura\n    participant S as System księgowy\n    participant P as Pracownik księgowy\n\n    K->>F: Wysłał zamówienie z danymi\n    F->>S: Przesłał dane do generowania faktury\n    S->>S: Sprawdził dane i zaktualizował numerację\n    S->>P: Wygenerował fakturę do weryfikacji\n    opt Weryfikacja wymaga zmian\n        P->>S: Zwrócił fakturę z uwagami\n        S->>S: Dokonał poprawek\n        S->>P: Przesłał ponownie do zatwierdzenia\n    end\n    P->>S: Zatwierdził fakturę\n    S->>F: Wysłał potwierdzenie weryfikacji\n    F->>K: Wysłał fakturę VAT w formacie PDF",
+      "raw_output": "sequenceDiagram\n    participant U as Użytkownik\n    participant F as Faktura\n    participant K as System księgowy\n    participant P as Pracownik księgowy\n\n    U->>F: Wysłał zamówienie z danymi\n    F->>K: Przesłał dane do generowania faktury\n    K->>K: Sprawdził dane i zaktualizował numerację\n    K->>K: Wygenerował fakturę do weryfikacji\n    K->>P: Przesłał fakturę do weryfikacji\n    P->>K: Zwrócił fakturę z uwagami\n    K->>K: Dokonał poprawek\n    K->>K: Przesłał ponownie do zatwierdzenia\n    K->>K: Zatwierdził fakturę\n    K->>F: Wysłał potwierdzenie weryfikacji\n    F->>Klient: Wysłała fakturę VAT w formacie PDF Klientowi",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 240,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 5.76,
+      "code": "sequenceDiagram\n    participant U as Użytkownik\n    participant F as Faktura\n    participant K as System księgowy\n    participant P as Pracownik księgowy\n\n    U->>F: Wysłał zamówienie z danymi\n    F->>K: Przesłał dane do generowania faktury\n    K->>K: Sprawdził dane i zaktualizował numerację\n    K->>K: Wygenerował fakturę do weryfikacji\n    K->>P: Przesłał fakturę do weryfikacji\n    P->>K: Zwrócił fakturę z uwagami\n    K->>K: Dokonał poprawek\n    K->>K: Przesłał ponownie do zatwierdzenia\n    K->>K: Zatwierdził fakturę\n    K->>F: Wysłał potwierdzenie weryfikacji\n    F->>Klient: Wysłała fakturę VAT w formacie PDF Klientowi",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889
+        },
+        "edge": {
+          "precision": 0.6363636363636364,
+          "recall": 0.7,
+          "f1": 0.6666666666666666
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Faktura",
+            "reference_label": "Faktura",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "S",
+            "predicted_label": "System księgowy",
+            "reference_label": "System księgowy",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "P",
+            "reference_id": "P",
+            "predicted_label": "Pracownik księgowy",
+            "reference_label": "Pracownik księgowy",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Klient",
+            "reference_id": "K",
+            "predicted_label": "Klient",
+            "reference_label": "Klient",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "Przesłał dane do generowania faktury",
+            "reference_label": "Przesłał dane do generowania faktury",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "2",
+            "reference_id": "2",
+            "predicted_label": "Sprawdził dane i zaktualizował numerację",
+            "reference_label": "Sprawdził dane i zaktualizował numerację",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "6",
+            "reference_id": "5",
+            "predicted_label": "Dokonał poprawek",
+            "reference_label": "Dokonał poprawek",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "4",
+            "reference_id": "3",
+            "predicted_label": "Przesłał fakturę do weryfikacji",
+            "reference_label": "Wygenerował fakturę do weryfikacji",
+            "method": "embedding",
+            "similarity": 0.9229,
+            "matched": true
+          },
+          {
+            "predicted_id": "5",
+            "reference_id": "4",
+            "predicted_label": "Zwrócił fakturę z uwagami",
+            "reference_label": "Zwrócił fakturę z uwagami",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "9",
+            "reference_id": "8",
+            "predicted_label": "Wysłał potwierdzenie weryfikacji",
+            "reference_label": "Wysłał potwierdzenie weryfikacji",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "10",
+            "reference_id": "9",
+            "predicted_label": "Wysłała fakturę VAT w formacie PDF Klientowi",
+            "reference_label": "Wysłał fakturę VAT w formacie PDF",
+            "method": "embedding",
+            "similarity": 0.8947,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      }
+    }
+  ]
+}

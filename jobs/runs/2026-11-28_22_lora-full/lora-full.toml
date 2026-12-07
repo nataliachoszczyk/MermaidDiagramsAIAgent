@@ -1,0 +1,22 @@
+# E2 main run: all synthetic training records.
+base_model = "Qwen/Qwen3-4B-Instruct-2507"   # HF weights of the base model of E1
+ollama_base = "qwen3:4b-instruct-2507-q8_0"  # its Ollama build: chat template and quantization of the export
+train = ["data/synthetic/train.jsonl"]       # synth-full after the round trip (filter-synth)
+val = ["data/synthetic/val.jsonl"]
+
+val_sample = 0     # all of val for checkpoint selection
+golden_sample = 0  # all 130 golden records
+
+[lora]
+r = 16
+alpha = 32
+dropout = 0.05
+
+[training]
+epochs = 3
+lr = 2e-4
+batch_size = 1
+grad_accum = 8
+max_length = 2048
+warmup_ratio = 0.03
+seed = 0

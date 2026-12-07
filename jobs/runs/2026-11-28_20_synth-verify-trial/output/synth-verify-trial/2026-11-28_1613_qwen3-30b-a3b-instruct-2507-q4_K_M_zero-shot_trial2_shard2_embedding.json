@@ -1,0 +1,2033 @@
+{
+  "config": {
+    "date": "2026-11-28T16:13:48",
+    "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+    "model_digest": "19e422b0231392335cfc49cfd172de7034bb1aeabb08aa307cce745c60b272fe",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://127.0.0.1:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": null,
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": false,
+    "limit": null,
+    "sample": null,
+    "ids": null,
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "/tmp/verify-shards/trial2_shard2.jsonl",
+    "data_sha256": "3f3c691cdb224b4184f936c97446b7c5ebb4ed33500e75b2113b879c798e565f",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://127.0.0.1:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "12.2.0",
+    "git_commit": "0c1f1dddb678bf18ca9ff9f75193b1d437b6bddf"
+  },
+  "summary": {
+    "overall": {
+      "n": 17,
+      "n_refusal": 1,
+      "mermaid_only": 1,
+      "render_rate": 1,
+      "type_acc": 0.9375,
+      "node_f1": 0.7792799963824237,
+      "edge_f1": 0.6398393563793078,
+      "shape_acc": 0.9643939393939394,
+      "node_f1_rendering_only": 0.7792799963824237,
+      "edge_f1_rendering_only": 0.6398393563793078,
+      "refusal_acc": 1,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "flowchart": {
+        "n": 11,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.8102658533239295,
+        "edge_f1": 0.6773872263002698,
+        "shape_acc": 0.9643939393939394,
+        "node_f1_rendering_only": 0.8102658533239295,
+        "edge_f1_rendering_only": 0.6773872263002698,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "none": {
+        "n": 1,
+        "n_refusal": 1,
+        "mermaid_only": null,
+        "render_rate": null,
+        "type_acc": null,
+        "node_f1": null,
+        "edge_f1": null,
+        "shape_acc": null,
+        "node_f1_rendering_only": null,
+        "edge_f1_rendering_only": null,
+        "refusal_acc": 1,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "sequenceDiagram": {
+        "n": 5,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0.8,
+        "node_f1": 0.7111111111111111,
+        "edge_f1": 0.5572340425531915,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.7111111111111111,
+        "edge_f1_rendering_only": 0.5572340425531915,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 6,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.7388888888888888,
+        "edge_f1": 0.5674603174603174,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.7388888888888888,
+        "edge_f1_rendering_only": 0.5674603174603174,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "hard": {
+        "n": 3,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.9398762157382847,
+        "edge_f1": 0.8537234042553192,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.9398762157382847,
+        "edge_f1_rendering_only": 0.8537234042553192,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "medium": {
+        "n": 7,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0.8571428571428571,
+        "node_f1": 0.7450739945100847,
+        "edge_f1": 0.6102139406487233,
+        "shape_acc": 0.9216666666666666,
+        "node_f1_rendering_only": 0.7450739945100847,
+        "edge_f1_rendering_only": 0.6102139406487233,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {
+      "brief": {
+        "n": 6,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.8274572649572649,
+        "edge_f1": 0.7349537037037037,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.8274572649572649,
+        "edge_f1_rendering_only": 0.7349537037037037,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "natural": {
+        "n": 8,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0.875,
+        "node_f1": 0.7558241869040417,
+        "edge_f1": 0.5972134349808379,
+        "shape_acc": 0.9216666666666666,
+        "node_f1_rendering_only": 0.7558241869040417,
+        "edge_f1_rendering_only": 0.5972134349808379,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "structured": {
+        "n": 2,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.7285714285714285,
+        "edge_f1": 0.525,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.7285714285714285,
+        "edge_f1_rendering_only": 0.525,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "synth-train-flow-00003",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Sprawdza się dostępność miejsc, a jeśli są wolne, zapisuje się dane uczestnika. Jeśli nie ma wolnych miejsc, wysyła się informację o braku miejsc. Następnie sprawdza się płatność; jeśli została potwierdzona, wysyła się potwierdzenie rejestracji. Jeśli płatność nie została potwierdzona, wysyła się przypomnienie płatności i ponownie sprawdza się płatność, dopóki nie zostanie potwierdzona. W przypadku braku miejsc proces kończy się po wysłaniu odpowiedniej informacji.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność miejsc]\n    B --> C{Czy są wolne miejsca?}\n    C -->|Tak| D[Zapisz dane uczestnika]\n    C -->|Nie| E[Wyślij informację o braku miejsc]\n    E --> Z([Koniec])\n    D --> F[Sprawdź płatność]\n    F --> G{Czy płatność została potwierdzona?}\n    G -->|Tak| H[Wyślij potwierdzenie rejestracji]\n    G -->|Nie| I[Wyślij przypomnienie płatności]\n    I --> J[Sprawdź ponownie płatność]\n    J --> G\n    H --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Sprawdza się dostępność miejsc] --> B{Czy są wolne?}\n    B -- Tak --> C[Zapisuje się dane uczestnika]\n    B -- Nie --> D[Wysyła się informację o braku miejsc]\n    C --> E[Sprawdza się płatność]\n    D --> Z[Proces kończy się]\n    E --> F{Czy płatność została potwierdzona?}\n    F -- Tak --> G[Wysyła się potwierdzenie rejestracji]\n    G --> Z\n    F -- Nie --> H[Wysyła się przypomnienie płatności]\n    H --> I[Sprawdza się płatność]\n    I --> F",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 166,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 203.13,
+      "code": "flowchart TD\n    A[Sprawdza się dostępność miejsc] --> B{Czy są wolne?}\n    B -- Tak --> C[Zapisuje się dane uczestnika]\n    B -- Nie --> D[Wysyła się informację o braku miejsc]\n    C --> E[Sprawdza się płatność]\n    D --> Z[Proces kończy się]\n    E --> F{Czy płatność została potwierdzona?}\n    F -- Tak --> G[Wysyła się potwierdzenie rejestracji]\n    G --> Z\n    F -- Nie --> H[Wysyła się przypomnienie płatności]\n    H --> I[Sprawdza się płatność]\n    I --> F",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "f1": 0.9523809523809523
+        },
+        "edge": {
+          "precision": 0.8181818181818182,
+          "recall": 0.75,
+          "f1": 0.7826086956521738
+        },
+        "shape_acc": 0.9,
+        "node_pairs": [
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Czy płatność została potwierdzona?",
+            "reference_label": "Czy płatność została potwierdzona?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdza się dostępność miejsc",
+            "reference_label": "Sprawdź dostępność miejsc",
+            "method": "embedding",
+            "similarity": 0.8846,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy są wolne?",
+            "reference_label": "Czy są wolne miejsca?",
+            "method": "embedding",
+            "similarity": 0.845,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Zapisuje się dane uczestnika",
+            "reference_label": "Zapisz dane uczestnika",
+            "method": "embedding",
+            "similarity": 0.941,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Wysyła się informację o braku miejsc",
+            "reference_label": "Wyślij informację o braku miejsc",
+            "method": "embedding",
+            "similarity": 0.8737,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "J",
+            "predicted_label": "Sprawdza się płatność",
+            "reference_label": "Sprawdź ponownie płatność",
+            "method": "embedding",
+            "similarity": 0.8227,
+            "matched": true
+          },
+          {
+            "predicted_id": "Z",
+            "reference_id": "Z",
+            "predicted_label": "Proces kończy się",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7409,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "H",
+            "predicted_label": "Wysyła się potwierdzenie rejestracji",
+            "reference_label": "Wyślij potwierdzenie rejestracji",
+            "method": "embedding",
+            "similarity": 0.887,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "I",
+            "predicted_label": "Wysyła się przypomnienie płatności",
+            "reference_label": "Wyślij przypomnienie płatności",
+            "method": "embedding",
+            "similarity": 0.9109,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "F",
+            "predicted_label": "Sprawdza się płatność",
+            "reference_label": "Sprawdź płatność",
+            "method": "embedding",
+            "similarity": 0.9097,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00005",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "brief",
+      "description": "Sprawdź dokumenty rozliczeniowe; jeśli wszystkie dokumenty są kompletny, przygotuj zestawienie księgowania; jeśli nie, ponownie sprawdź dokumenty rozliczeniowe; sprawdź zgodność z polityką księgową; jeśli zgodność jest spełniona, zatwierdź rozliczenie przez księgowego; jeśli nie, ponownie przygotuj zestawienie księgowania; wyślij potwierdzenie do działu finansów.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dokumenty rozliczeniowe]\n    B --> C{Czy wszystkie dokumenty są kompletny?}\n    C -->|Tak| D[Przygotuj zestawienie księgowania]\n    C -->|Nie| B\n    D --> E[Sprawdź zgodność z polityką księgową]\n    E --> F{Czy zgodność jest spełniona?}\n    F -->|Tak| G[Zatwierdź rozliczenie przez księgowego]\n    F -->|Nie| D\n    G --> H[Wyślij potwierdzenie do działu finansów]\n    H --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Sprawdź dokumenty rozliczeniowe] --> B{Czy wszystkie dokumenty są kompletny?}\n    B -- Tak --> C[Przygotuj zestawienie księgowania]\n    B -- Nie --> A\n    C --> D[Sprawdź zgodność z polityką księgową]\n    D -- Czy zgodność jest spełniona? --> E{Czy zgodność jest spełniona?}\n    E -- Tak --> F[Zatwierdź rozliczenie przez księgowego]\n    E -- Nie --> C\n    F --> G[Wyślij potwierdzenie do działu finansów]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 153,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 76.86,
+      "code": "flowchart TD\n    A[Sprawdź dokumenty rozliczeniowe] --> B{Czy wszystkie dokumenty są kompletny?}\n    B -- Tak --> C[Przygotuj zestawienie księgowania]\n    B -- Nie --> A\n    C --> D[Sprawdź zgodność z polityką księgową]\n    D -- Czy zgodność jest spełniona? --> E{Czy zgodność jest spełniona?}\n    E -- Tak --> F[Zatwierdź rozliczenie przez księgowego]\n    E -- Nie --> C\n    F --> G[Wyślij potwierdzenie do działu finansów]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "f1": 0.8750000000000001
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdź dokumenty rozliczeniowe",
+            "reference_label": "Sprawdź dokumenty rozliczeniowe",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy wszystkie dokumenty są kompletny?",
+            "reference_label": "Czy wszystkie dokumenty są kompletny?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przygotuj zestawienie księgowania",
+            "reference_label": "Przygotuj zestawienie księgowania",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Sprawdź zgodność z polityką księgową",
+            "reference_label": "Sprawdź zgodność z polityką księgową",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Czy zgodność jest spełniona?",
+            "reference_label": "Czy zgodność jest spełniona?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Zatwierdź rozliczenie przez księgowego",
+            "reference_label": "Zatwierdź rozliczenie przez księgowego",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "H",
+            "predicted_label": "Wyślij potwierdzenie do działu finansów",
+            "reference_label": "Wyślij potwierdzenie do działu finansów",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00015",
+      "diagram_type": "flowchart",
+      "difficulty": "hard",
+      "description_style": "natural",
+      "description": "Sprawdza się, czy pacjent ma wizytę zaplanowaną. Jeśli wizyta jest zaplanowana, przypisuje się pacjenta do gabinetu. Jeśli nie, sprawdza się, czy pacjent ma kartę pacjenta. Jeśli karta nie istnieje, tworzy się nową kartę pacjenta. Jeśli karta istnieje, wyświetla się dane pacjenta. Następnie zarejestruje się pacjenta na wizytę, wygeneruje się kod wizyty i sprawdza się dostępność terminu. Jeśli termin jest wolny, zapisuje się wizytę w systemie. Jeśli termin nie jest wolny, próbuje się inny termin, dopóki nie zostanie znaleziony wolny termin. Po zapisaniu wizyty wysyła się potwierdzenie wizyty do pacjenta.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź czy pacjent ma wizytę zaplanowaną]\n    B --> C{Czy wizyta jest zaplanowana?}\n    C -->|Tak| D[Przypisz pacjenta do gabinetu]\n    C -->|Nie| E[Sprawdź czy pacjent ma kartę pacjenta]\n    E --> F{Czy karta istnieje?}\n    F -->|Nie| G[Stwórz nową kartę pacjenta]\n    F -->|Tak| H[Wyświetl dane pacjenta]\n    G --> H\n    H --> I[Zarejestruj pacjenta na wizytę]\n    I --> J[Wygeneruj kod wizyty]\n    J --> K[Sprawdź dostępność terminu]\n    K --> L{Czy termin jest wolny?}\n    L -->|Tak| M[Zapisz wizytę w systemie]\n    L -->|Nie| N[Spróbuj inny termin]\n    N --> K\n    M --> O[Potwierdzenie wizyty do pacjenta]\n    O --> Z([Koniec])\n    D --> I",
+      "raw_output": "flowchart TD\n    A[Sprawdza się, czy pacjent ma wizytę zaplanowaną] --> B{Czy wizyta jest zaplanowana?}\n    B -- Tak --> C[Przypisuje się pacjenta do gabinetu]\n    B -- Nie --> D[Sprawdza się, czy pacjent ma kartę pacjenta]\n    D --> E{Czy karta pacjenta istnieje?}\n    E -- Nie --> F[Tworzy się nową kartę pacjenta]\n    E -- Tak --> G[Wyświetla się dane pacjenta]\n    F --> H[Zarejestruje się pacjenta na wizytę]\n    G --> H\n    H --> I[Wygeneruje się kod wizyty i sprawdza się dostępność terminu]\n    I --> J{Czy termin jest wolny?}\n    J -- Tak --> K[Zapisuje się wizytę w systemie]\n    J -- Nie --> L[Próbuje się inny termin]\n    L --> I\n    K --> M[Wysyła się potwierdzenie wizyty do pacjenta]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 266,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 143.34,
+      "code": "flowchart TD\n    A[Sprawdza się, czy pacjent ma wizytę zaplanowaną] --> B{Czy wizyta jest zaplanowana?}\n    B -- Tak --> C[Przypisuje się pacjenta do gabinetu]\n    B -- Nie --> D[Sprawdza się, czy pacjent ma kartę pacjenta]\n    D --> E{Czy karta pacjenta istnieje?}\n    E -- Nie --> F[Tworzy się nową kartę pacjenta]\n    E -- Tak --> G[Wyświetla się dane pacjenta]\n    F --> H[Zarejestruje się pacjenta na wizytę]\n    G --> H\n    H --> I[Wygeneruje się kod wizyty i sprawdza się dostępność terminu]\n    I --> J{Czy termin jest wolny?}\n    J -- Tak --> K[Zapisuje się wizytę w systemie]\n    J -- Nie --> L[Próbuje się inny termin]\n    L --> I\n    K --> M[Wysyła się potwierdzenie wizyty do pacjenta]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8125,
+          "f1": 0.896551724137931
+        },
+        "edge": {
+          "precision": 0.7857142857142857,
+          "recall": 0.6111111111111112,
+          "f1": 0.6875000000000001
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy wizyta jest zaplanowana?",
+            "reference_label": "Czy wizyta jest zaplanowana?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "L",
+            "predicted_label": "Czy termin jest wolny?",
+            "reference_label": "Czy termin jest wolny?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdza się, czy pacjent ma wizytę zaplanowaną",
+            "reference_label": "Sprawdź czy pacjent ma wizytę zaplanowaną",
+            "method": "embedding",
+            "similarity": 0.9398,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przypisuje się pacjenta do gabinetu",
+            "reference_label": "Przypisz pacjenta do gabinetu",
+            "method": "embedding",
+            "similarity": 0.9566,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Sprawdza się, czy pacjent ma kartę pacjenta",
+            "reference_label": "Sprawdź czy pacjent ma kartę pacjenta",
+            "method": "embedding",
+            "similarity": 0.9571,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Czy karta pacjenta istnieje?",
+            "reference_label": "Czy karta istnieje?",
+            "method": "embedding",
+            "similarity": 0.8641,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Tworzy się nową kartę pacjenta",
+            "reference_label": "Stwórz nową kartę pacjenta",
+            "method": "embedding",
+            "similarity": 0.8852,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "H",
+            "predicted_label": "Wyświetla się dane pacjenta",
+            "reference_label": "Wyświetl dane pacjenta",
+            "method": "embedding",
+            "similarity": 0.9382,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "I",
+            "predicted_label": "Zarejestruje się pacjenta na wizytę",
+            "reference_label": "Zarejestruj pacjenta na wizytę",
+            "method": "embedding",
+            "similarity": 0.9131,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "J",
+            "predicted_label": "Wygeneruje się kod wizyty i sprawdza się dostępność terminu",
+            "reference_label": "Wygeneruj kod wizyty",
+            "method": "embedding",
+            "similarity": 0.8221,
+            "matched": true
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "M",
+            "predicted_label": "Zapisuje się wizytę w systemie",
+            "reference_label": "Zapisz wizytę w systemie",
+            "method": "embedding",
+            "similarity": 0.9582,
+            "matched": true
+          },
+          {
+            "predicted_id": "L",
+            "reference_id": "N",
+            "predicted_label": "Próbuje się inny termin",
+            "reference_label": "Spróbuj inny termin",
+            "method": "embedding",
+            "similarity": 0.8058,
+            "matched": true
+          },
+          {
+            "predicted_id": "M",
+            "reference_id": "O",
+            "predicted_label": "Wysyła się potwierdzenie wizyty do pacjenta",
+            "reference_label": "Potwierdzenie wizyty do pacjenta",
+            "method": "embedding",
+            "similarity": 0.9117,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00019",
+      "diagram_type": "flowchart",
+      "difficulty": "easy",
+      "description_style": "natural",
+      "description": "Sprawdzamy dostępność książki, następnie sprawdzamy czytelnika w systemie, a następnie wykonujemy wypożyczenie. Proces się kończy.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność książki]\n    B --> C[Sprawdź czytelnika w systemie]\n    C --> D[Wykonaj wypożyczenie]\n    D --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Sprawdzamy dostępność książki] --> B[Sprawdzamy czytelnika w systemie]\n    B --> C[Wykonujemy wypożyczenie]\n    C --> D[Kończymy proces]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 57,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 23.83,
+      "code": "flowchart TD\n    A[Sprawdzamy dostępność książki] --> B[Sprawdzamy czytelnika w systemie]\n    B --> C[Wykonujemy wypożyczenie]\n    C --> D[Kończymy proces]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665
+        },
+        "edge": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285715
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdzamy dostępność książki",
+            "reference_label": "Sprawdź dostępność książki",
+            "method": "embedding",
+            "similarity": 0.9171,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy czytelnika w systemie",
+            "reference_label": "Sprawdź czytelnika w systemie",
+            "method": "embedding",
+            "similarity": 0.9553,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Wykonujemy wypożyczenie",
+            "reference_label": "Wykonaj wypożyczenie",
+            "method": "embedding",
+            "similarity": 0.8822,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "Z",
+            "predicted_label": "Kończymy proces",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.6883,
+            "matched": false
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00021",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "structured",
+      "description": "Sprawdzam dostępność leku. Jeśli lek jest na stanie, wydaję lek klientowi. Jeśli lek nie jest na stanie, sprawdzam dostępność w innej aptece. Jeśli lek jest dostępny w innej aptece, wydaję lek klientowi. Jeśli lek nie jest dostępny w innej aptece, odmówię wydania leku.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność leku]\n    B --> C{Czy lek jest na stanie?}\n    C -->|Tak| D[Wydaj lek klientowi]\n    C -->|Nie| E[Sprawdź dostępność w innej aptece]\n    E --> F{Czy lek jest dostępny w innej aptece?}\n    F -->|Tak| D\n    F -->|Nie| G[Odmów wydania leku]\n    G --> Z([Koniec])\n    D --> Z",
+      "raw_output": "flowchart TD\n    A[Sprawdzam dostępność leku] --> B{Lek jest na stanie?}\n    B -- Tak --> C[Wydaję lek klientowi]\n    B -- Nie --> D[Sprawdzam dostępność w innej aptece]\n    D --> E{Lek jest dostępny w innej aptece?}\n    E -- Tak --> C\n    E -- Nie --> F[Odmówię wydania leku]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 102,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 45.14,
+      "code": "flowchart TD\n    A[Sprawdzam dostępność leku] --> B{Lek jest na stanie?}\n    B -- Tak --> C[Wydaję lek klientowi]\n    B -- Nie --> D[Sprawdzam dostępność w innej aptece]\n    D --> E{Lek jest dostępny w innej aptece?}\n    E -- Tak --> C\n    E -- Nie --> F[Odmówię wydania leku]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdzam dostępność leku",
+            "reference_label": "Sprawdź dostępność leku",
+            "method": "embedding",
+            "similarity": 0.9238,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Lek jest na stanie?",
+            "reference_label": "Czy lek jest na stanie?",
+            "method": "embedding",
+            "similarity": 0.9894,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Wydaję lek klientowi",
+            "reference_label": "Wydaj lek klientowi",
+            "method": "embedding",
+            "similarity": 0.9318,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Sprawdzam dostępność w innej aptece",
+            "reference_label": "Sprawdź dostępność w innej aptece",
+            "method": "embedding",
+            "similarity": 0.9465,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Lek jest dostępny w innej aptece?",
+            "reference_label": "Czy lek jest dostępny w innej aptece?",
+            "method": "embedding",
+            "similarity": 0.9937,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Odmówię wydania leku",
+            "reference_label": "Odmów wydania leku",
+            "method": "embedding",
+            "similarity": 0.9171,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00025",
+      "diagram_type": "flowchart",
+      "difficulty": "easy",
+      "description_style": "brief",
+      "description": "Sprawdzamy dostępność pokoju, następnie sprawdzamy daty pobytu; potwierdzamy rezerwację.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność pokoju]\n    B --> C[Sprawdź daty pobytu]\n    C --> D[Potwierdź rezerwację]\n    D --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Sprawdzamy dostępność pokoju] --> B[Sprawdzamy daty pobytu]\n    B --> C[Potwierdzamy rezerwację]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 46,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 20.4,
+      "code": "flowchart TD\n    A[Sprawdzamy dostępność pokoju] --> B[Sprawdzamy daty pobytu]\n    B --> C[Potwierdzamy rezerwację]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdzamy dostępność pokoju",
+            "reference_label": "Sprawdź dostępność pokoju",
+            "method": "embedding",
+            "similarity": 0.8793,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy daty pobytu",
+            "reference_label": "Sprawdź daty pobytu",
+            "method": "embedding",
+            "similarity": 0.9213,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Potwierdzamy rezerwację",
+            "reference_label": "Potwierdź rezerwację",
+            "method": "embedding",
+            "similarity": 0.932,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00028",
+      "diagram_type": "flowchart",
+      "difficulty": "easy",
+      "description_style": "structured",
+      "description": "Sprawdź dane wypadku; sprawdź ważność polisy; wypełnij formularz zgłoszenia.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dane wypadku]\n    B --> C[Sprawdź ważność polisy]\n    C --> D[Wypełnij formularz zgłoszenia]\n    D --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Sprawdź dane wypadku] --> B[Sprawdź ważność polisy]\n    B --> C{Czy polisa jest ważna?}\n    C -- Tak --> D[Wypełnij formularz zgłoszenia]\n    C -- Nie --> E[Przerwij proces]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 72,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 30.51,
+      "code": "flowchart TD\n    A[Sprawdź dane wypadku] --> B[Sprawdź ważność polisy]\n    B --> C{Czy polisa jest ważna?}\n    C -- Tak --> D[Wypełnij formularz zgłoszenia]\n    C -- Nie --> E[Przerwij proces]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6
+        },
+        "edge": {
+          "precision": 0.25,
+          "recall": 0.25,
+          "f1": 0.25
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdź dane wypadku",
+            "reference_label": "Sprawdź dane wypadku",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdź ważność polisy",
+            "reference_label": "Sprawdź ważność polisy",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "D",
+            "predicted_label": "Wypełnij formularz zgłoszenia",
+            "reference_label": "Wypełnij formularz zgłoszenia",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "Z",
+            "predicted_label": "Czy polisa jest ważna?",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.3482,
+            "matched": false
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "A",
+            "predicted_label": "Przerwij proces",
+            "reference_label": "Start",
+            "method": "embedding",
+            "similarity": 0.6275,
+            "matched": false
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00030",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Pracownik najpierw sprawdza typ reklamacji. Następnie decyduje, czy reklamacja dotyczy produktu w garancji. Jeśli tak, planuje naprawę i wysyła potwierdzenie. Jeśli nie, przesyła reklamację do działu obsługi klienta. W przypadku naprawy, pracownik wykonuje naprawę, a następnie przeprowadza test funkcjonalny. Po pomyślnym teście wysyła potwierdzenie naprawy. W obu przypadkach proces kończy się bez powrotu do wcześniejszych kroków.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź typ reklamacji]\n    B --> C{Czy dotyczy produktu w garancji?}\n    C -->|Tak| D[Planuj naprawę i wyślij potwierdzenie]\n    C -->|Nie| E[Prześlij do działu obsługi klienta]\n    D --> F[Wykonaj naprawę]\n    F --> G[Przeprowadź test funkcjonalny]\n    G --> H[Wyślij potwierdzenie naprawy]\n    H --> Z([Koniec])\n    E --> Z",
+      "raw_output": "flowchart TD\n    A[Pracownik sprawdza typ reklamacji] --> B{Czy reklamacja dotyczy produktu w garancji?}\n    B -- Tak --> C[Planuje naprawę i wysyła potwierdzenie]\n    B -- Nie --> D[Przesyła reklamację do działu obsługi klienta]\n    C --> E[Wykonuje naprawę]\n    E --> F[Przeprowadza test funkcjonalny]\n    F --> G{Czy test przebiegł pomyślnie?}\n    G -- Tak --> H[Wysyła potwierdzenie naprawy]\n    G -- Nie --> I[Wykonuje ponowną naprawę]\n    I --> F\n    D --> J[Kończy proces]\n    H --> J\n    J[Proces kończy się]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 187,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 101.45,
+      "code": "flowchart TD\n    A[Pracownik sprawdza typ reklamacji] --> B{Czy reklamacja dotyczy produktu w garancji?}\n    B -- Tak --> C[Planuje naprawę i wysyła potwierdzenie]\n    B -- Nie --> D[Przesyła reklamację do działu obsługi klienta]\n    C --> E[Wykonuje naprawę]\n    E --> F[Przeprowadza test funkcjonalny]\n    F --> G{Czy test przebiegł pomyślnie?}\n    G -- Tak --> H[Wysyła potwierdzenie naprawy]\n    G -- Nie --> I[Wykonuje ponowną naprawę]\n    I --> F\n    D --> J[Kończy proces]\n    H --> J\n    J[Proces kończy się]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8,
+          "recall": 0.8888888888888888,
+          "f1": 0.8421052631578948
+        },
+        "edge": {
+          "precision": 0.6363636363636364,
+          "recall": 0.7777777777777778,
+          "f1": 0.7000000000000001
+        },
+        "shape_acc": 0.875,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Pracownik sprawdza typ reklamacji",
+            "reference_label": "Sprawdź typ reklamacji",
+            "method": "embedding",
+            "similarity": 0.7639,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy reklamacja dotyczy produktu w garancji?",
+            "reference_label": "Czy dotyczy produktu w garancji?",
+            "method": "embedding",
+            "similarity": 0.9033,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Planuje naprawę i wysyła potwierdzenie",
+            "reference_label": "Planuj naprawę i wyślij potwierdzenie",
+            "method": "embedding",
+            "similarity": 0.8839,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Przesyła reklamację do działu obsługi klienta",
+            "reference_label": "Prześlij do działu obsługi klienta",
+            "method": "embedding",
+            "similarity": 0.787,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Wykonuje naprawę",
+            "reference_label": "Wykonaj naprawę",
+            "method": "embedding",
+            "similarity": 0.8463,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Przeprowadza test funkcjonalny",
+            "reference_label": "Przeprowadź test funkcjonalny",
+            "method": "embedding",
+            "similarity": 0.8795,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Wysyła potwierdzenie naprawy",
+            "reference_label": "Wyślij potwierdzenie naprawy",
+            "method": "embedding",
+            "similarity": 0.9208,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "A",
+            "predicted_label": "Wykonuje ponowną naprawę",
+            "reference_label": "Start",
+            "method": "embedding",
+            "similarity": 0.4791,
+            "matched": false
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "Z",
+            "predicted_label": "Proces kończy się",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7409,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00033",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Sprawdzamy, czy bilet jest aktywny, a potem sprawdzamy, czy bilet jest ważny. Jeśli bilet jest ważny, przepuszczamy pasażera; jeśli nie, sprawdzamy, czy bilet można przedłużyć. Jeśli przedłużenie jest możliwe, przedłużamy ważność biletu i przepuszczamy pasażera. Jeśli przedłużenie nie jest możliwe, wysyłamy powiadomienie o nieprawidłowym bilecie.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź czy bilet jest aktywny]\n    B --> C{Czy bilet jest ważny?}\n    C -->|Tak| D[Przepuść pasażera]\n    D --> Z([Koniec])\n    C -->|Nie| E[Sprawdź czy bilet można przedłużyć]\n    E --> F{Czy przedłużenie jest możliwe?}\n    F -->|Tak| G[Przedłuż ważność biletu]\n    G --> D\n    F -->|Nie| H[Wyślij powiadomienie o nieprawidłowym bilecie]\n    H --> Z",
+      "raw_output": "flowchart TD\n    A[Sprawdzamy, czy bilet jest aktywny] --> B[Sprawdzamy, czy bilet jest ważny]\n    B -- Tak --> C[Przepuszczamy pasażera]\n    B -- Nie --> D[Sprawdzamy, czy bilet można przedłużyć]\n    D -- Tak --> E[Przedłużamy ważność biletu]\n    E --> C\n    D -- Nie --> F[Wysyłamy powiadomienie o nieprawidłowym bilecie]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 122,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 53.8,
+      "code": "flowchart TD\n    A[Sprawdzamy, czy bilet jest aktywny] --> B[Sprawdzamy, czy bilet jest ważny]\n    B -- Tak --> C[Przepuszczamy pasażera]\n    B -- Nie --> D[Sprawdzamy, czy bilet można przedłużyć]\n    D -- Tak --> E[Przedłużamy ważność biletu]\n    E --> C\n    D -- Nie --> F[Wysyłamy powiadomienie o nieprawidłowym bilecie]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "edge": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5
+        },
+        "shape_acc": 0.8333333333333334,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdzamy, czy bilet jest aktywny",
+            "reference_label": "Sprawdź czy bilet jest aktywny",
+            "method": "embedding",
+            "similarity": 0.9661,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy bilet jest ważny",
+            "reference_label": "Czy bilet jest ważny?",
+            "method": "embedding",
+            "similarity": 0.8824,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przepuszczamy pasażera",
+            "reference_label": "Przepuść pasażera",
+            "method": "embedding",
+            "similarity": 0.8931,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Sprawdzamy, czy bilet można przedłużyć",
+            "reference_label": "Sprawdź czy bilet można przedłużyć",
+            "method": "embedding",
+            "similarity": 0.9476,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "G",
+            "predicted_label": "Przedłużamy ważność biletu",
+            "reference_label": "Przedłuż ważność biletu",
+            "method": "embedding",
+            "similarity": 0.9369,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "H",
+            "predicted_label": "Wysyłamy powiadomienie o nieprawidłowym bilecie",
+            "reference_label": "Wyślij powiadomienie o nieprawidłowym bilecie",
+            "method": "embedding",
+            "similarity": 0.9594,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00037",
+      "diagram_type": "flowchart",
+      "difficulty": "easy",
+      "description_style": "brief",
+      "description": "Sprawdzam dokument tożsamości, sprawdzam poprawność danych, przekazuję dane do systemu weryfikacji.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dokument tożsamości]\n    B --> C[Sprawdź poprawność danych]\n    C --> D[Przekaż dane do systemu weryfikacji]\n    D --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Sprawdzam dokument tożsamości] --> B[Sprawdzam poprawność danych]\n    B --> C[Przekazuję dane do systemu weryfikacji]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 50,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 27.38,
+      "code": "flowchart TD\n    A[Sprawdzam dokument tożsamości] --> B[Sprawdzam poprawność danych]\n    B --> C[Przekazuję dane do systemu weryfikacji]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdzam dokument tożsamości",
+            "reference_label": "Sprawdź dokument tożsamości",
+            "method": "embedding",
+            "similarity": 0.919,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzam poprawność danych",
+            "reference_label": "Sprawdź poprawność danych",
+            "method": "embedding",
+            "similarity": 0.9076,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przekazuję dane do systemu weryfikacji",
+            "reference_label": "Przekaż dane do systemu weryfikacji",
+            "method": "embedding",
+            "similarity": 0.9396,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-flow-00040",
+      "diagram_type": "flowchart",
+      "difficulty": "hard",
+      "description_style": "brief",
+      "description": "Sprawdza dostępność przejazdu; jeśli dostępność nie jest potwierdzona, ponownie sprawdza dostępność przejazdu; gdy dostępność jest potwierdzona, wybiera sposób płatności; jeśli używany jest BLIK, wprowadza kod BLIK, w przeciwnym razie wprowadza dane karty; następnie sprawdza poprawność danych; jeśli dane są niepoprawne, wraca do wyboru sposobu płatności; gdy dane są poprawne, wysyła dane do Systemu płatności; rozpoczyna oczekiwanie na potwierdzenie; jeśli otrzymano potwierdzenie, wysyła potwierdzenie do Kierowcy; w przeciwnym razie ponownie czeka na potwierdzenie.",
+      "expected_mermaid": "flowchart TD\n    A([Start]) --> B[Sprawdź dostępność przejazdu]\n    B --> C{Czy dostępność potwierdzona?}\n    C -->|Tak| D[Wybierz sposób płatności]\n    C -->|Nie| B\n    D --> E{Czy używany jest BLIK?}\n    E -->|Tak| F[Wprowadź kod BLIK]\n    E -->|Nie| G[Wprowadź dane karty]\n    F --> H[Sprawdź poprawność danych]\n    G --> H\n    H --> I{Czy dane poprawne?}\n    I -->|Tak| J[Wyślij dane do Systemu płatności]\n    I -->|Nie| D\n    J --> K[Oczekiwanie na potwierdzenie]\n    K --> L{Czy otrzymano potwierdzenie?}\n    L -->|Tak| M[Wyślij potwierdzenie do Kierowcy]\n    L -->|Nie| K\n    M --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Sprawdza dostępność przejazdu] --> B{Dostępność potwierdzona?}\n    B -- Nie --> A\n    B -- Tak --> C[Wybiera sposób płatności]\n    C --> D{Używany jest BLIK?}\n    D -- Tak --> E[Wprowadza kod BLIK]\n    D -- Nie --> F[Wprowadza dane karty]\n    E --> G[Sprawdza poprawność danych]\n    F --> G\n    G --> H{Dane są poprawne?}\n    H -- Nie --> C\n    H -- Tak --> I[Wysyła dane do Systemu płatności]\n    I --> J[Rozpoczyna oczekiwanie na potwierdzenie]\n    J --> K{Otrzymano potwierdzenie?}\n    K -- Tak --> L[Wysyła potwierdzenie do Kierowcy]\n    K -- Nie --> J",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 217,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 104.76,
+      "code": "flowchart TD\n    A[Sprawdza dostępność przejazdu] --> B{Dostępność potwierdzona?}\n    B -- Nie --> A\n    B -- Tak --> C[Wybiera sposób płatności]\n    C --> D{Używany jest BLIK?}\n    D -- Tak --> E[Wprowadza kod BLIK]\n    D -- Nie --> F[Wprowadza dane karty]\n    E --> G[Sprawdza poprawność danych]\n    F --> G\n    G --> H{Dane są poprawne?}\n    H -- Nie --> C\n    H -- Tak --> I[Wysyła dane do Systemu płatności]\n    I --> J[Rozpoczyna oczekiwanie na potwierdzenie]\n    J --> K{Otrzymano potwierdzenie?}\n    K -- Tak --> L[Wysyła potwierdzenie do Kierowcy]\n    K -- Nie --> J",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.923076923076923
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.8823529411764706,
+          "f1": 0.9375
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdza dostępność przejazdu",
+            "reference_label": "Sprawdź dostępność przejazdu",
+            "method": "embedding",
+            "similarity": 0.8594,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Dostępność potwierdzona?",
+            "reference_label": "Czy dostępność potwierdzona?",
+            "method": "embedding",
+            "similarity": 0.9745,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Wybiera sposób płatności",
+            "reference_label": "Wybierz sposób płatności",
+            "method": "embedding",
+            "similarity": 0.8639,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Używany jest BLIK?",
+            "reference_label": "Czy używany jest BLIK?",
+            "method": "embedding",
+            "similarity": 0.9803,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Wprowadza kod BLIK",
+            "reference_label": "Wprowadź kod BLIK",
+            "method": "embedding",
+            "similarity": 0.9419,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Wprowadza dane karty",
+            "reference_label": "Wprowadź dane karty",
+            "method": "embedding",
+            "similarity": 0.9249,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "H",
+            "predicted_label": "Sprawdza poprawność danych",
+            "reference_label": "Sprawdź poprawność danych",
+            "method": "embedding",
+            "similarity": 0.8718,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "I",
+            "predicted_label": "Dane są poprawne?",
+            "reference_label": "Czy dane poprawne?",
+            "method": "embedding",
+            "similarity": 0.9736,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "J",
+            "predicted_label": "Wysyła dane do Systemu płatności",
+            "reference_label": "Wyślij dane do Systemu płatności",
+            "method": "embedding",
+            "similarity": 0.9092,
+            "matched": true
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "K",
+            "predicted_label": "Rozpoczyna oczekiwanie na potwierdzenie",
+            "reference_label": "Oczekiwanie na potwierdzenie",
+            "method": "embedding",
+            "similarity": 0.9134,
+            "matched": true
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "L",
+            "predicted_label": "Otrzymano potwierdzenie?",
+            "reference_label": "Czy otrzymano potwierdzenie?",
+            "method": "embedding",
+            "similarity": 0.9818,
+            "matched": true
+          },
+          {
+            "predicted_id": "L",
+            "reference_id": "M",
+            "predicted_label": "Wysyła potwierdzenie do Kierowcy",
+            "reference_label": "Wyślij potwierdzenie do Kierowcy",
+            "method": "embedding",
+            "similarity": 0.8995,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-none-00013",
+      "diagram_type": "none",
+      "difficulty": null,
+      "description_style": null,
+      "description": "Czy wiesz, że dziś w autobusie linii 12 było naprawdę dużo ludzi? Przy okazji, czy planujesz jechać do centrum dzisiaj wieczorem?",
+      "expected_mermaid": "BRAK_PROCESU",
+      "raw_output": "BRAK_PROCESU",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 7,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 39.22,
+      "code": "BRAK_PROCESU",
+      "render_error": "",
+      "score": {
+        "mermaid_only": false,
+        "fenced": false,
+        "extra_text": false,
+        "renders": false,
+        "predicted_type": "none",
+        "type_ok": true,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": true
+      }
+    },
+    {
+      "id": "synth-train-seq-00002",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Ja przesłałem fakturę zakupową do Księgowego. Księgowy sprawdza poprawność danych w Systemie księgowym. System księgowy potwierdza poprawność danych. Jeśli faktura zawiera błędy, System księgowy zwraca fakturę z uwagami. Księgowy wysyła uwagi do Klienta. W przeciwnym razie Księgowy zatwierdza fakturę. System księgowy wysyła potwierdzenie zatwierdzenia. Księgowy wysyła potwierdzenie do Klienta.",
+      "expected_mermaid": "sequenceDiagram\n    participant K as Klient\n    participant Ks as Księgowy\n    participant S as System księgowy\n\n    K->>Ks: Prześlij fakturę zakupową\n    Ks->>S: Sprawdź poprawność danych\n    S-->>Ks: Potwierdzenie poprawności\n    Ks->>S: Zatwierdź fakturę\n    opt Faktura zawiera błędy\n        S-->>Ks: Zwróć fakturę z uwagami\n        Ks->>K: Wyślij uwagi\n    end\n    S-->>Ks: Potwierdzenie zatwierdzenia\n    Ks->>K: Wyślij potwierdzenie",
+      "raw_output": "flowchart TD\n    A[Ja przesłałem fakturę zakupową do Księgowego] --> B[Księgowy sprawdza poprawność danych w Systemie księgowym]\n    B --> C{System księgowy potwierdza poprawność danych}\n    C -- Tak --> D[Księgowy zatwierdza fakturę]\n    C -- Nie --> E[System księgowy zwraca fakturę z uwagami]\n    E --> F[Księgowy wysyła uwagi do Klienta]\n    D --> G[System księgowy wysyła potwierdzenie zatwierdzenia]\n    G --> H[Księgowy wysyła potwierdzenie do Klienta]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 169,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 81.63,
+      "code": "flowchart TD\n    A[Ja przesłałem fakturę zakupową do Księgowego] --> B[Księgowy sprawdza poprawność danych w Systemie księgowym]\n    B --> C{System księgowy potwierdza poprawność danych}\n    C -- Tak --> D[Księgowy zatwierdza fakturę]\n    C -- Nie --> E[System księgowy zwraca fakturę z uwagami]\n    E --> F[Księgowy wysyła uwagi do Klienta]\n    D --> G[System księgowy wysyła potwierdzenie zatwierdzenia]\n    G --> H[Księgowy wysyła potwierdzenie do Klienta]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": false,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-seq-00007",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "easy",
+      "description_style": "brief",
+      "description": "Ja przygotuję dane klientów, wysyłam je do Specjalisty ds. wdrożeń, który importuje dane do systemu CRM; System CRM wysyła potwierdzenie importu, a ja sprawdzam poprawność danych; potwierdzam gotowość do wdrożenia, po czym Specjalista ds. wdrożeń aktywuje nowy profil użytkownika, a System CRM wysyła potwierdzenie aktywacji; następnie Specjalista ds. wdrożeń wysyła dane logowania.",
+      "expected_mermaid": "sequenceDiagram\n    participant K as Klient\n    participant S as Specjalista ds. wdrożeń\n    participant I as System CRM\n\n    K->>S: Przygotuj dane klientów\n    S->>I: Importuj dane do systemu\n    I-->>S: Potwierdzenie importu\n    S->>K: Sprawdź poprawność danych\n    K->>S: Potwierdź gotowość do wdrożenia\n    S->>I: Aktywuj nowy profil użytkownika\n    I-->>S: Potwierdzenie aktywacji\n    S->>K: Wyślij dane logowania",
+      "raw_output": "sequenceDiagram\n    participant Ja\n    participant \"Specjalista ds. wdrożeń\"\n    participant \"System CRM\"\n\n    Ja->> \"Specjalista ds. wdrożeń\": przygotuję dane klientów\n    \"Specjalista ds. wdrożeń\"->> \"System CRM\": importuje dane do systemu CRM\n    \"System CRM\"->> \"Specjalista ds. wdrożeń\": wysyła potwierdzenie importu\n    \"Specjalista ds. wdrożeń\"->> Ja: sprawdzam poprawność danych\n    Ja->> \"Specjalista ds. wdrożeń\": potwierdzam gotowość do wdrożenia\n    \"Specjalista ds. wdrożeń\"->> \"System CRM\": aktywuje nowy profil użytkownika\n    \"System CRM\"->> \"Specjalista ds. wdrożeń\": wysyła potwierdzenie aktywacji\n    \"Specjalista ds. wdrożeń\"->> Ja: wysyła dane logowania",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 236,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 106.16,
+      "code": "sequenceDiagram\n    participant Ja\n    participant \"Specjalista ds. wdrożeń\"\n    participant \"System CRM\"\n\n    Ja->> \"Specjalista ds. wdrożeń\": przygotuję dane klientów\n    \"Specjalista ds. wdrożeń\"->> \"System CRM\": importuje dane do systemu CRM\n    \"System CRM\"->> \"Specjalista ds. wdrożeń\": wysyła potwierdzenie importu\n    \"Specjalista ds. wdrożeń\"->> Ja: sprawdzam poprawność danych\n    Ja->> \"Specjalista ds. wdrożeń\": potwierdzam gotowość do wdrożenia\n    \"Specjalista ds. wdrożeń\"->> \"System CRM\": aktywuje nowy profil użytkownika\n    \"System CRM\"->> \"Specjalista ds. wdrożeń\": wysyła potwierdzenie aktywacji\n    \"Specjalista ds. wdrożeń\"->> Ja: wysyła dane logowania",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        "edge": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "\"Specjalista ds. wdrożeń\"",
+            "reference_id": "S",
+            "predicted_label": "\"Specjalista ds. wdrożeń\"",
+            "reference_label": "Specjalista ds. wdrożeń",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "\"System CRM\"",
+            "reference_id": "I",
+            "predicted_label": "\"System CRM\"",
+            "reference_label": "System CRM",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Ja",
+            "reference_id": "K",
+            "predicted_label": "Ja",
+            "reference_label": "Klient",
+            "method": "embedding",
+            "similarity": 0.4904,
+            "matched": false
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "importuje dane do systemu CRM",
+            "reference_label": "Importuj dane do systemu",
+            "method": "embedding",
+            "similarity": 0.809,
+            "matched": true
+          },
+          {
+            "predicted_id": "5",
+            "reference_id": "5",
+            "predicted_label": "aktywuje nowy profil użytkownika",
+            "reference_label": "Aktywuj nowy profil użytkownika",
+            "method": "embedding",
+            "similarity": 0.9169,
+            "matched": true
+          },
+          {
+            "predicted_id": "2",
+            "reference_id": "2",
+            "predicted_label": "wysyła potwierdzenie importu",
+            "reference_label": "Potwierdzenie importu",
+            "method": "embedding",
+            "similarity": 0.9084,
+            "matched": true
+          },
+          {
+            "predicted_id": "6",
+            "reference_id": "6",
+            "predicted_label": "wysyła potwierdzenie aktywacji",
+            "reference_label": "Potwierdzenie aktywacji",
+            "method": "embedding",
+            "similarity": 0.8942,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-seq-00010",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Klient zgłasza awarię do Systemu monitoringu. System monitoringu przekazuje zgłoszenie Nacelnemu operatorowi. Naczelny operator wysyła Ekipę naprawczą do naprawy. Ekipa naprawcza co pięć minut sprawdza status awarii i przesyła informację do Systemu monitoringu. System monitoringu przekazuje Ekipie naprawczej potwierdzenie stanu. Proces kontynuuje się, dopóki awaria nie zostanie rozwiązana.",
+      "expected_mermaid": "sequenceDiagram\n    participant K as Klient\n    participant S as System monitoringu\n    participant N as Naczelny operator\n    participant E as Ekipa naprawcza\n\n    K->>S: Zgłoś awarię\n    S->>N: Przekaż zgłoszenie\n    N->>E: Wyślij ekipę do naprawy\n    loop Co 5 minut\n        E->>S: Sprawdź status awarii\n        S-->>E: Potwierdzenie stanu\n    end",
+      "raw_output": "sequenceDiagram\n    Klient->>System monitoringu: Zgłasza awarię\n    System monitoringu->>Nacelnemu operatorowi: Przekazuje zgłoszenie\n    Nacelnemu operatorowi->>Ekipie naprawczej: Wysyła ekipę\n    loop Co pięć minut\n        Ekipa naprawczej->>System monitoringu: Sprawdza status awarii\n        System monitoringu->>Ekipie naprawczej: Przekazuje potwierdzenie stanu\n    end\n    Note over Ekipie naprawczej,System monitoringu: Proces kontynuuje się, dopóki awaria nie zostanie rozwiązana",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 157,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 113.2,
+      "code": "sequenceDiagram\n    Klient->>System monitoringu: Zgłasza awarię\n    System monitoringu->>Nacelnemu operatorowi: Przekazuje zgłoszenie\n    Nacelnemu operatorowi->>Ekipie naprawczej: Wysyła ekipę\n    loop Co pięć minut\n        Ekipa naprawczej->>System monitoringu: Sprawdza status awarii\n        System monitoringu->>Ekipie naprawczej: Przekazuje potwierdzenie stanu\n    end\n    Note over Ekipie naprawczej,System monitoringu: Proces kontynuuje się, dopóki awaria nie zostanie rozwiązana",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889
+        },
+        "edge": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "Klient",
+            "reference_id": "K",
+            "predicted_label": "Klient",
+            "reference_label": "Klient",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "System monitoringu",
+            "reference_id": "S",
+            "predicted_label": "System monitoringu",
+            "reference_label": "System monitoringu",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Nacelnemu operatorowi",
+            "reference_id": "N",
+            "predicted_label": "Nacelnemu operatorowi",
+            "reference_label": "Naczelny operator",
+            "method": "embedding",
+            "similarity": 0.7873,
+            "matched": true
+          },
+          {
+            "predicted_id": "Ekipa naprawczej",
+            "reference_id": "E",
+            "predicted_label": "Ekipa naprawczej",
+            "reference_label": "Ekipa naprawcza",
+            "method": "embedding",
+            "similarity": 0.9859,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "0",
+            "reference_id": "0",
+            "predicted_label": "Zgłasza awarię",
+            "reference_label": "Zgłoś awarię",
+            "method": "embedding",
+            "similarity": 0.8779,
+            "matched": true
+          },
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "Przekazuje zgłoszenie",
+            "reference_label": "Przekaż zgłoszenie",
+            "method": "embedding",
+            "similarity": 0.8067,
+            "matched": true
+          },
+          {
+            "predicted_id": "3",
+            "reference_id": "3",
+            "predicted_label": "Sprawdza status awarii",
+            "reference_label": "Sprawdź status awarii",
+            "method": "embedding",
+            "similarity": 0.9108,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-seq-00024",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "hard",
+      "description_style": "natural",
+      "description": "Pacjent przychodzi na wizytę. Rejestrator sprawdza dostępność wizyty w System rejestracji, który znajduje dostępne godziny i przekazuje je do Rejestratora. Rejestrator podaje dostępne terminy Pacjentowi, który wybiera termin. Rejestrator zapisuje wizytę w System rejestracji, który wysyła potwierdzenie zapisu do Rejestratora. Rejestrator przekazuje potwierdzenie wizyty Pacjentowi. Rejestrator przygotowuje dane pacjenta i przekazuje je Konsultantowi. Konsultant sprawdza dane pacjenta w System rejestracji, który przekazuje dostępne dane. Konsultant wykonuje wstępną konsultację z Pacjentem. Jeśli Pacjent ma wizytę powtórną, Konsultant pobiera historię chorób z System rejestracji, który przekazuje historię chorób. Jeśli Pacjent jest nowy, Rejestrator tworzy nowy profil w System rejestracji, który wysyła potwierdzenie profilu, a następnie Rejestrator zapisuje dane w systemie, który wysyła potwierdzenie zapisu. Jeśli Pacjent potrzebuje wizyty kontrolnej, Konsultant zarejestruje wizytę kontrolną w System rejestracji, który wysyła potwierdzenie wizyty kontrolnej. Konsultant wystawia wizytę Pacjentowi, który potwierdza wizytę.",
+      "expected_mermaid": "sequenceDiagram\n    participant P as Pacjent\n    participant R as Rejestrator\n    participant S as System rejestracji\n    participant K as Konsultant\n\n    P->>R: Przychodzi na wizytę\n    R->>S: Sprawdź dostępność wizyty\n    S-->>R: Znajdź dostępne godziny\n    R->>P: Podaj dostępne terminy\n    P->>R: Wybierz termin\n    R->>S: Zapisz wizytę\n    S-->>R: Potwierdzenie zapisu\n    R->>P: Potwierdzenie wizyty\n    R->>K: Przygotuj dane pacjenta\n    K->>S: Sprawdź dane pacjenta\n    S-->>K: Dostępne dane\n    K->>P: Zrób wstępną konsultację\n    alt Pacjent ma wizytę powtórną\n        K->>S: Pobierz historię chorób\n        S-->>K: Historia chorób\n    else Pacjent jest nowy\n        R->>S: Utwórz nowy profil\n        S-->>R: Potwierdzenie profilu\n        R->>S: Zapisz dane w systemie\n        S-->>R: Potwierdzenie zapisu\n    end\n    opt Pacjent potrzebuje wizyty kontrolnej\n        K->>S: Zarejestruj wizytę kontrolną\n        S-->>K: Potwierdzenie wizyty kontrolnej\n    end\n    K->>P: Wystaw wizytę\n    P->>K: Potwierdzenie wizyty",
+      "raw_output": "sequenceDiagram\n    Pacjent->>Rejestrator: przychodzi na wizytę\n    Rejestrator->>System rejestracji: sprawdza dostępność wizyty\n    System rejestracji->>Rejestrator: przekazuje dostępne godziny\n    Rejestrator->>Pacjent: podaje dostępne terminy\n    Pacjent->>Rejestrator: wybiera termin\n    Rejestrator->>System rejestracji: zapisuje wizytę\n    System rejestracji->>Rejestrator: wysyła potwierdzenie zapisu\n    Rejestrator->>Pacjent: przekazuje potwierdzenie wizyty\n    Rejestrator->>Konsultant: przekazuje dane pacjenta\n    Konsultant->>System rejestracji: sprawdza dane pacjenta\n    System rejestracji->>Konsultant: przekazuje dostępne dane\n    Konsultant->>Pacjent: wykonuje wstępną konsultację\n    Konsultant-->>Konsultant: jeśli Pacjent ma wizytę powtórną\n    Konsultant->>System rejestracji: pobiera historię chorób\n    System rejestracji->>Konsultant: przekazuje historię chorób\n    Konsultant-->>Konsultant: jeśli Pacjent jest nowy\n    Rejestrator->>System rejestracji: tworzy nowy profil\n    System rejestracji->>Rejestrator: wysyła potwierdzenie profilu\n    Rejestrator->>System rejestracji: zapisuje dane\n    System rejestracji->>Rejestrator: wysyła potwierdzenie zapisu\n    Konsultant-->>Konsultant: jeśli Pacjent potrzebuje wizyty kontrolnej\n    Konsultant->>System rejestracji: zarejestruje wizytę kontrolną\n    System rejestracji->>Konsultant: wysyła potwierdzenie wizyty kontrolnej\n    Konsultant->>Pacjent: wystawia wizytę\n    Pacjent->>Konsultant: potwierdza wizytę",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 543,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 299.27,
+      "code": "sequenceDiagram\n    Pacjent->>Rejestrator: przychodzi na wizytę\n    Rejestrator->>System rejestracji: sprawdza dostępność wizyty\n    System rejestracji->>Rejestrator: przekazuje dostępne godziny\n    Rejestrator->>Pacjent: podaje dostępne terminy\n    Pacjent->>Rejestrator: wybiera termin\n    Rejestrator->>System rejestracji: zapisuje wizytę\n    System rejestracji->>Rejestrator: wysyła potwierdzenie zapisu\n    Rejestrator->>Pacjent: przekazuje potwierdzenie wizyty\n    Rejestrator->>Konsultant: przekazuje dane pacjenta\n    Konsultant->>System rejestracji: sprawdza dane pacjenta\n    System rejestracji->>Konsultant: przekazuje dostępne dane\n    Konsultant->>Pacjent: wykonuje wstępną konsultację\n    Konsultant-->>Konsultant: jeśli Pacjent ma wizytę powtórną\n    Konsultant->>System rejestracji: pobiera historię chorób\n    System rejestracji->>Konsultant: przekazuje historię chorób\n    Konsultant-->>Konsultant: jeśli Pacjent jest nowy\n    Rejestrator->>System rejestracji: tworzy nowy profil\n    System rejestracji->>Rejestrator: wysyła potwierdzenie profilu\n    Rejestrator->>System rejestracji: zapisuje dane\n    System rejestracji->>Rejestrator: wysyła potwierdzenie zapisu\n    Konsultant-->>Konsultant: jeśli Pacjent potrzebuje wizyty kontrolnej\n    Konsultant->>System rejestracji: zarejestruje wizytę kontrolną\n    System rejestracji->>Konsultant: wysyła potwierdzenie wizyty kontrolnej\n    Konsultant->>Pacjent: wystawia wizytę\n    Pacjent->>Konsultant: potwierdza wizytę",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edge": {
+          "precision": 0.88,
+          "recall": 1.0,
+          "f1": 0.9361702127659575
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "Pacjent",
+            "reference_id": "P",
+            "predicted_label": "Pacjent",
+            "reference_label": "Pacjent",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Rejestrator",
+            "reference_id": "R",
+            "predicted_label": "Rejestrator",
+            "reference_label": "Rejestrator",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "System rejestracji",
+            "reference_id": "S",
+            "predicted_label": "System rejestracji",
+            "reference_label": "System rejestracji",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Konsultant",
+            "reference_id": "K",
+            "predicted_label": "Konsultant",
+            "reference_label": "Konsultant",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "0",
+            "reference_id": "0",
+            "predicted_label": "przychodzi na wizytę",
+            "reference_label": "Przychodzi na wizytę",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "4",
+            "reference_id": "4",
+            "predicted_label": "wybiera termin",
+            "reference_label": "Wybierz termin",
+            "method": "embedding",
+            "similarity": 0.809,
+            "matched": true
+          },
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "sprawdza dostępność wizyty",
+            "reference_label": "Sprawdź dostępność wizyty",
+            "method": "embedding",
+            "similarity": 0.8915,
+            "matched": true
+          },
+          {
+            "predicted_id": "5",
+            "reference_id": "5",
+            "predicted_label": "zapisuje wizytę",
+            "reference_label": "Zapisz wizytę",
+            "method": "embedding",
+            "similarity": 0.888,
+            "matched": true
+          },
+          {
+            "predicted_id": "16",
+            "reference_id": "14",
+            "predicted_label": "tworzy nowy profil",
+            "reference_label": "Utwórz nowy profil",
+            "method": "embedding",
+            "similarity": 0.8288,
+            "matched": true
+          },
+          {
+            "predicted_id": "18",
+            "reference_id": "16",
+            "predicted_label": "zapisuje dane",
+            "reference_label": "Zapisz dane w systemie",
+            "method": "embedding",
+            "similarity": 0.7929,
+            "matched": true
+          },
+          {
+            "predicted_id": "2",
+            "reference_id": "2",
+            "predicted_label": "przekazuje dostępne godziny",
+            "reference_label": "Znajdź dostępne godziny",
+            "method": "embedding",
+            "similarity": 0.8567,
+            "matched": true
+          },
+          {
+            "predicted_id": "6",
+            "reference_id": "6",
+            "predicted_label": "wysyła potwierdzenie zapisu",
+            "reference_label": "Potwierdzenie zapisu",
+            "method": "embedding",
+            "similarity": 0.8935,
+            "matched": true
+          },
+          {
+            "predicted_id": "17",
+            "reference_id": "15",
+            "predicted_label": "wysyła potwierdzenie profilu",
+            "reference_label": "Potwierdzenie profilu",
+            "method": "embedding",
+            "similarity": 0.8801,
+            "matched": true
+          },
+          {
+            "predicted_id": "19",
+            "reference_id": "17",
+            "predicted_label": "wysyła potwierdzenie zapisu",
+            "reference_label": "Potwierdzenie zapisu",
+            "method": "embedding",
+            "similarity": 0.8935,
+            "matched": true
+          },
+          {
+            "predicted_id": "3",
+            "reference_id": "3",
+            "predicted_label": "podaje dostępne terminy",
+            "reference_label": "Podaj dostępne terminy",
+            "method": "embedding",
+            "similarity": 0.9117,
+            "matched": true
+          },
+          {
+            "predicted_id": "7",
+            "reference_id": "7",
+            "predicted_label": "przekazuje potwierdzenie wizyty",
+            "reference_label": "Potwierdzenie wizyty",
+            "method": "embedding",
+            "similarity": 0.9085,
+            "matched": true
+          },
+          {
+            "predicted_id": "8",
+            "reference_id": "8",
+            "predicted_label": "przekazuje dane pacjenta",
+            "reference_label": "Przygotuj dane pacjenta",
+            "method": "embedding",
+            "similarity": 0.7515,
+            "matched": true
+          },
+          {
+            "predicted_id": "9",
+            "reference_id": "9",
+            "predicted_label": "sprawdza dane pacjenta",
+            "reference_label": "Sprawdź dane pacjenta",
+            "method": "embedding",
+            "similarity": 0.92,
+            "matched": true
+          },
+          {
+            "predicted_id": "13",
+            "reference_id": "12",
+            "predicted_label": "pobiera historię chorób",
+            "reference_label": "Pobierz historię chorób",
+            "method": "embedding",
+            "similarity": 0.8765,
+            "matched": true
+          },
+          {
+            "predicted_id": "21",
+            "reference_id": "18",
+            "predicted_label": "zarejestruje wizytę kontrolną",
+            "reference_label": "Zarejestruj wizytę kontrolną",
+            "method": "embedding",
+            "similarity": 0.9163,
+            "matched": true
+          },
+          {
+            "predicted_id": "10",
+            "reference_id": "10",
+            "predicted_label": "przekazuje dostępne dane",
+            "reference_label": "Dostępne dane",
+            "method": "embedding",
+            "similarity": 0.7993,
+            "matched": true
+          },
+          {
+            "predicted_id": "14",
+            "reference_id": "13",
+            "predicted_label": "przekazuje historię chorób",
+            "reference_label": "Historia chorób",
+            "method": "embedding",
+            "similarity": 0.7067,
+            "matched": true
+          },
+          {
+            "predicted_id": "22",
+            "reference_id": "19",
+            "predicted_label": "wysyła potwierdzenie wizyty kontrolnej",
+            "reference_label": "Potwierdzenie wizyty kontrolnej",
+            "method": "embedding",
+            "similarity": 0.8866,
+            "matched": true
+          },
+          {
+            "predicted_id": "11",
+            "reference_id": "11",
+            "predicted_label": "wykonuje wstępną konsultację",
+            "reference_label": "Zrób wstępną konsultację",
+            "method": "embedding",
+            "similarity": 0.8535,
+            "matched": true
+          },
+          {
+            "predicted_id": "23",
+            "reference_id": "20",
+            "predicted_label": "wystawia wizytę",
+            "reference_label": "Wystaw wizytę",
+            "method": "embedding",
+            "similarity": 0.8752,
+            "matched": true
+          },
+          {
+            "predicted_id": "24",
+            "reference_id": "21",
+            "predicted_label": "potwierdza wizytę",
+            "reference_label": "Potwierdzenie wizyty",
+            "method": "embedding",
+            "similarity": 0.8642,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "synth-train-seq-00036",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "easy",
+      "description_style": "brief",
+      "description": "Ja podaję dane osobowe, Banka przekazuje je do Systemu weryfikacji, który sprawdza tożsamość i przekazuje Potwierdzenie danych, Banka otrzymuje je i przekazuje Potwierdzenie weryfikacji Klientowi.",
+      "expected_mermaid": "sequenceDiagram\n    participant K as Klient\n    participant B as Banka\n    participant S as System weryfikacji\n\n    K->>B: Podaj dane osobowe\n    B->>S: Sprawdź tożsamość\n    S-->>B: Potwierdzenie danych\n    B->>K: Potwierdzenie weryfikacji",
+      "raw_output": "sequenceDiagram\n    Klient->>Banka: Podaje dane osobowe\n    Banka->>System weryfikacji: Przekazuje dane\n    System weryfikacji->>Banka: Przekazuje Potwierdzenie danych\n    Banka->>Klient: Przekazuje Potwierdzenie weryfikacji",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 81,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 35.8,
+      "code": "sequenceDiagram\n    Klient->>Banka: Podaje dane osobowe\n    Banka->>System weryfikacji: Przekazuje dane\n    System weryfikacji->>Banka: Przekazuje Potwierdzenie danych\n    Banka->>Klient: Przekazuje Potwierdzenie weryfikacji",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edge": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "Klient",
+            "reference_id": "K",
+            "predicted_label": "Klient",
+            "reference_label": "Klient",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Banka",
+            "reference_id": "B",
+            "predicted_label": "Banka",
+            "reference_label": "Banka",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "System weryfikacji",
+            "reference_id": "S",
+            "predicted_label": "System weryfikacji",
+            "reference_label": "System weryfikacji",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "0",
+            "reference_id": "0",
+            "predicted_label": "Podaje dane osobowe",
+            "reference_label": "Podaj dane osobowe",
+            "method": "embedding",
+            "similarity": 0.8795,
+            "matched": true
+          },
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "Przekazuje dane",
+            "reference_label": "Sprawdź tożsamość",
+            "method": "embedding",
+            "similarity": 0.5571,
+            "matched": false
+          },
+          {
+            "predicted_id": "2",
+            "reference_id": "2",
+            "predicted_label": "Przekazuje Potwierdzenie danych",
+            "reference_label": "Potwierdzenie danych",
+            "method": "embedding",
+            "similarity": 0.8823,
+            "matched": true
+          },
+          {
+            "predicted_id": "3",
+            "reference_id": "3",
+            "predicted_label": "Przekazuje Potwierdzenie weryfikacji",
+            "reference_label": "Potwierdzenie weryfikacji",
+            "method": "embedding",
+            "similarity": 0.8883,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Smoke test of the fine-tuning pipeline on the 24 records of the two synthesis trials: not for reported numbers.
+base_model = "Qwen/Qwen3-4B-Instruct-2507"   # HF weights of the base model of E1
+ollama_base = "qwen3:4b-instruct-2507-q8_0"  # its Ollama build: chat template and quantization of the export
+train = ["jobs/runs/2026-11-28_15_synth-trial/output/synth-trial/trial.jsonl"]
+val = ["jobs/runs/2026-11-28_17_synth-trial-cpu/output/synth-trial-cpu/trial_cpu.jsonl"]
+val_sample = 2     # records per diagram type for checkpoint selection (0 = all of val)
+golden_sample = 2  # records per diagram type of the golden set (0 = all 130)
+
+[lora]
+r = 16
+alpha = 32
+dropout = 0.05
+
+[training]
+epochs = 2
+lr = 2e-4
+batch_size = 1
+grad_accum = 4
+max_length = 2048
+warmup_ratio = 0.03
+seed = 0

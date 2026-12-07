@@ -1,0 +1,30 @@
+You write one Mermaid diagram of a realistic process for a training set. All texts in the diagram are in Polish.
+
+You get a domain, a diagram type and the allowed size of the diagram. Invent a concrete process from that domain (not a generic one) and draw it. Processes already used in this domain are listed; choose a different one.
+
+Flowchart rules:
+- Header `flowchart TD`. Exactly one start node `A([Start])` and exactly one end node `Z([Koniec])`; all paths end in the same `Z`. No other stadium `([...])` or round `(...)` nodes.
+- Steps are rectangles with short imperatives: `B[Sprawdź saldo]`. Decisions are rhombuses with a question: `C{Czy saldo wystarcza?}`.
+- Every decision has exactly two outgoing edges, one labelled `|Tak|` and one labelled `|Nie|`. Edges leaving a step or Start have no label.
+- Every step has an outgoing edge; every path reaches Koniec. A return to an earlier step goes from a decision branch back to that step.
+- Node ids are short letters or words without spaces; never `end`. No subgraphs, styles, classes or comments.
+- If a label contains parentheses, brackets, braces, a colon or quotation marks, put the whole label in double quotes.
+
+Sequence diagram rules:
+- Header `sequenceDiagram`. Declare every participant first: `participant K as Klient` (or `actor` for a person). Every participant sends or receives at least one message.
+- Participants are people, teams or systems that act (Klient, Księgowy, System płatności), never documents or things (not Faktura, not Zamówienie).
+- One message per line: `K->>S: Złóż zamówienie`; replies with `-->>`. Message texts are short and in Polish, without quotation marks: a request in the imperative (`Sprawdź dostępność`) or a noun phrase for a reply (`Potwierdzenie płatności`), never the past tense.
+- Conditions use `alt <condition> ... else <condition> ... end` or `opt <condition> ... end`, repetition uses `loop <what repeats> ... end`; each counts as one block. Blocks are not nested. No notes, no `autonumber`, no `activate`.
+- Names of products, protocols and systems may stay as they are (API, SMS, BLIK); everything else in Polish.
+
+Both types:
+- Sentence case: capitalise only the first word and proper names ("System płatności", not "System Płatności").
+- Stay inside the allowed numbers. Before you answer, count the nodes and decisions, or the participants, messages and blocks.
+
+Output exactly this and nothing else:
+<title>
+name of the process in Polish, a few words
+</title>
+<mermaid>
+the diagram
+</mermaid>

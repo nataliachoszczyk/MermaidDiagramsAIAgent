@@ -1,0 +1,199 @@
+{
+  "config": {
+    "date": "2026-11-29T18:11:48",
+    "model": "qwen3-1.7b-lora-lora-q17-smoke-e1:latest",
+    "model_digest": "5b59a3eb245d4f3041aa0859f1eee9cae1cd85076399c070a1a71998bb3e57f6",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://127.0.0.1:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": null,
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": true,
+    "limit": null,
+    "sample": 2,
+    "ids": null,
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "/tmp/finetune/lora-q17-smoke/data/val.jsonl",
+    "data_sha256": "acbbbfd51a0e7283fbe6076fde04ce17bbae7b1548d535235a431c24cb6349a3",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://127.0.0.1:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "12.2.0",
+    "git_commit": "476ddf378bd07a261237ba2e30009a243da16739"
+  },
+  "summary": {
+    "overall": {
+      "n": 2,
+      "n_refusal": 1,
+      "mermaid_only": 1,
+      "render_rate": 1,
+      "type_acc": 0,
+      "node_f1": 0.0,
+      "edge_f1": 0.0,
+      "shape_acc": null,
+      "node_f1_rendering_only": 0.0,
+      "edge_f1_rendering_only": 0.0,
+      "refusal_acc": 1,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "none": {
+        "n": 1,
+        "n_refusal": 1,
+        "mermaid_only": null,
+        "render_rate": null,
+        "type_acc": null,
+        "node_f1": null,
+        "edge_f1": null,
+        "shape_acc": null,
+        "node_f1_rendering_only": null,
+        "edge_f1_rendering_only": null,
+        "refusal_acc": 1,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "sequenceDiagram": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0,
+        "node_f1": 0.0,
+        "edge_f1": 0.0,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.0,
+        "edge_f1_rendering_only": 0.0,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "medium": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0,
+        "node_f1": 0.0,
+        "edge_f1": 0.0,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.0,
+        "edge_f1_rendering_only": 0.0,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {
+      "brief": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 0,
+        "node_f1": 0.0,
+        "edge_f1": 0.0,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.0,
+        "edge_f1_rendering_only": 0.0,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "synth-val-none-00132",
+      "diagram_type": "none",
+      "difficulty": null,
+      "description_style": null,
+      "description": "Dom wygląda na solidny, ale wnętrze wydaje się trochę zbyt ciemne. Wnętrza są dobrze zaprojektowane, ale nie wszystkie materiały wykończeniowe są idealnie dopasowane. Wszystko wygląda na wykonane z pasji, choć widać ślady nieprecyzyjnej pracy przy montażu drzwi. Całość ma charakter, ale nie jest bez zalet i wad.",
+      "expected_mermaid": "BRAK_PROCESU",
+      "raw_output": "BRAK_PROCESU",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 7,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 83.69,
+      "code": "BRAK_PROCESU",
+      "render_error": "",
+      "score": {
+        "mermaid_only": false,
+        "fenced": false,
+        "extra_text": false,
+        "renders": false,
+        "predicted_type": "none",
+        "type_ok": true,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": true
+      }
+    },
+    {
+      "id": "synth-val-seq-00131",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "medium",
+      "description_style": "brief",
+      "description": "Ja zgłaszam awarię, System obsługi zgłoszeń przekazuje zgłoszenie Operatorowi sieci, który przypisuje technika. Technik skontaktuje się z Klientem; jeśli zgłoszenie dotyczy dużego obszaru, Technik potwierdza potrzebę wizyty, Operator sieci wysyła wizytę technika, a Technik Zaproponuje termin wizyty; jeśli zgłoszenie dotyczy jednego użytkownika, Technik Wyśle informację o naprawie zdalnej. Klient Potwierdza termin lub akceptację naprawy, Technik Zaktualizuje status zgłoszenia, a System obsługi zgłoszeń Wyśle potwierdzenie naprawy.",
+      "expected_mermaid": "sequenceDiagram\n    participant K as Klient\n    participant S as System obsługi zgłoszeń\n    participant N as Operator sieci\n    participant T as Technik\n\n    K->>S: Zgłoś awarię\n    S->>N: Przekaż zgłoszenie\n    N->>T: Przypisz technika\n    T->>K: Skontaktuj się z klientem\n    alt Zgłoszenie dotyczy dużego obszaru\n        T->>N: Potwierdź potrzebę wizyty\n        N->>T: Wyślij wizytę technika\n        T->>K: Zaproponuj termin wizyty\n    else Zgłoszenie dotyczy jednego użytkownika\n        T->>K: Wyślij informację o naprawie zdalnej\n    end\n    K->>T: Potwierdź termin lub akceptację naprawy\n    T->>S: Zaktualizuj status zgłoszenia\n    S->>K: Wyślij potwierdzenie naprawy",
+      "raw_output": "flowchart TD\n    A([Start]) --> B[Zgłoszenie]\n    B --> C[Przypisz do technika]\n    C --> D[Technik kontaktuje klienta]\n    D --> E[Jeśli dotyczy dużego obszaru]\n    E --> F[Technik potwierdza wizytę]\n    F --> G[Operator sieci wysyła wizytę technika]\n    G --> H[Technik zapisuje termin wizyty]\n    H --> I[Technik wysyła informację o naprawie zdalnej]\n    I --> J[Technik zapisuje termin wizyty]\n    J --> K[Technik zaktualizuje status zgłoszenia]\n    K --> L[System obsługi zgłoszeń wysyła potwierdzenie naprawy]\n    L --> Z([Koniec])",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 190,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 2.12,
+      "code": "flowchart TD\n    A([Start]) --> B[Zgłoszenie]\n    B --> C[Przypisz do technika]\n    C --> D[Technik kontaktuje klienta]\n    D --> E[Jeśli dotyczy dużego obszaru]\n    E --> F[Technik potwierdza wizytę]\n    F --> G[Operator sieci wysyła wizytę technika]\n    G --> H[Technik zapisuje termin wizyty]\n    H --> I[Technik wysyła informację o naprawie zdalnej]\n    I --> J[Technik zapisuje termin wizyty]\n    J --> K[Technik zaktualizuje status zgłoszenia]\n    K --> L[System obsługi zgłoszeń wysyła potwierdzenie naprawy]\n    L --> Z([Koniec])",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": false,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    }
+  ]
+}
