@@ -26,7 +26,9 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
 - `src/mermaiddiagramsaiagent/eval/` – output normalization, rendering (`mmdc`), flowchart parser, metrics, evaluation runner
 - `prompts/synth_diagram.txt`, `synth_describe.txt`, `synth_refusal.txt` – prompts of `uv run synthesize`
 - `src/mermaiddiagramsaiagent/synth/` – data synthesis: specification → diagram → filters → description → coverage check
-- `src/mermaiddiagramsaiagent/train/` – LoRA training and export *(planned)*
+- `src/mermaiddiagramsaiagent/train/` – LoRA training and export
+- `src/mermaiddiagramsaiagent/agent/` – E3 agent: tools, lint rules and the tool loop (`docs/design.md` §6.1);
+  prompts in `prompts/agent_*.txt`
 - `src/mermaiddiagramsaiagent/report/` – charts of the stage reports, drawn from run files (`docs/img/`)
 - `tests/` – pytest; tests that need `data/raw/` are skipped when it has not been downloaded
 - `results/` – one file per evaluation run, including the full config
@@ -60,6 +62,8 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
   (needed for hybrid models such as `qwen3:1.7b`, so that they answer like the instruct base model); `--kaggle-proxy`
   evaluates a hosted model of the Kaggle Model Proxy, embeddings stay in Ollama; `--replay` scores the answers of an earlier
   run file instead of calling the model (`KAGGLE.md` §9)
+  `--agent model|fixed [--controller <name>] [--editor <name>] [--max-calls N] [--no-check-step]` repairs every answer
+  with tools before scoring it (E3); with `--replay` the drafts come from that run and the drawing model is not needed
 - `uv run kaggle-eval --model <name> --data <jsonl> --out <dir> [--replay <run file>] [-- <evaluate arguments>]` – only inside
   a Kaggle kernel: installs Node, `mmdc` and Ollama, pulls the models, runs `evaluate`, copies the run file to `<dir>`
 - `uv run synthesize --model <name> --count N --out <jsonl> [--split train|val] [--seed S] [--workers W] [--no-think]` – synthetic

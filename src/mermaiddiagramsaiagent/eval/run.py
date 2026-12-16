@@ -12,6 +12,8 @@ embedding model for node matching stays on the server from .env.
 With --replay <run file> the answers come from an earlier run of the same model, data, prompt and setting, and
 are only rendered and scored again: used to score on Kaggle answers that were fetched through the proxy locally,
 because a Kaggle kernel cannot reach the proxy.
+With --agent the answer is a draft that the agent of E3 checks and repairs before it is scored (design.md §6.1);
+together with --replay the drafts are those of an earlier run, so the drawing model is not needed.
 """
 
 import argparse
@@ -32,6 +34,9 @@ from typing import Any
 
 from openai import BadRequestError, OpenAI
 
+from mermaiddiagramsaiagent.agent.loop import DEFAULT_MAX_CALLS
+from mermaiddiagramsaiagent.agent.run import PROMPTS as AGENT_PROMPTS
+from mermaiddiagramsaiagent.agent.run import AgentSettings, repair
 from mermaiddiagramsaiagent.data.jsonl import read_jsonl
 from mermaiddiagramsaiagent.eval.metrics import DEFAULT_THRESHOLD, Embedder, score_example
 from mermaiddiagramsaiagent.eval.output import is_refusal, normalize_output
@@ -75,7 +80,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--replay", type=Path, help="take the model answers from this earlier run file instead of calling the model"
     )
+    parser.add_argument(
+        "--agent", choices=["model", "fixed"], help="repair every answer with tools chosen by a model or by the code"
+    )
+    parser.add_argument("--controller", help="model that chooses the tools (default: --model)")
+    parser.add_argument("--editor", help="model for the compare and edit tools (default: the controller)")
+    parser.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS, help="tool calls per record")
+    parser.add_argument("--no-check-step", action="store_true", help="lint without the rule about 'Sprawdź' steps")
     args = parser.parse_args()
+    if args.agent and args.kaggle_proxy:
+        parser.error("--agent runs on the server from .env only")
     if (args.setting == "few-shot") != (args.shots is not None):
         parser.error("--shots is required with --setting few-shot and only allowed with it")
     return args
@@ -113,6 +127,13 @@ def main() -> None:
         client = make_kaggle_proxy_client() if args.kaggle_proxy else make_client()
         if not args.kaggle_proxy:  # the proxy has no model list; an unknown model fails at the first request
             check_model_available(client, args.model)
+    settings, agent_client, agent_prompts = None, None, {}
+    if args.agent:
+        settings = agent_settings(args)
+        agent_client = client or make_client()
+        for model in {settings.controller, settings.editor}:
+            check_model_available(agent_client, model)
+        agent_prompts = {name: path.read_text(encoding="utf-8") for name, path in AGENT_PROMPTS.items()}
     embed, embed_client = None, None
     if args.matching == "embedding":
         embed_client = client if client is not None and not args.kaggle_proxy else make_client()
@@ -137,6 +158,12 @@ def main() -> None:
                 client, args.model, system_prompt, args.max_tokens, record["description"], args.no_think, shots, sampling,
             )
             example = evaluate_record(record, answer, Path(tmp), embed, args.threshold)
+            if settings:
+                repaired = repair(
+                    agent_client, settings, agent_prompts, record["description"], answer["raw_output"],
+                    Path(tmp), record["id"],
+                )
+                example = agent_example(record, example, repaired, Path(tmp), embed, args.threshold)
             examples.append(example)
             print_progress(i, len(records), example)
 
@@ -146,8 +173,18 @@ def main() -> None:
         "summary": summarize(examples),
         "examples": examples,
     }
+    if settings:
+        result["config"]["agent"] = {
+            **asdict(settings),
+            "prompts": agent_prompts,
+            "controller_digest": ollama_digest(str(agent_client.base_url), settings.controller),
+            "editor_digest": ollama_digest(str(agent_client.base_url), settings.editor),
+        }
+        result["summary"]["agent"] = agent_summary(examples)
     path = save_result(result, args)
     print_summary(result["summary"])
+    if settings:
+        print(f"\nagent: {result['summary']['agent']}")
     print(f"\nSaved to {path}")
 
 
@@ -327,6 +364,56 @@ def evaluate_record(
     }
 
 
+def agent_settings(args: argparse.Namespace) -> AgentSettings:
+    controller = args.controller or args.model
+    return AgentSettings(
+        mode=args.agent,
+        controller=controller,
+        editor=args.editor or controller,
+        max_calls=args.max_calls,
+        max_tokens=args.max_tokens,
+        check_step=not args.no_check_step,
+        no_think=args.no_think,
+    )
+
+
+def agent_example(
+    record: dict[str, Any],
+    draft: dict[str, Any],
+    repaired: dict[str, Any],
+    work_dir: Path,
+    embed: Embedder | None,
+    threshold: float,
+) -> dict[str, Any]:
+    """The example scored on the repaired diagram, with the draft's score and the tool calls beside it."""
+    answer = {key: draft.get(key) for key in ANSWER_KEYS} | {"raw_output": repaired["code"]}
+    answer["latency_s"] = round((draft.get("latency_s") or 0) + repaired["latency_s"], 2)
+    example = evaluate_record(record, answer, work_dir, embed, threshold)
+    example["draft"] = {"raw_output": draft["raw_output"], "score": draft["score"]}
+    example["trace"] = repaired["trace"]
+    return example
+
+
+def agent_summary(examples: list[dict[str, Any]], margin: float = 0.1) -> dict[str, Any]:
+    """How often the agent improved or worsened a diagram (sum of node and edge F1 changed by more than
+    `margin`, as in the E2 report), and how many tool calls it made."""
+    diagrams = [e for e in examples if e["score"]["refusal_ok"] is None]
+    changes = [f1_sum(e["score"]) - f1_sum(e["draft"]["score"]) for e in diagrams]
+    drafts = [e["draft"]["score"] for e in diagrams]
+    return {
+        "draft_node_f1": mean_or_none(s["node"]["f1"] for s in drafts),
+        "draft_edge_f1": mean_or_none(s["edge"]["f1"] for s in drafts),
+        "improved": sum(change > margin for change in changes),
+        "worsened": sum(change < -margin for change in changes),
+        "edited": sum(any(call["tool"] == "edit" for call in e["trace"]) for e in diagrams),
+        "calls_per_record": mean_or_none(len(e["trace"]) for e in diagrams),
+    }
+
+
+def f1_sum(score: dict[str, Any]) -> float:
+    return score["node"]["f1"] + score["edge"]["f1"]
+
+
 def complete(client: OpenAI, sampling: dict[str, float], **request: Any) -> Any:
     """A chat completion with `sampling` (temperature, seed). Some hosted models reject these parameters: then
     `sampling` is emptied, so the rest of the run and its config show that the model sampled with its defaults."""
@@ -477,7 +564,8 @@ def sha256(data: bytes) -> str:
 def save_result(result: dict[str, Any], args: argparse.Namespace) -> Path:
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
     model = re.sub(r"[^\w.-]+", "-", args.model)
-    path = RESULTS_DIR / f"{stamp}_{model}_{args.setting}_{args.data.stem}_{args.matching}.json"
+    agent = f"_agent-{args.agent}" if args.agent else ""
+    path = RESULTS_DIR / f"{stamp}_{model}_{args.setting}_{args.data.stem}_{args.matching}{agent}.json"
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
