@@ -1,0 +1,1412 @@
+{
+  "config": {
+    "date": "2026-12-16T23:12:21",
+    "model": "qwen3-4b-lora-lora-2000-e3:latest",
+    "model_digest": "57f0202561c440d5595300a92163f0a006ed4d95e4aae1869be53baf89e50d04",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://127.0.0.1:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": {
+      "file": "jobs/runs/2026-11-29_29_lora-2000/output/lora-2000/2026-11-29_2357_qwen3-4b-lora-lora-2000-e3-latest_zero-shot_golden_embedding.json",
+      "sha256": "7670bb68471b0f8684ea8c849f2f7e0e4926dde83f949bd11cd2f13d138f9753",
+      "date": "2026-11-29T23:57:11",
+      "git_commit": "e6d8b266260cc9519496f010b6bca9b7f1f5cb94-dirty"
+    },
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": false,
+    "limit": null,
+    "sample": 6,
+    "ids": null,
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "data/golden/golden.jsonl",
+    "data_sha256": "5a412bd9287f81315ce7b9844224d91d131db249f0d1fbf4b8e114560d41bdbb",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://127.0.0.1:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "12.2.0",
+    "git_commit": "28599624c199bedb23a178bb1c9838cd709ce509-dirty",
+    "agent": {
+      "mode": "model",
+      "controller": "qwen3:4b-instruct-2507-q8_0",
+      "editor": "qwen3:4b-instruct-2507-q8_0",
+      "max_calls": 4,
+      "max_tokens": 1024,
+      "check_step": true,
+      "no_think": false,
+      "prompts": {
+        "control": "You check a Mermaid diagram that was drawn from a Polish description of a process, and repair it if needed.\nYou work only by calling tools, one call at a time. Most diagrams are already correct.\n- lint: structural problems of the diagram. A good first call.\n- compare: what of the description is missing or wrong in the diagram.\n- render: does the diagram render? Not needed after edit, which reports it itself.\n- edit: change the diagram; give a short, concrete instruction.\n- finish: stop.\nRules:\n- Call edit only to fix a concrete problem that a tool has just reported. Never edit to improve wording or style.\n- When the tools you called report no problem, call finish.\n- After an edit that fixed the problem, call finish.\n",
+        "compare": "You compare a Mermaid diagram with the Polish description it was drawn from.\nReport only errors that change the process: a step, decision branch, participant or message of the description\nthat is not in the diagram at all; a step or branch of the diagram that the description does not contain; a\nwrong order; a wrong sender or receiver.\nThese are not errors: other wording, grammar, word forms or a shorter label; a Start or Koniec node; a return\ndrawn as an arrow back to an earlier step.\nMost diagrams have no error: then answer exactly: OK\nOtherwise write one error per line, at most three, and nothing else. Never list things that are correct.\n",
+        "edit": "You correct a Mermaid diagram that was drawn from a Polish description of a process.\nApply the instruction and change nothing else. Keep the labels in Polish.\nKeywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\nOutput only the complete corrected Mermaid code: no code fences, no explanations.\n"
+      },
+      "controller_digest": "aa7252f68dda4d25dfffa65b3760af6d2c3231a140c0060c78d444686d98a374",
+      "editor_digest": "aa7252f68dda4d25dfffa65b3760af6d2c3231a140c0060c78d444686d98a374"
+    }
+  },
+  "summary": {
+    "overall": {
+      "n": 6,
+      "n_refusal": 1,
+      "mermaid_only": 1,
+      "render_rate": 1,
+      "type_acc": 1,
+      "node_f1": 0.9595959595959596,
+      "edge_f1": 0.8452253628724217,
+      "shape_acc": 1.0,
+      "node_f1_rendering_only": 0.9595959595959596,
+      "edge_f1_rendering_only": 0.8452253628724217,
+      "refusal_acc": 1,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "flowchart": {
+        "n": 3,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.9696969696969697,
+        "edge_f1": 0.8484848484848485,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.9696969696969697,
+        "edge_f1_rendering_only": 0.8484848484848485,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "none": {
+        "n": 1,
+        "n_refusal": 1,
+        "mermaid_only": null,
+        "render_rate": null,
+        "type_acc": null,
+        "node_f1": null,
+        "edge_f1": null,
+        "shape_acc": null,
+        "node_f1_rendering_only": null,
+        "edge_f1_rendering_only": null,
+        "refusal_acc": 1,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "sequenceDiagram": {
+        "n": 2,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.9444444444444444,
+        "edge_f1": 0.8403361344537815,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.9444444444444444,
+        "edge_f1_rendering_only": 0.8403361344537815,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 1.0,
+        "edge_f1": 0.8571428571428571,
+        "shape_acc": null,
+        "node_f1_rendering_only": 1.0,
+        "edge_f1_rendering_only": 0.8571428571428571,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "medium": {
+        "n": 4,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.9494949494949495,
+        "edge_f1": 0.8422459893048129,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.9494949494949495,
+        "edge_f1_rendering_only": 0.8422459893048129,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {
+      "brief": {
+        "n": 3,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.9696969696969697,
+        "edge_f1": 0.8008658008658008,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.9696969696969697,
+        "edge_f1_rendering_only": 0.8008658008658008,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "natural": {
+        "n": 2,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.9444444444444444,
+        "edge_f1": 0.911764705882353,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 0.9444444444444444,
+        "edge_f1_rendering_only": 0.911764705882353,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "agent": {
+      "draft_node_f1": 0.9111111111111111,
+      "draft_edge_f1": 0.7797619047619048,
+      "improved": 2,
+      "worsened": 0,
+      "edited": 3,
+      "calls_per_record": 3.8
+    }
+  },
+  "examples": [
+    {
+      "id": "golden-flow-0006",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "brief",
+      "description": "Logowanie przez Google, sprawdzenie czy zalogowano: tak - przejście do panelu i koniec; nie - zalogowanie się przez Google i powrót do logowania przez Google.",
+      "expected_mermaid": "flowchart TD\nA([Start]) --> B[Logowanie przez Google]\nB --> C{Czy zalogowano?}\nC -->|Tak| D[Przejdź do panelu]\nD --> Z([Koniec])\nC -->|Nie| E[Zaloguj się przez Google]\nE --> B",
+      "raw_output": "flowchart TD\n    A([Start]) --> C{Czy zalogowano?}\n    C -->|Tak| D[Przejdź do panelu]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zaloguj się przez Google]\n    E --> C",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 78,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 24.95,
+      "code": "flowchart TD\n    A([Start]) --> C{Czy zalogowano?}\n    C -->|Tak| D[Przejdź do panelu]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zaloguj się przez Google]\n    E --> C",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "edge": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "A",
+            "predicted_label": "Start",
+            "reference_label": "Start",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "C",
+            "predicted_label": "Czy zalogowano?",
+            "reference_label": "Czy zalogowano?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "D",
+            "predicted_label": "Przejdź do panelu",
+            "reference_label": "Przejdź do panelu",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Z",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Zaloguj się przez Google",
+            "reference_label": "Zaloguj się przez Google",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      },
+      "draft": {
+        "raw_output": "flowchart TD\n    A([Start]) --> B[Sprawdź czy zalogowano]\n    B --> C{Czy zalogowano?}\n    C -->|Tak| D[Przejdź do panelu]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zaloguj się przez Google]\n    E --> B",
+        "score": {
+          "mermaid_only": true,
+          "fenced": false,
+          "extra_text": false,
+          "renders": true,
+          "predicted_type": "flowchart",
+          "type_ok": true,
+          "parsed": true,
+          "parse_warnings": [],
+          "node": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1": 0.8333333333333334
+          },
+          "edge": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "shape_acc": 1.0,
+          "node_pairs": [
+            {
+              "predicted_id": "A",
+              "reference_id": "A",
+              "predicted_label": "Start",
+              "reference_label": "Start",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "C",
+              "reference_id": "C",
+              "predicted_label": "Czy zalogowano?",
+              "reference_label": "Czy zalogowano?",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "D",
+              "reference_id": "D",
+              "predicted_label": "Przejdź do panelu",
+              "reference_label": "Przejdź do panelu",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "Z",
+              "reference_id": "Z",
+              "predicted_label": "Koniec",
+              "reference_label": "Koniec",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "E",
+              "reference_id": "E",
+              "predicted_label": "Zaloguj się przez Google",
+              "reference_label": "Zaloguj się przez Google",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "B",
+              "reference_id": "B",
+              "predicted_label": "Sprawdź czy zalogowano",
+              "reference_label": "Logowanie przez Google",
+              "method": "embedding",
+              "similarity": 0.6251,
+              "matched": false
+            }
+          ],
+          "message_pairs": [],
+          "refusal_ok": null
+        }
+      },
+      "trace": [
+        {
+          "tool": "lint",
+          "arguments": "{}",
+          "result": "step B ('Sprawdź czy zalogowano') only repeats the decision C ('Czy zalogowano?'): remove B and connect its predecessors to C"
+        },
+        {
+          "tool": "edit",
+          "arguments": "{\"instruction\":\"remove node B and connect A directly to C\"}",
+          "result": "OK, the diagram renders.\nThe diagram is now:\nflowchart TD\n    A([Start]) --> C{Czy zalogowano?}\n    C -->|Tak| D[Przejdź do panelu]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zaloguj się przez Google]\n    E --> C"
+        },
+        {
+          "tool": "finish",
+          "arguments": "",
+          "result": ""
+        }
+      ]
+    },
+    {
+      "id": "golden-flow-0050",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Zaczynam od tego, że identyfikuję zgłoszony problem, czyli po prostu ustalam, z czym mam do czynienia. Potem patrzę, czy sprawa jest poważna - jeśli waga problemu jest wysoka, od razu przekazuję to dalej do zespołu wsparcia, żeby się tym zajęli. Jeśli jednak nie jest to nic poważnego, to sam załatwiam sprawę na czacie z użytkownikiem. W obu przypadkach, czy to po przekazaniu do wsparcia, czy po rozwiązaniu na czacie, proces się kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Zidentyfikuj problem]\n B --> C{Czy waga problemu jest wysoka?}\n C -->|Tak| D[Przypisz do zespołu wsparcia]\n C -->|Nie| E[Rozwiąż problem przez czat]\n E --> Z([Koniec])\n D --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A([Start]) --> B[Identyfikuj zgłoszony problem]\n    B --> C{Czy sprawa jest poważna?}\n    C -->|Tak| D[Przekaż do zespołu wsparcia]\n    C -->|Nie| E[\"Załóż sprawę na czacie z użytkownikiem\"]\n    D --> Z([Koniec])\n    E --> Z",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 91,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 30.21,
+      "code": "flowchart TD\n    A([Start]) --> B[Identyfikuj zgłoszony problem]\n    B --> C{Czy sprawa jest poważna?}\n    C -->|Tak| D[Przekaż do zespołu wsparcia]\n    C -->|Nie| E[\"Załóż sprawę na czacie z użytkownikiem\"]\n    D --> Z([Koniec])\n    E --> Z",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "A",
+            "predicted_label": "Start",
+            "reference_label": "Start",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Z",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "B",
+            "predicted_label": "Identyfikuj zgłoszony problem",
+            "reference_label": "Zidentyfikuj problem",
+            "method": "embedding",
+            "similarity": 0.8701,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "C",
+            "predicted_label": "Czy sprawa jest poważna?",
+            "reference_label": "Czy waga problemu jest wysoka?",
+            "method": "embedding",
+            "similarity": 0.7285,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "D",
+            "predicted_label": "Przekaż do zespołu wsparcia",
+            "reference_label": "Przypisz do zespołu wsparcia",
+            "method": "embedding",
+            "similarity": 0.8391,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Załóż sprawę na czacie z użytkownikiem",
+            "reference_label": "Rozwiąż problem przez czat",
+            "method": "embedding",
+            "similarity": 0.7086,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      },
+      "draft": {
+        "raw_output": "flowchart TD\n    A([Start]) --> B[Identyfikuj zgłoszony problem]\n    B --> C{Czy sprawa jest poważna?}\n    C -->|Tak| D[Przekaż do zespołu wsparcia]\n    C -->|Nie| E[Załóż na czacie z użytkownikiem]\n    D --> Z([Koniec])\n    E --> Z",
+        "score": {
+          "mermaid_only": true,
+          "fenced": false,
+          "extra_text": false,
+          "renders": true,
+          "predicted_type": "flowchart",
+          "type_ok": true,
+          "parsed": true,
+          "parse_warnings": [],
+          "node": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1": 0.8333333333333334
+          },
+          "edge": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "shape_acc": 1.0,
+          "node_pairs": [
+            {
+              "predicted_id": "A",
+              "reference_id": "A",
+              "predicted_label": "Start",
+              "reference_label": "Start",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "Z",
+              "reference_id": "Z",
+              "predicted_label": "Koniec",
+              "reference_label": "Koniec",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "B",
+              "reference_id": "B",
+              "predicted_label": "Identyfikuj zgłoszony problem",
+              "reference_label": "Zidentyfikuj problem",
+              "method": "embedding",
+              "similarity": 0.8701,
+              "matched": true
+            },
+            {
+              "predicted_id": "C",
+              "reference_id": "C",
+              "predicted_label": "Czy sprawa jest poważna?",
+              "reference_label": "Czy waga problemu jest wysoka?",
+              "method": "embedding",
+              "similarity": 0.7285,
+              "matched": true
+            },
+            {
+              "predicted_id": "D",
+              "reference_id": "D",
+              "predicted_label": "Przekaż do zespołu wsparcia",
+              "reference_label": "Przypisz do zespołu wsparcia",
+              "method": "embedding",
+              "similarity": 0.8391,
+              "matched": true
+            },
+            {
+              "predicted_id": "E",
+              "reference_id": "E",
+              "predicted_label": "Załóż na czacie z użytkownikiem",
+              "reference_label": "Rozwiąż problem przez czat",
+              "method": "embedding",
+              "similarity": 0.6543,
+              "matched": false
+            }
+          ],
+          "message_pairs": [],
+          "refusal_ok": null
+        }
+      },
+      "trace": [
+        {
+          "tool": "lint",
+          "arguments": "{}",
+          "result": "OK, no structural problems."
+        },
+        {
+          "tool": "compare",
+          "arguments": "{}",
+          "result": "Error: \"Załóż na czacie z użytkownikiem\" should be \"Załóż sprawę na czacie z użytkownikiem\" — the description says \"sam załatwiam sprawę\", implying the action is resolving the issue, not just \"zakładając\" it. \"Załóż\" is incorrect in context; it should be \"załatwiam\" or similar. The diagram uses \"Załóż na czacie z użytkownikiem\", which is not equivalent to the description's meaning of resolving the issue.\n\nAdditionally, the description says \"w obu przypadkach, czy to po przekazaniu do wsparcia, czy po rozwiązaniu na czacie, proces się kończy\" — implying both paths lead to end, which is correct in the diagram.\n\nHowever, the key error is the misrepresentation of the action: \"Załóż na czacie z użytkownikiem\" does not match the description's \"sam załatwiam sprawę na czacie z użytkownikiem\".\n\nThus, the error is:\n\nZałóż na czacie z użytkownikiem should be \"załatwiam sprawę na czacie z użytkownikiem\" — the action in the diagram does not match the description."
+        },
+        {
+          "tool": "edit",
+          "arguments": "{\"instruction\":\"change the node label from \\\"Załóż na czacie z użytkownikiem\\\" to \\\"Załóż sprawę na czacie z użytkownikiem\\\"\"}",
+          "result": "OK, the diagram renders.\nThe diagram is now:\nflowchart TD\n    A([Start]) --> B[Identyfikuj zgłoszony problem]\n    B --> C{Czy sprawa jest poważna?}\n    C -->|Tak| D[Przekaż do zespołu wsparcia]\n    C -->|Nie| E[\"Załóż sprawę na czacie z użytkownikiem\"]\n    D --> Z([Koniec])\n    E --> Z"
+        },
+        {
+          "tool": "finish",
+          "arguments": "",
+          "result": ""
+        }
+      ]
+    },
+    {
+      "id": "golden-flow-0054",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "brief",
+      "description": "Autoryzuję płatność, potem sprawdzam, czy kontrola oszustw jest włączona: jeśli tak, wykonuję sprawdzenie pod kątem oszustw i kończę, jeśli nie, płatność uznaję za opłaconą bez kontroli oszustw i kończę.",
+      "expected_mermaid": "flowchart TD\nA([Start]) --> B[Autoryzuj płatność]\nB --> C{Czy kontrola oszustw jest włączona?}\nC -->|Tak| D[Sprawdź pod kątem oszustw]\nD --> Z([Koniec])\nC -->|Nie| E[Opłacono bez kontroli oszustw]\nE --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A([Start]) --> B[Autoryzuj płatność]\n    B --> C{Czy kontrola oszustw jest włączona?}\n    C -->|Tak| D[Sprawdź pod kątem oszustw]\n    D --> Z([Koniec])\n    C -->|Nie| E[Oznacz płatność jako opłaconą bez kontroli oszustw]\n    E --> Z",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 100,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 22.26,
+      "code": "flowchart TD\n    A([Start]) --> B[Autoryzuj płatność]\n    B --> C{Czy kontrola oszustw jest włączona?}\n    C -->|Tak| D[Sprawdź pod kątem oszustw]\n    D --> Z([Koniec])\n    C -->|Nie| E[Oznacz płatność jako opłaconą bez kontroli oszustw]\n    E --> Z",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "A",
+            "predicted_label": "Start",
+            "reference_label": "Start",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "B",
+            "predicted_label": "Autoryzuj płatność",
+            "reference_label": "Autoryzuj płatność",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "C",
+            "predicted_label": "Czy kontrola oszustw jest włączona?",
+            "reference_label": "Czy kontrola oszustw jest włączona?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "D",
+            "predicted_label": "Sprawdź pod kątem oszustw",
+            "reference_label": "Sprawdź pod kątem oszustw",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Z",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Oznacz płatność jako opłaconą bez kontroli oszustw",
+            "reference_label": "Opłacono bez kontroli oszustw",
+            "method": "embedding",
+            "similarity": 0.8136,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      },
+      "draft": {
+        "raw_output": "flowchart TD\n    A([Start]) --> B[Autoryzuj płatność]\n    B --> C{Czy kontrola oszustw jest włączona?}\n    C -->|Tak| D[Sprawdź pod kątem oszustw]\n    D --> Z([Koniec])\n    C -->|Nie| E[Oznacz płatność jako opłaconą bez kontroli oszustw]\n    E --> Z",
+        "score": {
+          "mermaid_only": true,
+          "fenced": false,
+          "extra_text": false,
+          "renders": true,
+          "predicted_type": "flowchart",
+          "type_ok": true,
+          "parsed": true,
+          "parse_warnings": [],
+          "node": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "shape_acc": 1.0,
+          "node_pairs": [
+            {
+              "predicted_id": "A",
+              "reference_id": "A",
+              "predicted_label": "Start",
+              "reference_label": "Start",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "B",
+              "reference_id": "B",
+              "predicted_label": "Autoryzuj płatność",
+              "reference_label": "Autoryzuj płatność",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "C",
+              "reference_id": "C",
+              "predicted_label": "Czy kontrola oszustw jest włączona?",
+              "reference_label": "Czy kontrola oszustw jest włączona?",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "D",
+              "reference_id": "D",
+              "predicted_label": "Sprawdź pod kątem oszustw",
+              "reference_label": "Sprawdź pod kątem oszustw",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "Z",
+              "reference_id": "Z",
+              "predicted_label": "Koniec",
+              "reference_label": "Koniec",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "E",
+              "reference_id": "E",
+              "predicted_label": "Oznacz płatność jako opłaconą bez kontroli oszustw",
+              "reference_label": "Opłacono bez kontroli oszustw",
+              "method": "embedding",
+              "similarity": 0.8136,
+              "matched": true
+            }
+          ],
+          "message_pairs": [],
+          "refusal_ok": null
+        }
+      },
+      "trace": [
+        {
+          "tool": "lint",
+          "arguments": "{}",
+          "result": "OK, no structural problems."
+        },
+        {
+          "tool": "compare",
+          "arguments": "{}",
+          "result": "OK"
+        },
+        {
+          "tool": "render",
+          "arguments": "{}",
+          "result": "OK, the diagram renders."
+        },
+        {
+          "tool": "",
+          "arguments": "",
+          "result": "finish"
+        }
+      ]
+    },
+    {
+      "id": "golden-seq-0017",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "To wygląda tak: użytkownik wypełnia formularz zgłoszenia w aplikacji webowej, a ta przekazuje je dalej do systemu zgłoszeń wsparcia. System najpierw sprawdza, czy zgłoszenie jest poprawne, a potem je tworzy. Jak już zgłoszenie powstanie, dzieją się dwie rzeczy – system informuje o tym agenta wsparcia, który będzie się tym zajmował, i jednocześnie zleca usłudze e-mail wysłanie potwierdzenia do użytkownika, więc użytkownik dostaje maila z potwierdzeniem na skrzynkę. Na koniec system zgłoszeń wysyła informację z powrotem do aplikacji webowej, że zgłoszenie zostało utworzone, a aplikacja pokazuje to potwierdzenie użytkownikowi na ekranie.",
+      "expected_mermaid": "sequenceDiagram\n\nparticipant U as Użytkownik\nparticipant WA as Aplikacja webowa\nparticipant STS as System zgłoszeń wsparcia\nparticipant ES as Usługa e-mail\nparticipant SA as Agent wsparcia\n\nNote over U: Zgłaszanie zgłoszenia wsparcia\n\nU->>WA: Wypełnij formularz zgłoszenia\nactivate WA\nWA->>STS: Prześlij zgłoszenie\nactivate STS\nSTS->>STS: Zwaliduj zgłoszenie\nSTS->>STS: Utwórz zgłoszenie\nSTS->>SA: Powiadom agenta\nSTS->>ES: Wyślij e-mail potwierdzający\nactivate ES\nES->>U: E-mail potwierdzający\ndeactivate ES\nSTS-->>WA: Zgłoszenie utworzone\ndeactivate STS\nWA->>U: Wyświetl potwierdzenie\ndeactivate WA",
+      "raw_output": "sequenceDiagram\n    participant U as Użytkownik\n    participant A as Aplikacja webowa\n    participant S as System zgłoszeń wsparcia\n    participant E as E-mail\n\n    U->>A: Wypełnij formularz zgłoszenia\n    A->>S: Prześlij zgłoszenie do systemu\n    S->>S: Sprawdź czy zgłoszenie jest poprawne\n    S->>S: Utwórz nowe zgłoszenie\n    S->>E: \"Wyślij potwierdzenie e-maila do użytkownika\"\n    S->>S: Wyślij powiadomienie do agenta wsparcia\n    S->>A: Zgłoś sukces tworzenia zgłoszenia\n    A->>U: Pokaż potwierdzenie na ekranie",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 173,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 50.66,
+      "code": "sequenceDiagram\n    participant U as Użytkownik\n    participant A as Aplikacja webowa\n    participant S as System zgłoszeń wsparcia\n    participant E as E-mail\n\n    U->>A: Wypełnij formularz zgłoszenia\n    A->>S: Prześlij zgłoszenie do systemu\n    S->>S: Sprawdź czy zgłoszenie jest poprawne\n    S->>S: Utwórz nowe zgłoszenie\n    S->>E: \"Wyślij potwierdzenie e-maila do użytkownika\"\n    S->>S: Wyślij powiadomienie do agenta wsparcia\n    S->>A: Zgłoś sukces tworzenia zgłoszenia\n    A->>U: Pokaż potwierdzenie na ekranie",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889
+        },
+        "edge": {
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.823529411764706
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "U",
+            "reference_id": "U",
+            "predicted_label": "Użytkownik",
+            "reference_label": "Użytkownik",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "WA",
+            "predicted_label": "Aplikacja webowa",
+            "reference_label": "Aplikacja webowa",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "S",
+            "reference_id": "STS",
+            "predicted_label": "System zgłoszeń wsparcia",
+            "reference_label": "System zgłoszeń wsparcia",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "ES",
+            "predicted_label": "E-mail",
+            "reference_label": "Usługa e-mail",
+            "method": "embedding",
+            "similarity": 0.8516,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "0",
+            "reference_id": "0",
+            "predicted_label": "Wypełnij formularz zgłoszenia",
+            "reference_label": "Wypełnij formularz zgłoszenia",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "Prześlij zgłoszenie do systemu",
+            "reference_label": "Prześlij zgłoszenie",
+            "method": "embedding",
+            "similarity": 0.9109,
+            "matched": true
+          },
+          {
+            "predicted_id": "2",
+            "reference_id": "2",
+            "predicted_label": "Sprawdź czy zgłoszenie jest poprawne",
+            "reference_label": "Zwaliduj zgłoszenie",
+            "method": "embedding",
+            "similarity": 0.7317,
+            "matched": true
+          },
+          {
+            "predicted_id": "3",
+            "reference_id": "3",
+            "predicted_label": "Utwórz nowe zgłoszenie",
+            "reference_label": "Utwórz zgłoszenie",
+            "method": "embedding",
+            "similarity": 0.9049,
+            "matched": true
+          },
+          {
+            "predicted_id": "4",
+            "reference_id": "5",
+            "predicted_label": "\"Wyślij potwierdzenie e-maila do użytkownika\"",
+            "reference_label": "Wyślij e-mail potwierdzający",
+            "method": "embedding",
+            "similarity": 0.8287,
+            "matched": true
+          },
+          {
+            "predicted_id": "6",
+            "reference_id": "7",
+            "predicted_label": "Zgłoś sukces tworzenia zgłoszenia",
+            "reference_label": "Zgłoszenie utworzone",
+            "method": "embedding",
+            "similarity": 0.7396,
+            "matched": true
+          },
+          {
+            "predicted_id": "7",
+            "reference_id": "8",
+            "predicted_label": "Pokaż potwierdzenie na ekranie",
+            "reference_label": "Wyświetl potwierdzenie",
+            "method": "embedding",
+            "similarity": 0.8808,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      },
+      "draft": {
+        "raw_output": "sequenceDiagram\n    participant U as Użytkownik\n    participant A as Aplikacja webowa\n    participant S as System zgłoszeń wsparcia\n    participant E as E-mail\n\n    U->>A: Wypełnij formularz zgłoszenia\n    A->>S: Prześlij zgłoszenie do systemu\n    S->>S: Sprawdź czy zgłoszenie jest poprawne\n    S->>S: Utwórz nowe zgłoszenie\n    S->>E: Wyślij potwierdzenie e-maila do użytkownika\n    S->>A: Zgłoś sukces tworzenia zgłoszenia\n    A->>U: Pokaż potwierdzenie na ekranie",
+        "score": {
+          "mermaid_only": true,
+          "fenced": false,
+          "extra_text": false,
+          "renders": true,
+          "predicted_type": "sequenceDiagram",
+          "type_ok": true,
+          "parsed": true,
+          "parse_warnings": [],
+          "node": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889
+          },
+          "edge": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1": 0.8750000000000001
+          },
+          "shape_acc": null,
+          "node_pairs": [
+            {
+              "predicted_id": "U",
+              "reference_id": "U",
+              "predicted_label": "Użytkownik",
+              "reference_label": "Użytkownik",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "A",
+              "reference_id": "WA",
+              "predicted_label": "Aplikacja webowa",
+              "reference_label": "Aplikacja webowa",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "S",
+              "reference_id": "STS",
+              "predicted_label": "System zgłoszeń wsparcia",
+              "reference_label": "System zgłoszeń wsparcia",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "E",
+              "reference_id": "ES",
+              "predicted_label": "E-mail",
+              "reference_label": "Usługa e-mail",
+              "method": "embedding",
+              "similarity": 0.8516,
+              "matched": true
+            }
+          ],
+          "message_pairs": [
+            {
+              "predicted_id": "0",
+              "reference_id": "0",
+              "predicted_label": "Wypełnij formularz zgłoszenia",
+              "reference_label": "Wypełnij formularz zgłoszenia",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "1",
+              "reference_id": "1",
+              "predicted_label": "Prześlij zgłoszenie do systemu",
+              "reference_label": "Prześlij zgłoszenie",
+              "method": "embedding",
+              "similarity": 0.9109,
+              "matched": true
+            },
+            {
+              "predicted_id": "2",
+              "reference_id": "2",
+              "predicted_label": "Sprawdź czy zgłoszenie jest poprawne",
+              "reference_label": "Zwaliduj zgłoszenie",
+              "method": "embedding",
+              "similarity": 0.7317,
+              "matched": true
+            },
+            {
+              "predicted_id": "3",
+              "reference_id": "3",
+              "predicted_label": "Utwórz nowe zgłoszenie",
+              "reference_label": "Utwórz zgłoszenie",
+              "method": "embedding",
+              "similarity": 0.9049,
+              "matched": true
+            },
+            {
+              "predicted_id": "4",
+              "reference_id": "5",
+              "predicted_label": "Wyślij potwierdzenie e-maila do użytkownika",
+              "reference_label": "Wyślij e-mail potwierdzający",
+              "method": "embedding",
+              "similarity": 0.8843,
+              "matched": true
+            },
+            {
+              "predicted_id": "5",
+              "reference_id": "7",
+              "predicted_label": "Zgłoś sukces tworzenia zgłoszenia",
+              "reference_label": "Zgłoszenie utworzone",
+              "method": "embedding",
+              "similarity": 0.7396,
+              "matched": true
+            },
+            {
+              "predicted_id": "6",
+              "reference_id": "8",
+              "predicted_label": "Pokaż potwierdzenie na ekranie",
+              "reference_label": "Wyświetl potwierdzenie",
+              "method": "embedding",
+              "similarity": 0.8808,
+              "matched": true
+            }
+          ],
+          "refusal_ok": null
+        }
+      },
+      "trace": [
+        {
+          "tool": "lint",
+          "arguments": "{}",
+          "result": "OK, no structural problems."
+        },
+        {
+          "tool": "compare",
+          "arguments": "{}",
+          "result": "Error: The description mentions that the system informs the agent of support after creating the ticket, but this step is missing in the diagram.  \nError: In the description, the email is sent to the user, but in the diagram, the email is sent from S to E, and E is not a participant that receives the message from the user — the sender is correct, but the receiver (user) is not involved in the email step. The email is sent to the user, but the diagram shows S->>E, without specifying that E sends the email to the user.  \nError: The description states that the system informs the agent of support, which is not present in the diagram. This step is missing."
+        },
+        {
+          "tool": "edit",
+          "arguments": "{\"instruction\":\"Add a step where system zgłoszeń wsparcia sends a message to the agent of support after creating the ticket, and ensure the email step clearly shows the email being sent to the user.\"}",
+          "result": "OK, the diagram renders.\nThe diagram is now:\nsequenceDiagram\n    participant U as Użytkownik\n    participant A as Aplikacja webowa\n    participant S as System zgłoszeń wsparcia\n    participant E as E-mail\n\n    U->>A: Wypełnij formularz zgłoszenia\n    A->>S: Prześlij zgłoszenie do systemu\n    S->>S: Sprawdź czy zgłoszenie jest poprawne\n    S->>S: Utwórz nowe zgłoszenie\n    S->>E: \"Wyślij potwierdzenie e-maila do użytkownika\"\n    S->>S: Wyślij powiadomienie do agenta wsparcia\n    S->>A: Zgłoś sukces tworzenia zgłoszenia\n    A->>U: Pokaż potwierdzenie na ekranie"
+        },
+        {
+          "tool": "compare",
+          "arguments": "{}",
+          "result": "Error: The description mentions that the system sends an email to the user to confirm the submission, but in the diagram, the email service (E) is only given a message \"Wyślij potwierdzenie e-maila do użytkownika\" without any actual message being sent to the user. The diagram shows the email service being activated, but there is no message from E to U or any indication that the email is delivered to the user. This step is missing in the flow.\n\nError: In the description, the email confirmation is sent simultaneously with the notification to the support agent. However, in the diagram, the email is sent after the creation of the ticket and the agent notification is sent after that — the order is incorrect. The description states both actions happen at the same time, but the diagram shows them in sequence, which contradicts the original description.\n\nError: The description says the system sends the confirmation email to the user, and the diagram shows \"S->>E: Wyślij potwierdzenie e-maila do użytkownika\", which is correct in intent, but the message is not sent to the user. There is no message from E to U, so the actual delivery to the user is missing. This is a missing message in the diagram."
+        }
+      ]
+    },
+    {
+      "id": "golden-seq-0033",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "easy",
+      "description_style": "brief",
+      "description": "Użytkownik skanuje kod roweru w aplikacji, aplikacja każe stacji rowerowej odblokować rower, stacja potwierdza odblokowanie, aplikacja potwierdza użytkownikowi wypożyczenie. Potem użytkownik zwraca rower na stacji, stacja zgłasza zwrot aplikacji, a aplikacja pokazuje użytkownikowi koszt przejazdu.",
+      "expected_mermaid": "sequenceDiagram\nparticipant U as Użytkownik\nparticipant A as Aplikacja\nparticipant S as Stacja rowerowa\n\nU->>A: Zeskanuj kod roweru\nA->>S: Odblokuj rower\nS-->>A: Rower odblokowany\nA-->>U: Potwierdzenie wypożyczenia\nU->>S: Zwróć rower\nS->>A: Zgłoś zwrot roweru\nA-->>U: Koszt przejazdu",
+      "raw_output": "sequenceDiagram\n    participant U as Użytkownik\n    participant A as Aplikacja\n    participant S as Stacja rowerowa\n\n    U->>A: Skanuj kod roweru\n    A->>S: Odblokuj rower\n    S-->>A: Potwierdzenie odblokowania\n    A-->>U: Potwierdzenie wypożyczenia\n    U->>S: Zwróć rower na stacji\n    S->>A: Zgłoś zwrot\n    A-->>U: Pokaż koszt przejazdu",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 132,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 26.78,
+      "code": "sequenceDiagram\n    participant U as Użytkownik\n    participant A as Aplikacja\n    participant S as Stacja rowerowa\n\n    U->>A: Skanuj kod roweru\n    A->>S: Odblokuj rower\n    S-->>A: Potwierdzenie odblokowania\n    A-->>U: Potwierdzenie wypożyczenia\n    U->>S: Zwróć rower na stacji\n    S->>A: Zgłoś zwrot\n    A-->>U: Pokaż koszt przejazdu",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edge": {
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "U",
+            "reference_id": "U",
+            "predicted_label": "Użytkownik",
+            "reference_label": "Użytkownik",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "A",
+            "predicted_label": "Aplikacja",
+            "reference_label": "Aplikacja",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "S",
+            "reference_id": "S",
+            "predicted_label": "Stacja rowerowa",
+            "reference_label": "Stacja rowerowa",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "0",
+            "reference_id": "0",
+            "predicted_label": "Skanuj kod roweru",
+            "reference_label": "Zeskanuj kod roweru",
+            "method": "embedding",
+            "similarity": 0.8603,
+            "matched": true
+          },
+          {
+            "predicted_id": "1",
+            "reference_id": "1",
+            "predicted_label": "Odblokuj rower",
+            "reference_label": "Odblokuj rower",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "2",
+            "reference_id": "2",
+            "predicted_label": "Potwierdzenie odblokowania",
+            "reference_label": "Rower odblokowany",
+            "method": "embedding",
+            "similarity": 0.6748,
+            "matched": false
+          },
+          {
+            "predicted_id": "5",
+            "reference_id": "5",
+            "predicted_label": "Zgłoś zwrot",
+            "reference_label": "Zgłoś zwrot roweru",
+            "method": "embedding",
+            "similarity": 0.8522,
+            "matched": true
+          },
+          {
+            "predicted_id": "3",
+            "reference_id": "3",
+            "predicted_label": "Potwierdzenie wypożyczenia",
+            "reference_label": "Potwierdzenie wypożyczenia",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "6",
+            "reference_id": "6",
+            "predicted_label": "Pokaż koszt przejazdu",
+            "reference_label": "Koszt przejazdu",
+            "method": "embedding",
+            "similarity": 0.8501,
+            "matched": true
+          },
+          {
+            "predicted_id": "4",
+            "reference_id": "4",
+            "predicted_label": "Zwróć rower na stacji",
+            "reference_label": "Zwróć rower",
+            "method": "embedding",
+            "similarity": 0.8639,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      },
+      "draft": {
+        "raw_output": "sequenceDiagram\n    participant U as Użytkownik\n    participant A as Aplikacja\n    participant S as Stacja rowerowa\n\n    U->>A: Skanuj kod roweru\n    A->>S: Odblokuj rower\n    S-->>A: Potwierdzenie odblokowania\n    A-->>U: Potwierdzenie wypożyczenia\n    U->>S: Zwróć rower na stacji\n    S->>A: Zgłoś zwrot\n    A-->>U: Pokaż koszt przejazdu",
+        "score": {
+          "mermaid_only": true,
+          "fenced": false,
+          "extra_text": false,
+          "renders": true,
+          "predicted_type": "sequenceDiagram",
+          "type_ok": true,
+          "parsed": true,
+          "parse_warnings": [],
+          "node": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1": 0.8571428571428571
+          },
+          "shape_acc": null,
+          "node_pairs": [
+            {
+              "predicted_id": "U",
+              "reference_id": "U",
+              "predicted_label": "Użytkownik",
+              "reference_label": "Użytkownik",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "A",
+              "reference_id": "A",
+              "predicted_label": "Aplikacja",
+              "reference_label": "Aplikacja",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "S",
+              "reference_id": "S",
+              "predicted_label": "Stacja rowerowa",
+              "reference_label": "Stacja rowerowa",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            }
+          ],
+          "message_pairs": [
+            {
+              "predicted_id": "0",
+              "reference_id": "0",
+              "predicted_label": "Skanuj kod roweru",
+              "reference_label": "Zeskanuj kod roweru",
+              "method": "embedding",
+              "similarity": 0.8603,
+              "matched": true
+            },
+            {
+              "predicted_id": "1",
+              "reference_id": "1",
+              "predicted_label": "Odblokuj rower",
+              "reference_label": "Odblokuj rower",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "2",
+              "reference_id": "2",
+              "predicted_label": "Potwierdzenie odblokowania",
+              "reference_label": "Rower odblokowany",
+              "method": "embedding",
+              "similarity": 0.6748,
+              "matched": false
+            },
+            {
+              "predicted_id": "5",
+              "reference_id": "5",
+              "predicted_label": "Zgłoś zwrot",
+              "reference_label": "Zgłoś zwrot roweru",
+              "method": "embedding",
+              "similarity": 0.8522,
+              "matched": true
+            },
+            {
+              "predicted_id": "3",
+              "reference_id": "3",
+              "predicted_label": "Potwierdzenie wypożyczenia",
+              "reference_label": "Potwierdzenie wypożyczenia",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "6",
+              "reference_id": "6",
+              "predicted_label": "Pokaż koszt przejazdu",
+              "reference_label": "Koszt przejazdu",
+              "method": "embedding",
+              "similarity": 0.8501,
+              "matched": true
+            },
+            {
+              "predicted_id": "4",
+              "reference_id": "4",
+              "predicted_label": "Zwróć rower na stacji",
+              "reference_label": "Zwróć rower",
+              "method": "embedding",
+              "similarity": 0.8639,
+              "matched": true
+            }
+          ],
+          "refusal_ok": null
+        }
+      },
+      "trace": [
+        {
+          "tool": "lint",
+          "arguments": "{}",
+          "result": "OK, no structural problems."
+        },
+        {
+          "tool": "compare",
+          "arguments": "{}",
+          "result": "OK"
+        },
+        {
+          "tool": "render",
+          "arguments": "{}",
+          "result": "OK, the diagram renders."
+        },
+        {
+          "tool": "",
+          "arguments": "",
+          "result": "finish"
+        }
+      ]
+    },
+    {
+      "id": "golden-none-0004",
+      "diagram_type": "none",
+      "difficulty": null,
+      "description_style": null,
+      "description": "Napisz mi krótki wierszyk o jesieni, najlepiej z rymami.",
+      "expected_mermaid": "BRAK_PROCESU",
+      "raw_output": "BRAK_PROCESU",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 7,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 2.44,
+      "code": "BRAK_PROCESU",
+      "render_error": "",
+      "score": {
+        "mermaid_only": false,
+        "fenced": false,
+        "extra_text": false,
+        "renders": false,
+        "predicted_type": "none",
+        "type_ok": true,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": true
+      },
+      "draft": {
+        "raw_output": "BRAK_PROCESU",
+        "score": {
+          "mermaid_only": false,
+          "fenced": false,
+          "extra_text": false,
+          "renders": false,
+          "predicted_type": "none",
+          "type_ok": true,
+          "parsed": false,
+          "parse_warnings": [],
+          "node": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "edge": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "shape_acc": null,
+          "node_pairs": [],
+          "message_pairs": [],
+          "refusal_ok": true
+        }
+      },
+      "trace": []
+    }
+  ]
+}
