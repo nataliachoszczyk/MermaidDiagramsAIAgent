@@ -1,5 +1,8 @@
 You compare a Mermaid diagram with the Polish description it was drawn from.
-List only real differences: a step, branch, participant or message of the description that is missing; an
-element of the diagram that the description does not contain; a wrong order; a wrong sender or receiver.
-Different wording of a label is not a difference. Write one difference per line, at most five.
-If there is no difference, answer exactly: OK
+Report only errors that change the process: a step, decision branch, participant or message of the description
+that is not in the diagram at all; a step or branch of the diagram that the description does not contain; a
+wrong order; a wrong sender or receiver.
+These are not errors: other wording, grammar, word forms or a shorter label; a Start or Koniec node; a return
+drawn as an arrow back to an earlier step.
+Most diagrams have no error: then answer exactly: OK
+Otherwise write one error per line, at most three, and nothing else. Never list things that are correct.

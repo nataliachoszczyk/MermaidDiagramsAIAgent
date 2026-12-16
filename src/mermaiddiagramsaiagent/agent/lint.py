@@ -49,10 +49,13 @@ def flowchart_lint(chart: Flowchart, check_step: bool) -> list[str]:
 def check_step_lint(chart: Flowchart) -> list[str]:
     """A step "Sprawdź …" whose only edge goes into a decision usually repeats the question of the decision."""
     outgoing = Counter(edge.src for edge in chart.edges)
+    links = {(edge.src, edge.dst) for edge in chart.edges}
     problems = []
     for edge in chart.edges:
         source, target = chart.nodes.get(edge.src), chart.nodes.get(edge.dst)
         if not (source and target and target.shape == "rhombus" and outgoing[source.id] == 1):
+            continue
+        if (target.id, source.id) in links:  # the decision returns to the step: removing it would leave a self-loop
             continue
         if source.label.lower().startswith(CHECK_PREFIX):
             problems.append(

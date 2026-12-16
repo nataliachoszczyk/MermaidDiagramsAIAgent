@@ -42,6 +42,10 @@ def test_lint_reports_check_step_only_when_asked():
     assert lint(CLEAN) == []
 
 
+def test_lint_keeps_check_step_that_the_decision_returns_to():
+    assert lint(CHECK.replace("C -->|Nie| S", "C -->|Nie| B")) == []
+
+
 def test_lint_finds_dead_end_and_one_branch():
     problems = " ".join(lint("flowchart TD\n    S([Start]) --> C{Czy?}\n    C -->|Tak| D[Krok]"))
     assert "fewer than two branches" in problems
@@ -82,3 +86,10 @@ def test_broken_edit_falls_back_to_last_rendering_diagram():
 def test_fixed_edits_only_when_there_is_a_problem():
     assert [c["tool"] for c in run_fixed(toolbox())] == ["render", "lint", "edit"]
     assert [c["tool"] for c in run_fixed(toolbox(code=CLEAN))] == ["render", "lint"]
+
+
+def test_kaggle_eval_finds_the_agent_models():
+    from mermaiddiagramsaiagent.kaggle_eval import agent_models
+
+    assert agent_models(["--agent", "model", "--controller", "a", "--editor", "b"]) == ["a", "b"]
+    assert agent_models(["--sample", "5"]) == []
