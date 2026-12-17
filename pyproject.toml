@@ -29,6 +29,7 @@ filter-synth = "mermaiddiagramsaiagent.synth.verify:main"
 kaggle-verify = "mermaiddiagramsaiagent.kaggle_verify:main"
 prepare-train = "mermaiddiagramsaiagent.train.data:main"
 kaggle-finetune = "mermaiddiagramsaiagent.kaggle_finetune:main"
+demo = "mermaiddiagramsaiagent.app.server:main"
 e2-charts = "mermaiddiagramsaiagent.report.e2_charts:main"
 
 [build-system]
