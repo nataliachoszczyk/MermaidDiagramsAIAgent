@@ -7,7 +7,7 @@ that hold for any well-formed diagram, plus the optional "check step" rule (desi
 from collections import Counter
 
 from mermaiddiagramsaiagent.data.golden import idle_participants
-from mermaiddiagramsaiagent.eval.flowchart import Flowchart, ParseError, parse_flowchart
+from mermaiddiagramsaiagent.eval.flowchart import Flowchart, Node, ParseError, parse_flowchart
 from mermaiddiagramsaiagent.eval.output import diagram_type
 from mermaiddiagramsaiagent.eval.sequence import parse_sequence
 from mermaiddiagramsaiagent.report.patterns import CHECK_PREFIX
@@ -47,10 +47,18 @@ def flowchart_lint(chart: Flowchart, check_step: bool) -> list[str]:
 
 
 def check_step_lint(chart: Flowchart) -> list[str]:
-    """A step "Sprawdź …" whose only edge goes into a decision usually repeats the question of the decision."""
+    return [
+        f"step {source.id} ({source.label!r}) only repeats the decision {target.id} ({target.label!r}): "
+        f"remove {source.id} and connect its predecessors to {target.id}"
+        for source, target in check_steps(chart)
+    ]
+
+
+def check_steps(chart: Flowchart) -> list[tuple[Node, Node]]:
+    """(step, decision) pairs: a step "Sprawdź …" whose only edge goes into a decision usually repeats it."""
     outgoing = Counter(edge.src for edge in chart.edges)
     links = {(edge.src, edge.dst) for edge in chart.edges}
-    problems = []
+    found = []
     for edge in chart.edges:
         source, target = chart.nodes.get(edge.src), chart.nodes.get(edge.dst)
         if not (source and target and target.shape == "rhombus" and outgoing[source.id] == 1):
@@ -58,11 +66,8 @@ def check_step_lint(chart: Flowchart) -> list[str]:
         if (target.id, source.id) in links:  # the decision returns to the step: removing it would leave a self-loop
             continue
         if source.label.lower().startswith(CHECK_PREFIX):
-            problems.append(
-                f"step {source.id} ({source.label!r}) only repeats the decision {target.id} ({target.label!r}): "
-                f"remove {source.id} and connect its predecessors to {target.id}"
-            )
-    return problems
+            found.append((source, target))
+    return found
 
 
 def sequence_lint(code: str) -> list[str]:

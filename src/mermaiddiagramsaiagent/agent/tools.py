@@ -4,6 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+from mermaiddiagramsaiagent.agent.gate import rejection
 from mermaiddiagramsaiagent.agent.lint import lint
 from mermaiddiagramsaiagent.eval.output import normalize_output
 
@@ -46,6 +47,8 @@ class Toolbox:
     compare_prompt: str
     edit_prompt: str
     check_step: bool = True
+    edit_gate: bool = False
+    steps_check: Callable[[str, str], str] | None = None  # (code, listed steps) -> report; replaces the judge
     rendering_code: str | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
@@ -61,12 +64,16 @@ class Toolbox:
         return "\n".join(lint(self.code, self.check_step)) or "OK, no structural problems."
 
     def compare(self) -> str:
+        if self.steps_check:  # the model sees only the description, so the diagram cannot lead its list
+            return self.steps_check(self.code, self.ask(self.compare_prompt, self.description))
         return self.ask(self.compare_prompt, self._context()).strip()
 
     def edit(self, instruction: str) -> str:
         answer = normalize_output(self.ask(self.edit_prompt, f"{self._context()}\n\nInstruction:\n{instruction}")).code
         if not answer or answer == self.code:
             return "The diagram did not change."
+        if self.edit_gate and (reason := rejection(self.code, answer, instruction, self.check_step)):
+            return f"The edit was rejected: {reason}. The diagram did not change."
         self.code = answer
         status = self.render()
         return f"{status}\nThe diagram is now:\n{self.code}"

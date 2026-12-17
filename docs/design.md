@@ -351,6 +351,15 @@ A repair of render errors alone cannot gain much: 4B LoRA 2000 fails to render 1
 - `lint` has a rule for a "Sprawdź …" step before a decision (E2 report §5.3). The habit was found by looking at
   golden results, so results are also reported with `--no-check-step`.
 - Agent prompts are tuned on `val` only.
+- Options added after the first full run (off by default, so that it can be repeated):
+  - `--agent code`: no model; quote labels of a diagram that does not render, then drop repeated "Sprawdź …" steps
+    (not with `--no-check-step`). `--code-fixes` does the same before the tools of `fixed` or `model`.
+  - `--edit-gate`: refuse an edit that changes the diagram type, removes a node or connection the instruction does
+    not name, or adds lint problems.
+  - `--compare steps`: the editor lists the steps of the description (`prompts/agent_steps.txt`, it does not see the
+    diagram) and the code matches them to labels by embeddings; missing and extra labels only.
+- **[OPEN]** `val` is too easy to tune the agent on (LoRA node F1 0.996 there); a separate development set with
+  harder descriptions is needed.
 
 Ideas, not decided (**[OPEN]**):
 

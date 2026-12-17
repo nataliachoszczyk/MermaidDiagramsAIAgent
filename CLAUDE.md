@@ -64,7 +64,9 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
   evaluates a hosted model of the Kaggle Model Proxy, embeddings stay in Ollama; `--replay` scores the answers of an earlier
   run file instead of calling the model (`KAGGLE.md` §9)
   `--agent model|fixed [--controller <name>] [--editor <name>] [--max-calls N] [--no-check-step]` repairs every answer
-  with tools before scoring it (E3); with `--replay` the drafts come from that run and the drawing model is not needed
+  with tools before scoring it (E3); with `--replay` the drafts come from that run and the drawing model is not needed.
+  `--agent code` repairs by code only (no model); `--code-fixes`, `--edit-gate`, `--compare steps` are the options of
+  `docs/design.md` §6.1
 - `uv run kaggle-eval --model <name> --data <jsonl> --out <dir> [--replay <run file>] [-- <evaluate arguments>]` – only inside
   a Kaggle kernel: installs Node, `mmdc` and Ollama, pulls the models, runs `evaluate`, copies the run file to `<dir>`
 - `uv run synthesize --model <name> --count N --out <jsonl> [--split train|val] [--seed S] [--workers W] [--no-think]` – synthetic

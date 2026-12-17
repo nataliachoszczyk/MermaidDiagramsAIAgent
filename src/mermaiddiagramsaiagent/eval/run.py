@@ -81,13 +81,20 @@ def parse_args() -> argparse.Namespace:
         "--replay", type=Path, help="take the model answers from this earlier run file instead of calling the model"
     )
     parser.add_argument(
-        "--agent", choices=["model", "fixed"], help="repair every answer with tools chosen by a model or by the code"
+        "--agent",
+        choices=["model", "fixed", "code"],
+        help="repair every answer with tools chosen by a model or by the code, or with the code fixes only",
     )
     parser.add_argument("--controller", help="model that chooses the tools (default: --model)")
     parser.add_argument("--editor", help="model for the compare and edit tools (default: the controller)")
     parser.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS, help="tool calls per record")
     parser.add_argument("--no-check-step", action="store_true", help="lint without the rule about 'Sprawdź' steps")
+    parser.add_argument("--code-fixes", action="store_true", help="quote labels and drop check steps before the tools")
+    parser.add_argument("--edit-gate", action="store_true", help="refuse edits that remove what was not named")
+    parser.add_argument("--compare", default="judge", choices=["judge", "steps"], help="how the compare tool works")
     args = parser.parse_args()
+    if args.compare == "steps" and args.matching != "embedding":
+        parser.error("--compare steps needs --matching embedding")
     if args.agent and args.kaggle_proxy:
         parser.error("--agent runs on the server from .env only")
     if (args.setting == "few-shot") != (args.shots is not None):
@@ -130,9 +137,10 @@ def main() -> None:
     settings, agent_client, agent_prompts = None, None, {}
     if args.agent:
         settings = agent_settings(args)
-        agent_client = client or make_client()
-        for model in {settings.controller, settings.editor}:
-            check_model_available(agent_client, model)
+        if settings.mode != "code":  # the code fixes need no model
+            agent_client = client or make_client()
+            for model in {settings.controller, settings.editor}:
+                check_model_available(agent_client, model)
         agent_prompts = {name: path.read_text(encoding="utf-8") for name, path in AGENT_PROMPTS.items()}
     embed, embed_client = None, None
     if args.matching == "embedding":
@@ -161,7 +169,7 @@ def main() -> None:
             if settings:
                 repaired = repair(
                     agent_client, settings, agent_prompts, record["description"], answer["raw_output"],
-                    Path(tmp), record["id"],
+                    Path(tmp), record["id"], embed,
                 )
                 example = agent_example(record, example, repaired, Path(tmp), embed, args.threshold)
             examples.append(example)
@@ -177,9 +185,11 @@ def main() -> None:
         result["config"]["agent"] = {
             **asdict(settings),
             "prompts": agent_prompts,
-            "controller_digest": ollama_digest(str(agent_client.base_url), settings.controller),
-            "editor_digest": ollama_digest(str(agent_client.base_url), settings.editor),
         }
+        if agent_client:
+            url = str(agent_client.base_url)
+            result["config"]["agent"]["controller_digest"] = ollama_digest(url, settings.controller)
+            result["config"]["agent"]["editor_digest"] = ollama_digest(url, settings.editor)
         result["summary"]["agent"] = agent_summary(examples)
     path = save_result(result, args)
     print_summary(result["summary"])
@@ -374,6 +384,9 @@ def agent_settings(args: argparse.Namespace) -> AgentSettings:
         max_tokens=args.max_tokens,
         check_step=not args.no_check_step,
         no_think=args.no_think,
+        code_fixes=args.code_fixes,
+        edit_gate=args.edit_gate,
+        compare=args.compare,
     )
 
 

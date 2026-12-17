@@ -1,8 +1,12 @@
 import json
 
+from mermaiddiagramsaiagent.agent.fixes import quote_labels, remove_check_steps
+from mermaiddiagramsaiagent.agent.gate import rejection
 from mermaiddiagramsaiagent.agent.lint import lint
 from mermaiddiagramsaiagent.agent.loop import run_fixed, run_model
+from mermaiddiagramsaiagent.agent.steps import compare_steps
 from mermaiddiagramsaiagent.agent.tools import Toolbox
+from mermaiddiagramsaiagent.eval.flowchart import parse_flowchart
 
 CHECK = """flowchart TD
     S([Start]) --> B[Sprawdź e-mail]
@@ -93,3 +97,38 @@ def test_kaggle_eval_finds_the_agent_models():
 
     assert agent_models(["--agent", "model", "--controller", "a", "--editor", "b"]) == ["a", "b"]
     assert agent_models(["--sample", "5"]) == []
+
+
+def test_quote_labels_only_touches_labels_with_brackets():
+    code = "flowchart TD\n    A([Start]) --> D[Zmień plan (upgrade)]\n    D --> E[(Baza)]"
+    assert quote_labels(code) == 'flowchart TD\n    A([Start]) --> D["Zmień plan (upgrade)"]\n    D --> E[(Baza)]'
+
+
+def test_remove_check_steps_reconnects_predecessors():
+    chart = parse_flowchart(remove_check_steps(CHECK))
+    assert list(chart.nodes) == ["S", "C", "K"]
+    assert {(e.src, e.dst, e.label) for e in chart.edges} == {("S", "C", ""), ("C", "K", "Tak"), ("C", "S", "Nie")}
+    assert remove_check_steps(CLEAN) == CLEAN
+
+
+def test_gate_refuses_removals_that_were_not_named():
+    assert rejection(CHECK, CLEAN, "remove node B and connect S to C") == ""
+    assert "B" in rejection(CHECK, CLEAN, "rename node K")
+    lost_edge = CHECK.replace("\n    C -->|Nie| S", "")
+    assert "C -> S" in rejection(CHECK, lost_edge, "rename node K")
+
+
+def test_rejected_edit_keeps_the_diagram():
+    box = toolbox()
+    box.edit_gate = True
+    assert "rejected" in box.edit("rename node K")
+    assert box.code == CHECK
+
+
+def test_compare_steps_reports_missing_and_extra():
+    def embed(texts):
+        return [[1.0, 0.0, 0.0] if "e-mail" in text else [0.0, 1.0, 0.0] if "Zapł" in text else [0.0, 0.0, 1.0]
+                for text in texts]
+
+    report = compare_steps(CLEAN, "- Czy e-mail dotarł?\n- Zapłać", embed)
+    assert report == "missing from the diagram: Zapłać"
