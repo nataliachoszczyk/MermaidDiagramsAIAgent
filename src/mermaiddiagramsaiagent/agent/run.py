@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI
+from openai import InternalServerError, OpenAI
 
 from mermaiddiagramsaiagent.agent.fixes import quote_labels, remove_check_steps
 from mermaiddiagramsaiagent.agent.loop import Chat, run_fixed, run_model
@@ -115,9 +115,15 @@ def make_ask(client: OpenAI, settings: AgentSettings) -> Ask:
 
 def make_chat(client: OpenAI, settings: AgentSettings) -> Chat:
     def chat(messages: list[dict[str, Any]]) -> dict[str, Any]:
-        response = client.chat.completions.create(
-            **request(settings, settings.controller, messages), tools=TOOL_SCHEMAS
-        )
+        try:
+            response = client.chat.completions.create(
+                **request(settings, settings.controller, messages), tools=TOOL_SCHEMAS
+            )
+        except InternalServerError as error:
+            if "invalid tool call" not in str(error):
+                raise
+            # Ollama answers 500 if the arguments of a call are cut off: end the loop, keep the diagram
+            return {"content": str(error), "tool_calls": []}
         message = response.choices[0].message
         calls = [
             {"id": call.id, "name": call.function.name, "arguments": call.function.arguments}

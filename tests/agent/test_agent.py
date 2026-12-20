@@ -1,9 +1,13 @@
 import json
+from unittest.mock import MagicMock
+
+from openai import InternalServerError
 
 from mermaiddiagramsaiagent.agent.fixes import quote_labels, remove_check_steps
 from mermaiddiagramsaiagent.agent.gate import rejection
 from mermaiddiagramsaiagent.agent.lint import lint
 from mermaiddiagramsaiagent.agent.loop import run_fixed, run_model
+from mermaiddiagramsaiagent.agent.run import AgentSettings, make_chat
 from mermaiddiagramsaiagent.agent.steps import compare_steps
 from mermaiddiagramsaiagent.agent.tools import Toolbox
 from mermaiddiagramsaiagent.eval.flowchart import parse_flowchart
@@ -132,3 +136,11 @@ def test_compare_steps_reports_missing_and_extra():
 
     report = compare_steps(CLEAN, "- Czy e-mail dotarł?\n- Zapłać", embed)
     assert report == "missing from the diagram: Zapłać"
+
+
+def test_cut_off_tool_call_ends_the_loop():
+    client = MagicMock()
+    error = InternalServerError("invalid tool call arguments", response=MagicMock(), body=None)
+    client.chat.completions.create.side_effect = error
+    settings = AgentSettings("model", "c", "e", 4, 100, True, False)
+    assert make_chat(client, settings)([]) == {"content": "invalid tool call arguments", "tool_calls": []}
