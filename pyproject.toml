@@ -29,6 +29,7 @@ filter-synth = "mermaiddiagramsaiagent.synth.verify:main"
 kaggle-verify = "mermaiddiagramsaiagent.kaggle_verify:main"
 prepare-train = "mermaiddiagramsaiagent.train.data:main"
 kaggle-finetune = "mermaiddiagramsaiagent.kaggle_finetune:main"
+install-model = "mermaiddiagramsaiagent.train.install:main"
 demo = "mermaiddiagramsaiagent.app.server:main"
 e2-charts = "mermaiddiagramsaiagent.report.e2_charts:main"
 
@@ -39,6 +40,15 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+]
+export = [
+    "accelerate>=1.16.0",
+    "peft>=0.22.0",
+    "protobuf>=7.37.1",
+    "safetensors>=0.8.0",
+    "sentencepiece>=0.2.3",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
 ]
 report = [
     "matplotlib>=3.11.2",

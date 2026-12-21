@@ -330,6 +330,12 @@ its hash, date and git commit (`replay`), and the server of the run that asked t
 - Backends: MLX (`mlx-lm`) on Apple Silicon, PEFT/Unsloth on NVIDIA. Same data files and config for both.
 - Checkpoint selection: best `node_f1` on `val`, not lowest val loss.
 - Export: merge adapter, convert to GGUF, register in Ollama, evaluate with the same script as the base model.
+- Local install: `uv run --group export install-model` does the same export on any machine (CPU), from a Hugging
+  Face repo of the adapter or a local adapter folder, so that the evaluated model can be run in `uv run demo`
+  without Kaggle. Same `train.export` code and quantization as in `kaggle-finetune`; tested end to end on a tiny
+  random Qwen3 and on lora-2000 (2026-12-21). The Modelfile also sets `prompts/system.txt` as the default system
+  prompt, so a bare `ollama run` answers with Mermaid; a system message in the request replaces it (checked
+  2026-12-21), so `evaluate` and the demo send exactly what they sent before.
 
 ## 6. Planned experiments
 
