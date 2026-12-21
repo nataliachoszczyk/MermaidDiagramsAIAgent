@@ -44,7 +44,7 @@ Mermaid CLI once, as in the Setup section of [CLAUDE.md](CLAUDE.md).
 ollama run hf.co/mkan1ewski/mermaid-qwen3-4b-lora-2000:Q8_0 "Klient składa zamówienie. Sklep sprawdza, czy towar jest dostępny. Jeśli tak, wysyła paczkę, a jeśli nie, informuje klienta o braku."
 ```
 
-**Evaluate on the golden set** (needs `ollama pull bge-m3` for the metrics and `cp .env.example .env`, on Windows `copy`;
+**Evaluate on the golden set** (needs `ollama pull bge-m3` for the metrics and `cp .env.example .env`;
 `--sample 5` takes 5 records of each diagram type, drop it for all 130):
 
 ```
