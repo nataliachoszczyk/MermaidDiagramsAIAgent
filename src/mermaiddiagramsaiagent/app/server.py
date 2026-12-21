@@ -2,19 +2,26 @@
 
     uv run demo                 # then open http://127.0.0.1:8000
 
-The page talks to the models of the server in .env and renders with `mmdc`, like `evaluate`.
+The page talks to the models of the server in .env (without .env: the local Ollama) and renders with `mmdc`, like
+`evaluate`. The first start pulls what the page needs (the fine-tuned model of E2, offered first, and the base model,
+which is the agent's controller and editor) with progress in the terminal, then opens the page in the browser.
 """
 
 import argparse
 import base64
 import json
+import os
+import shutil
+import subprocess
 import tempfile
+import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI, OpenAIError
+from dotenv import load_dotenv
+from openai import APIConnectionError, OpenAI, OpenAIError
 
 from mermaiddiagramsaiagent.agent.loop import DEFAULT_MAX_CALLS
 from mermaiddiagramsaiagent.agent.run import PROMPTS, AgentSettings, repair
@@ -25,14 +32,36 @@ from mermaiddiagramsaiagent.llm import make_client
 
 PAGE = Path(__file__).with_name("index.html")
 CONTROLLER = "qwen3:4b-instruct-2507-q8_0"
+FINE_TUNED = "hf.co/mkan1ewski/mermaid-qwen3-4b-lora-2000:Q8_0"  # 4B LoRA 2000 of E2 (README.md)
+LOCAL_OLLAMA = {"OPENAI_BASE_URL": "http://localhost:11434/v1", "OPENAI_API_KEY": "ollama"}
 HYBRID_MODELS = ("qwen3:1.7b", "qwen3:0.6b", "qwen3-1.7b")  # thinking is turned off for them (design.md §4.1)
 MAX_REQUEST_BYTES = 20_000
 
 
-def drawing_models(client: OpenAI) -> list[str]:
-    """The server's models without the embedding ones; the controller, the usual base model, comes first."""
+def drawing_models(client: OpenAI, first: str = FINE_TUNED) -> list[str]:
+    """The server's models without the embedding ones: `first` (the fine-tuned model), then the base model."""
     names = sorted(model.id for model in client.models.list() if "bge" not in model.id and "embed" not in model.id)
-    return sorted(names, key=lambda name: name != CONTROLLER)
+    return sorted(names, key=lambda name: (name != first, name != CONTROLLER))
+
+
+def missing_models(client: OpenAI, needed: list[str]) -> list[str]:
+    try:
+        available = {m.id for m in client.models.list()}
+    except APIConnectionError:
+        raise SystemExit(f"No model server at {client.base_url}: start Ollama (https://ollama.com) and try again.") from None
+    return [model for model in dict.fromkeys(needed) if model not in available]
+
+
+def pull_models(models: list[str]) -> None:
+    """Pull with the Ollama CLI, which shows its own progress bar."""
+    ollama = shutil.which("ollama")
+    if not ollama:
+        raise SystemExit("Models are missing and the ollama command is not on PATH: " + ", ".join(models))
+    print(f"First start: downloading {len(models)} model(s), about 4.3 GB each. This happens only once;"
+          " the page opens when it is done.", flush=True)
+    for number, model in enumerate(models, start=1):
+        print(f"\n[{number}/{len(models)}] {model}", flush=True)
+        subprocess.run([ollama, "pull", model], check=True)
 
 
 def generate(client: OpenAI, description: str, model: str, mode: str) -> dict[str, Any]:
@@ -64,13 +93,13 @@ def generate(client: OpenAI, description: str, model: str, mode: str) -> dict[st
     return {"code": code, "refusal": False, "svg": svg, "error": result.error, "trace": trace}
 
 
-def make_handler(client: OpenAI) -> type[BaseHTTPRequestHandler]:
+def make_handler(client: OpenAI, first: str = FINE_TUNED) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
             if self.path == "/":
                 self.reply(HTTPStatus.OK, PAGE.read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/models":
-                self.reply_json(HTTPStatus.OK, drawing_models(client))
+                self.reply_json(HTTPStatus.OK, drawing_models(client, first))
             else:
                 self.reply_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
 
@@ -109,11 +138,21 @@ def make_handler(client: OpenAI) -> type[BaseHTTPRequestHandler]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--model", default=FINE_TUNED, help="drawing model offered first; pulled if missing")
+    parser.add_argument("--no-browser", action="store_true", help="do not open the page in the browser")
     args = parser.parse_args()
+    load_dotenv()
+    for key, value in LOCAL_OLLAMA.items():
+        os.environ.setdefault(key, value)
     client = make_client()
     check_mmdc_works()
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(client))
-    print(f"Open http://127.0.0.1:{args.port}  (Ctrl+C stops)", flush=True)
+    if missing := missing_models(client, [args.model, CONTROLLER]):
+        pull_models(missing)
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(client, args.model))
+    url = f"http://127.0.0.1:{args.port}"
+    print(f"\nReady: {url}  (Ctrl+C stops)", flush=True)
+    if not args.no_browser:
+        webbrowser.open(url)  # the socket is bound, so the request waits for serve_forever
     try:
         server.serve_forever()
     except KeyboardInterrupt:

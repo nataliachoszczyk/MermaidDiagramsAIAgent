@@ -73,7 +73,15 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
   training or validation records (`docs/design.md` §3); Ollama only, never the Kaggle proxy; rejected records go to
   `<stem>_rejected.jsonl`; keeps records already in the output file; read a sample afterwards
 - `uv run --group report e2-charts` – charts of `docs/raport_e2.md` from the run files in `jobs/runs/` → `docs/img/e2/`
-- `uv run demo [--port 8000]` – local page: description, model, optional agent → rendered diagram and agent steps
+- `uv run demo [--port 8000] [--model <name>] [--no-browser]` – local page: description, model, optional agent →
+  rendered diagram and agent steps; first pulls whatever Ollama lacks of the fine-tuned model
+  (`hf.co/mkan1ewski/mermaid-qwen3-4b-lora-2000:Q8_0`, offered first) and the base model (agent), then opens the
+  browser; without `.env` it uses the local Ollama
+- `uv run --group export install-model --adapter <HF repo id | adapter folder> --name <ollama name> [--revision R]` –
+  install a fine-tuned LoRA model into the local Ollama exactly as it was evaluated: merge into the base weights
+  named in `adapter_config.json`, GGUF q8_0, chat template of the Ollama base (`docs/design.md` §5);
+  `prompts/system.txt` becomes the model's default system prompt, so a bare `ollama run` answers with Mermaid. CPU only, about
+  8 GB download and 16 GB RAM for the 4B model; the Ollama base model must be pulled. 1.7B names start with `qwen3-1.7b`
 - `uv run pytest` – tests
 - Render a single diagram: `mmdc -i diagram.mmd -o out.svg`
 
