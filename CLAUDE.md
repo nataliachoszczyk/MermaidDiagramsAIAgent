@@ -26,8 +26,11 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
 - `src/mermaiddiagramsaiagent/eval/` – output normalization, rendering (`mmdc`), flowchart parser, metrics, evaluation runner
 - `prompts/synth_diagram.txt`, `synth_describe.txt`, `synth_refusal.txt` – prompts of `uv run synthesize`
 - `src/mermaiddiagramsaiagent/synth/` – data synthesis: specification → diagram → filters → description → coverage check
-- `src/mermaiddiagramsaiagent/train/` – LoRA training and export *(planned)*
+- `src/mermaiddiagramsaiagent/train/` – LoRA training and export
+- `src/mermaiddiagramsaiagent/agent/` – E3 agent: tools, lint rules and the tool loop (`docs/design.md` §6.1);
+  prompts in `prompts/agent_*.txt`
 - `src/mermaiddiagramsaiagent/report/` – charts of the stage reports, drawn from run files (`docs/img/`)
+- `src/mermaiddiagramsaiagent/app/` – local demo page (`uv run demo`)
 - `tests/` – pytest; tests that need `data/raw/` are skipped when it has not been downloaded
 - `results/` – one file per evaluation run, including the full config
 - `jobs/` – Kaggle jobs: `JOBS.md` (list and status) and one folder per job in `runs/` (see `KAGGLE.md`)
@@ -60,12 +63,25 @@ Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist ye
   (needed for hybrid models such as `qwen3:1.7b`, so that they answer like the instruct base model); `--kaggle-proxy`
   evaluates a hosted model of the Kaggle Model Proxy, embeddings stay in Ollama; `--replay` scores the answers of an earlier
   run file instead of calling the model (`KAGGLE.md` §9)
+  `--agent model|fixed [--controller <name>] [--editor <name>] [--max-calls N] [--no-check-step]` repairs every answer
+  with tools before scoring it (E3); with `--replay` the drafts come from that run and the drawing model is not needed.
+  `--agent code` repairs by code only (no model); `--code-fixes`, `--edit-gate`, `--compare steps` are the options of
+  `docs/design.md` §6.1
 - `uv run kaggle-eval --model <name> --data <jsonl> --out <dir> [--replay <run file>] [-- <evaluate arguments>]` – only inside
   a Kaggle kernel: installs Node, `mmdc` and Ollama, pulls the models, runs `evaluate`, copies the run file to `<dir>`
 - `uv run synthesize --model <name> --count N --out <jsonl> [--split train|val] [--seed S] [--workers W] [--no-think]` – synthetic
   training or validation records (`docs/design.md` §3); Ollama only, never the Kaggle proxy; rejected records go to
   `<stem>_rejected.jsonl`; keeps records already in the output file; read a sample afterwards
 - `uv run --group report e2-charts` – charts of `docs/raport_e2.md` from the run files in `jobs/runs/` → `docs/img/e2/`
+- `uv run demo [--port 8000] [--model <name>] [--no-browser]` – local page: description, model, optional agent →
+  rendered diagram and agent steps; first pulls whatever Ollama lacks of the fine-tuned model
+  (`hf.co/mkan1ewski/mermaid-qwen3-4b-lora-2000:Q8_0`, offered first) and the base model (agent), then opens the
+  browser; without `.env` it uses the local Ollama
+- `uv run --group export install-model --adapter <HF repo id | adapter folder> --name <ollama name> [--revision R]` –
+  install a fine-tuned LoRA model into the local Ollama exactly as it was evaluated: merge into the base weights
+  named in `adapter_config.json`, GGUF q8_0, chat template of the Ollama base (`docs/design.md` §5);
+  `prompts/system.txt` becomes the model's default system prompt, so a bare `ollama run` answers with Mermaid. CPU only, about
+  8 GB download and 16 GB RAM for the 4B model; the Ollama base model must be pulled. 1.7B names start with `qwen3-1.7b`
 - `uv run pytest` – tests
 - Render a single diagram: `mmdc -i diagram.mmd -o out.svg`
 

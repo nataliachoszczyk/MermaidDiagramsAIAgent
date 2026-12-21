@@ -1,0 +1,690 @@
+{
+  "config": {
+    "date": "2026-12-19T19:37:38",
+    "model": "qwen3-4b-lora-lora-2000-e3:latest",
+    "model_digest": "57f0202561c440d5595300a92163f0a006ed4d95e4aae1869be53baf89e50d04",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://127.0.0.1:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": {
+      "file": "jobs/runs/2026-11-29_29_lora-2000/output/lora-2000/2026-11-29_2357_qwen3-4b-lora-lora-2000-e3-latest_zero-shot_golden_embedding.json",
+      "sha256": "7670bb68471b0f8684ea8c849f2f7e0e4926dde83f949bd11cd2f13d138f9753",
+      "date": "2026-11-29T23:57:11",
+      "git_commit": "e6d8b266260cc9519496f010b6bca9b7f1f5cb94-dirty"
+    },
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": false,
+    "limit": null,
+    "sample": null,
+    "ids": "golden-flow-0008,golden-flow-0026,golden-seq-0031",
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "data/golden/golden.jsonl",
+    "data_sha256": "5a412bd9287f81315ce7b9844224d91d131db249f0d1fbf4b8e114560d41bdbb",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://127.0.0.1:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "12.2.0",
+    "git_commit": "5c27545ddc89697b5d733678bee8900826077263",
+    "agent": {
+      "mode": "model",
+      "controller": "qwen3:4b-instruct-2507-q8_0",
+      "editor": "qwen3:4b-instruct-2507-q8_0",
+      "max_calls": 4,
+      "max_tokens": 1024,
+      "check_step": false,
+      "no_think": false,
+      "code_fixes": false,
+      "edit_gate": false,
+      "compare": "steps",
+      "prompts": {
+        "control": "You check a Mermaid diagram that was drawn from a Polish description of a process, and repair it if needed.\nYou work only by calling tools, one call at a time. Most diagrams are already correct.\n- lint: structural problems of the diagram. A good first call.\n- compare: what of the description is missing or wrong in the diagram.\n- render: does the diagram render? Not needed after edit, which reports it itself.\n- edit: change the diagram; give a short, concrete instruction.\n- finish: stop.\nRules:\n- Call edit only to fix a concrete problem that a tool has just reported. Never edit to improve wording or style.\n- When the tools you called report no problem, call finish.\n- After an edit that fixed the problem, call finish.\n",
+        "compare": "You compare a Mermaid diagram with the Polish description it was drawn from.\nReport only errors that change the process: a step, decision branch, participant or message of the description\nthat is not in the diagram at all; a step or branch of the diagram that the description does not contain; a\nwrong order; a wrong sender or receiver.\nThese are not errors: other wording, grammar, word forms or a shorter label; a Start or Koniec node; a return\ndrawn as an arrow back to an earlier step.\nMost diagrams have no error: then answer exactly: OK\nOtherwise write one error per line, at most three, and nothing else. Never list things that are correct.\n",
+        "edit": "You correct a Mermaid diagram that was drawn from a Polish description of a process.\nApply the instruction and change nothing else. Keep the labels in Polish.\nKeywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\nOutput only the complete corrected Mermaid code: no code fences, no explanations.\n",
+        "steps": "You list the steps of a process described in Polish.\nFor a procedure, write every action and every decision. For an exchange between participants, write every message.\nOne per line, in the order of the process, as a short Polish phrase (imperative for actions, a question for\ndecisions). No numbering, no start or end, no explanations, nothing that the description does not say.\n"
+      },
+      "controller_digest": "aa7252f68dda4d25dfffa65b3760af6d2c3231a140c0060c78d444686d98a374",
+      "editor_digest": "aa7252f68dda4d25dfffa65b3760af6d2c3231a140c0060c78d444686d98a374"
+    }
+  },
+  "summary": {
+    "overall": {
+      "n": 3,
+      "n_refusal": 0,
+      "mermaid_only": 1,
+      "render_rate": 0.6666666666666666,
+      "type_acc": 1,
+      "node_f1": 0.6190476190476191,
+      "edge_f1": 0.42500000000000004,
+      "shape_acc": 1.0,
+      "node_f1_rendering_only": 0.9285714285714286,
+      "edge_f1_rendering_only": 0.6375000000000001,
+      "refusal_acc": null,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "flowchart": {
+        "n": 2,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 0.5,
+        "type_acc": 1,
+        "node_f1": 0.5,
+        "edge_f1": 0.4375,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 1.0,
+        "edge_f1_rendering_only": 0.875,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "sequenceDiagram": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.8571428571428571,
+        "edge_f1": 0.4000000000000001,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.8571428571428571,
+        "edge_f1_rendering_only": 0.4000000000000001,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.8571428571428571,
+        "edge_f1": 0.4000000000000001,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.8571428571428571,
+        "edge_f1_rendering_only": 0.4000000000000001,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "medium": {
+        "n": 2,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 0.5,
+        "type_acc": 1,
+        "node_f1": 0.5,
+        "edge_f1": 0.4375,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 1.0,
+        "edge_f1_rendering_only": 0.875,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {
+      "natural": {
+        "n": 2,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 0.5,
+        "type_acc": 1,
+        "node_f1": 0.5,
+        "edge_f1": 0.4375,
+        "shape_acc": 1.0,
+        "node_f1_rendering_only": 1.0,
+        "edge_f1_rendering_only": 0.875,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "structured": {
+        "n": 1,
+        "n_refusal": 0,
+        "mermaid_only": 1,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.8571428571428571,
+        "edge_f1": 0.4000000000000001,
+        "shape_acc": null,
+        "node_f1_rendering_only": 0.8571428571428571,
+        "edge_f1_rendering_only": 0.4000000000000001,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "agent": {
+      "draft_node_f1": 0.6190476190476191,
+      "draft_edge_f1": 0.42500000000000004,
+      "improved": 0,
+      "worsened": 0,
+      "edited": 3,
+      "calls_per_record": 4
+    }
+  },
+  "examples": [
+    {
+      "id": "golden-flow-0008",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Chodzi mi o to, jak pilnujemy SLA. Na start patrzymy, które SLA zostały naruszone, i sprawdzamy, czy to naruszenie mieści się jeszcze w akceptowalnej tolerancji. Jak tak, to po prostu wysyłamy powiadomienie do interesariuszy i na tym kończymy. Gorzej jeśli przekroczenie jest większe niż powinno – wtedy rejestrujemy naruszenie, eskalujemy sprawę, a potem przeglądamy i dostosowujemy politykę SLA. Później wracamy do ponownej oceny tych naruszonych SLA i sprawdzamy je jeszcze raz od początku, czyli znowu identyfikujemy naruszone SLA i cała pętla się powtarza, aż w końcu naruszenie zmieści się w tolerancji i będzie można wysłać powiadomienie.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Zidentyfikuj naruszone SLA]\n B --> C{Czy naruszenie mieści się w akceptowalnej tolerancji?}\n C -->|Tak| D[Wyślij powiadomienie do interesariuszy]\n D --> Z([Koniec])\n C -->|Nie| E[Zarejestruj naruszenie i eskaluj]\n E --> F[Przejrzyj i dostosuj politykę SLA]\n F --> G[Ponownie oceń naruszone SLA]\n G --> B",
+      "raw_output": "flowchart TD\n    A([Start]) --> B[Sprawdź, które SLA zostały naruszone]\n    B --> C{Czy przekroczenie mieści się w akceptowalnej tolerancji?}\n    C -->|Tak| D[Wyślij powiadomienie do interesariuszy]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zarejestruj naruszenie i eskaluj sprawę]\n    E --> F[Przeglądnij i dostosuj politykę SLA]\n    F --> G[Sprawdź ponownie naruszone SLA]\n    G --> C",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 143,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 462.45,
+      "code": "flowchart TD\n    A([Start]) --> B[Sprawdź, które SLA zostały naruszone]\n    B --> C{Czy przekroczenie mieści się w akceptowalnej tolerancji?}\n    C -->|Tak| D[Wyślij powiadomienie do interesariuszy]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zarejestruj naruszenie i eskaluj sprawę]\n    E --> F[Przeglądnij i dostosuj politykę SLA]\n    F --> G[Sprawdź ponownie naruszone SLA]\n    G --> C",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edge": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "A",
+            "predicted_label": "Start",
+            "reference_label": "Start",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "D",
+            "predicted_label": "Wyślij powiadomienie do interesariuszy",
+            "reference_label": "Wyślij powiadomienie do interesariuszy",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Z",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "B",
+            "predicted_label": "Sprawdź, które SLA zostały naruszone",
+            "reference_label": "Zidentyfikuj naruszone SLA",
+            "method": "embedding",
+            "similarity": 0.864,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "C",
+            "predicted_label": "Czy przekroczenie mieści się w akceptowalnej tolerancji?",
+            "reference_label": "Czy naruszenie mieści się w akceptowalnej tolerancji?",
+            "method": "embedding",
+            "similarity": 0.9415,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Zarejestruj naruszenie i eskaluj sprawę",
+            "reference_label": "Zarejestruj naruszenie i eskaluj",
+            "method": "embedding",
+            "similarity": 0.9519,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Przeglądnij i dostosuj politykę SLA",
+            "reference_label": "Przejrzyj i dostosuj politykę SLA",
+            "method": "embedding",
+            "similarity": 0.9735,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Sprawdź ponownie naruszone SLA",
+            "reference_label": "Ponownie oceń naruszone SLA",
+            "method": "embedding",
+            "similarity": 0.8851,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      },
+      "draft": {
+        "raw_output": "flowchart TD\n    A([Start]) --> B[Sprawdź, które SLA zostały naruszone]\n    B --> C{Czy przekroczenie mieści się w akceptowalnej tolerancji?}\n    C -->|Tak| D[Wyślij powiadomienie do interesariuszy]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zarejestruj naruszenie i eskaluj sprawę]\n    E --> F[Przeglądnij i dostosuj politykę SLA]\n    F --> G[Sprawdź ponownie naruszone SLA]\n    G --> C",
+        "score": {
+          "mermaid_only": true,
+          "fenced": false,
+          "extra_text": false,
+          "renders": true,
+          "predicted_type": "flowchart",
+          "type_ok": true,
+          "parsed": true,
+          "parse_warnings": [],
+          "node": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edge": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875
+          },
+          "shape_acc": 1.0,
+          "node_pairs": [
+            {
+              "predicted_id": "A",
+              "reference_id": "A",
+              "predicted_label": "Start",
+              "reference_label": "Start",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "D",
+              "reference_id": "D",
+              "predicted_label": "Wyślij powiadomienie do interesariuszy",
+              "reference_label": "Wyślij powiadomienie do interesariuszy",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "Z",
+              "reference_id": "Z",
+              "predicted_label": "Koniec",
+              "reference_label": "Koniec",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "B",
+              "reference_id": "B",
+              "predicted_label": "Sprawdź, które SLA zostały naruszone",
+              "reference_label": "Zidentyfikuj naruszone SLA",
+              "method": "embedding",
+              "similarity": 0.864,
+              "matched": true
+            },
+            {
+              "predicted_id": "C",
+              "reference_id": "C",
+              "predicted_label": "Czy przekroczenie mieści się w akceptowalnej tolerancji?",
+              "reference_label": "Czy naruszenie mieści się w akceptowalnej tolerancji?",
+              "method": "embedding",
+              "similarity": 0.9415,
+              "matched": true
+            },
+            {
+              "predicted_id": "E",
+              "reference_id": "E",
+              "predicted_label": "Zarejestruj naruszenie i eskaluj sprawę",
+              "reference_label": "Zarejestruj naruszenie i eskaluj",
+              "method": "embedding",
+              "similarity": 0.9519,
+              "matched": true
+            },
+            {
+              "predicted_id": "F",
+              "reference_id": "F",
+              "predicted_label": "Przeglądnij i dostosuj politykę SLA",
+              "reference_label": "Przejrzyj i dostosuj politykę SLA",
+              "method": "embedding",
+              "similarity": 0.9735,
+              "matched": true
+            },
+            {
+              "predicted_id": "G",
+              "reference_id": "G",
+              "predicted_label": "Sprawdź ponownie naruszone SLA",
+              "reference_label": "Ponownie oceń naruszone SLA",
+              "method": "embedding",
+              "similarity": 0.8851,
+              "matched": true
+            }
+          ],
+          "message_pairs": [],
+          "refusal_ok": null
+        }
+      },
+      "trace": [
+        {
+          "tool": "lint",
+          "arguments": "{}",
+          "result": "OK, no structural problems."
+        },
+        {
+          "tool": "compare",
+          "arguments": "{}",
+          "result": "missing from the diagram: Jeśli nie, rejestruj naruszenie\nmissing from the diagram: Wróć do ponownej oceny naruszonych SLA\nmissing from the diagram: Sprawdź, czy przekroczenie mieści się w tolerancji"
+        },
+        {
+          "tool": "edit",
+          "arguments": "{\"instruction\":\"add edge from E to G labeled 'Wróć do ponownej oceny naruszonych SLA' and add node C with label 'Czy przekroczenie mieści się w akceptowalnej tolerancji?'\"}",
+          "result": "render error: Error: Parse error on line 7:\n... sprawę]    E --> \"Wróć do ponownej oce...\n----------------------^\nExpecting 'AMP', 'COLON', 'PIPE', 'TESTSTR', 'DOWN', 'DEFAULT', 'NUM', 'COMMA', 'NODE_STRING', 'BRKT', 'MINUS', 'MULT', 'UNICODE_TEXT', got 'STR'\nParser.parseError (https://mermaid-cli-intercept.invalid/tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-JHD7RVRK.mjs:1721:21)\nParser.parse (https://mermaid-cli-intercept.inval\nThe diagram is now:\nflowchart TD\n    A([Start]) --> B[Sprawdź, które SLA zostały naruszone]\n    B --> C{Czy przekroczenie mieści się w akceptowalnej tolerancji?}\n    C -->|Tak| D[Wyślij powiadomienie do interesariuszy]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zarejestruj naruszenie i eskaluj sprawę]\n    E --> \"Wróć do ponownej oceny naruszonych SLA\" --> G[Sprawdź ponownie naruszone SLA]\n    G --> C"
+        },
+        {
+          "tool": "edit",
+          "arguments": "{\"instruction\":\"fix the edge label from E to G to be 'Wróć do ponownej oceny naruszonych SLA' and ensure the node C has the correct label and connection\"}",
+          "result": "The diagram did not change."
+        }
+      ]
+    },
+    {
+      "id": "golden-flow-0026",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": "natural",
+      "description": "Na początku sprawdzam, jaki plan subskrypcji mam aktualnie ustawiony. Potem zastanawiam się, czy chcę go zmienić, czyli zrobić upgrade albo downgrade. Jeśli tak, to po prostu zmieniam plan i na tym kończę. A jeśli dojdę do wniosku, że zmiana nie jest potrzebna, to zostaję przy obecnym planie i też kończę cały proces w tym miejscu.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Sprawdź aktualny plan subskrypcji]\n B --> C{Czy chcesz zmienić plan?}\n C -->|Tak| D[Zmień plan]\n D --> Z([Koniec])\n C -->|Nie| E[Pozostań przy obecnym planie]\n E --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A([Start]) --> B[Sprawdź aktualny plan subskrypcji]\n    B --> C{Czy chcesz zmienić plan?}\n    C -->|Tak| D[Zmień plan (upgrade/downgrade)]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zostaw obecny plan]\n    E --> Z",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 85,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 187.05,
+      "code": "flowchart TD\n    A([Start]) --> B[Sprawdź aktualny plan subskrypcji]\n    B --> C{Czy chcesz zmienić plan?}\n    C -->|Tak| D[Zmień plan (upgrade/downgrade)]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zostaw obecny plan]\n    E --> Z",
+      "render_error": "Error: Parse error on line 4:\n...>|Tak| D[Zmień plan (upgrade/downgrade)]\n-----------------------^\nExpecting 'SQE', 'DOUBLECIRCLEEND', 'PE', '-)', 'STADIUMEND', 'SUBROUTINEEND', 'PIPE', 'CYLINDEREND', 'DIAMOND_STOP', 'TAGEND', 'TRAPEND', 'INVTRAPEND', 'UNICODE_TEXT', 'TEXT', 'TAGSTART', got 'PS'\nParser.parseError (https://mermaid-cli-intercept.invalid/tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-JHD7RVRK.mjs:1721:21)\nParser.parse (https://mermaid-cli-intercept.invalid/tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-JHD7RVRK.mjs:1793:16)\n    at #evaluate (file:///tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:416:19)\n    at async ExecutionContext.evaluate (file:///tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:302:16)\n    at async IsolatedWorld.evaluate (file:///tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/puppeteer/cdp/IsolatedWorld.js:104:16)\n    at async CdpJSHandle.evaluate (file:///tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/puppeteer/api/JSHandle.js:154:20)\n    at async CdpElementHandle.evaluate (file:///tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/puppeteer/api/ElementHandle.js:344:20)\n    at async CdpElementHandle.$eval (file:///tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/puppeteer/api/ElementHandle.js:498:24)\n    at async CdpFrame.$eval (file:///tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/puppeteer/api/Frame.js",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": false,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": null
+      },
+      "draft": {
+        "raw_output": "flowchart TD\n    A([Start]) --> B[Sprawdź aktualny plan subskrypcji]\n    B --> C{Czy chcesz zmienić plan?}\n    C -->|Tak| D[Zmień plan (upgrade/downgrade)]\n    D --> Z([Koniec])\n    C -->|Nie| E[Zostaw obecny plan]\n    E --> Z",
+        "score": {
+          "mermaid_only": true,
+          "fenced": false,
+          "extra_text": false,
+          "renders": false,
+          "predicted_type": "flowchart",
+          "type_ok": true,
+          "parsed": false,
+          "parse_warnings": [],
+          "node": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "edge": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "shape_acc": null,
+          "node_pairs": [],
+          "message_pairs": [],
+          "refusal_ok": null
+        }
+      },
+      "trace": [
+        {
+          "tool": "lint",
+          "arguments": "{}",
+          "result": "OK, no structural problems."
+        },
+        {
+          "tool": "compare",
+          "arguments": "{}",
+          "result": "OK"
+        },
+        {
+          "tool": "render",
+          "arguments": "{}",
+          "result": "render error: Error: Parse error on line 4:\n...>|Tak| D[Zmień plan (upgrade/downgrade)]\n-----------------------^\nExpecting 'SQE', 'DOUBLECIRCLEEND', 'PE', '-)', 'STADIUMEND', 'SUBROUTINEEND', 'PIPE', 'CYLINDEREND', 'DIAMOND_STOP', 'TAGEND', 'TRAPEND', 'INVTRAPEND', 'UNICODE_TEXT', 'TEXT', 'TAGSTART', got 'PS'\nParser.parseError (https://mermaid-cli-intercept.invalid/tmp/tools/node-v26.13.1-linux-x64/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-JHD7RVRK.mjs:1721:21"
+        },
+        {
+          "tool": "edit",
+          "arguments": "{\"instruction\":\"change the edge from C to D to use a valid syntax, replacing '|' with '-\\u003e' for the 'Tak' branch\"}",
+          "result": "The diagram did not change."
+        }
+      ]
+    },
+    {
+      "id": "golden-seq-0031",
+      "diagram_type": "sequenceDiagram",
+      "difficulty": "easy",
+      "description_style": "structured",
+      "description": "Klient zamawia kawę u kasjera. Kasjer podaje klientowi kwotę do zapłaty. Klient płaci kasjerowi. Kasjer przekazuje zamówienie bariście. Barista wydaje kawę klientowi.",
+      "expected_mermaid": "sequenceDiagram\nparticipant K as Klient\nparticipant KS as Kasjer\nparticipant B as Barista\n\nK->>KS: Zamów kawę\nKS-->>K: Kwota do zapłaty\nK->>KS: Zapłać\nKS->>B: Przekaż zamówienie\nB->>K: Wydaj kawę",
+      "raw_output": "sequenceDiagram\n    participant K as Klient\n    participant Ks as Kasjer\n    participant B as Barista\n\n    K->>Ks: Zamów kawę\n    Ks->>Klient: Podaj kwotę do zapłaty\n    Klient->>Ks: Płać kasjerowi\n    Ks->>B: Przekaż zamówienie bariście\n    B->>Klient: \"Wydaj kawę klientowi\"",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 102,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 176.37,
+      "code": "sequenceDiagram\n    participant K as Klient\n    participant Ks as Kasjer\n    participant B as Barista\n\n    K->>Ks: Zamów kawę\n    Ks->>Klient: Podaj kwotę do zapłaty\n    Klient->>Ks: Płać kasjerowi\n    Ks->>B: Przekaż zamówienie bariście\n    B->>Klient: \"Wydaj kawę klientowi\"",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "sequenceDiagram",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571
+        },
+        "edge": {
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4000000000000001
+        },
+        "shape_acc": null,
+        "node_pairs": [
+          {
+            "predicted_id": "K",
+            "reference_id": "K",
+            "predicted_label": "Klient",
+            "reference_label": "Klient",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Ks",
+            "reference_id": "KS",
+            "predicted_label": "Kasjer",
+            "reference_label": "Kasjer",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "B",
+            "predicted_label": "Barista",
+            "reference_label": "Barista",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          }
+        ],
+        "message_pairs": [
+          {
+            "predicted_id": "0",
+            "reference_id": "0",
+            "predicted_label": "Zamów kawę",
+            "reference_label": "Zamów kawę",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "3",
+            "reference_id": "3",
+            "predicted_label": "Przekaż zamówienie bariście",
+            "reference_label": "Przekaż zamówienie",
+            "method": "embedding",
+            "similarity": 0.8172,
+            "matched": true
+          }
+        ],
+        "refusal_ok": null
+      },
+      "draft": {
+        "raw_output": "sequenceDiagram\n    participant K as Klient\n    participant Ks as Kasjer\n    participant B as Barista\n\n    K->>Ks: Zamów kawę\n    Ks->>Klient: Podaj kwotę do zapłaty\n    Klient->>Ks: Płać kasjerowi\n    Ks->>B: Przekaż zamówienie bariście\n    B->>Klient: Wydaj kawę",
+        "score": {
+          "mermaid_only": true,
+          "fenced": false,
+          "extra_text": false,
+          "renders": true,
+          "predicted_type": "sequenceDiagram",
+          "type_ok": true,
+          "parsed": true,
+          "parse_warnings": [],
+          "node": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571
+          },
+          "edge": {
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4000000000000001
+          },
+          "shape_acc": null,
+          "node_pairs": [
+            {
+              "predicted_id": "K",
+              "reference_id": "K",
+              "predicted_label": "Klient",
+              "reference_label": "Klient",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "Ks",
+              "reference_id": "KS",
+              "predicted_label": "Kasjer",
+              "reference_label": "Kasjer",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "B",
+              "reference_id": "B",
+              "predicted_label": "Barista",
+              "reference_label": "Barista",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            }
+          ],
+          "message_pairs": [
+            {
+              "predicted_id": "0",
+              "reference_id": "0",
+              "predicted_label": "Zamów kawę",
+              "reference_label": "Zamów kawę",
+              "method": "exact",
+              "similarity": 1.0,
+              "matched": true
+            },
+            {
+              "predicted_id": "3",
+              "reference_id": "3",
+              "predicted_label": "Przekaż zamówienie bariście",
+              "reference_label": "Przekaż zamówienie",
+              "method": "embedding",
+              "similarity": 0.8172,
+              "matched": true
+            }
+          ],
+          "refusal_ok": null
+        }
+      },
+      "trace": [
+        {
+          "tool": "lint",
+          "arguments": "{}",
+          "result": "OK, no structural problems."
+        },
+        {
+          "tool": "compare",
+          "arguments": "{}",
+          "result": "missing from the diagram: Barista wydaje kawę klientowi\nnot in the description: Wydaj kawę"
+        },
+        {
+          "tool": "edit",
+          "arguments": "{\"instruction\":\"change 'B-\\u003e\\u003eKlient: Wydaj kawę' to 'B-\\u003e\\u003eKlient: Wydaj kawę klientowi'\"}",
+          "result": "OK, the diagram renders.\nThe diagram is now:\nsequenceDiagram\n    participant K as Klient\n    participant Ks as Kasjer\n    participant B as Barista\n\n    K->>Ks: Zamów kawę\n    Ks->>Klient: Podaj kwotę do zapłaty\n    Klient->>Ks: Płać kasjerowi\n    Ks->>B: Przekaż zamówienie bariście\n    B->>Klient: \"Wydaj kawę klientowi\""
+        },
+        {
+          "tool": "finish",
+          "arguments": "",
+          "result": ""
+        }
+      ]
+    }
+  ]
+}

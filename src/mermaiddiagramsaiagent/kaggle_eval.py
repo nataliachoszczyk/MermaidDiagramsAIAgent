@@ -57,7 +57,7 @@ def main() -> None:
     server = start_ollama()
     try:
         pulled = (args.embedding_model,) if args.replay else (args.model, args.embedding_model)
-        for model in pulled:
+        for model in dict.fromkeys([*pulled, *agent_models(args.evaluate_args)]):
             run(["ollama", "pull", model])
         before = set(RESULTS_DIR.glob("*.json"))
         replay = ["--replay", str(args.replay)] if args.replay else []
@@ -75,6 +75,11 @@ def main() -> None:
         (args.out / "environment.json").write_text(json.dumps(environment, indent=2), encoding="utf-8")
     finally:
         server.terminate()
+
+
+def agent_models(evaluate_args: list[str]) -> list[str]:
+    """The models of `--controller` / `--editor` (E3), which `evaluate --agent` needs besides the drafting model."""
+    return [value for flag, value in zip(evaluate_args, evaluate_args[1:]) if flag in ("--controller", "--editor")]
 
 
 def gpu_names() -> list[str]:

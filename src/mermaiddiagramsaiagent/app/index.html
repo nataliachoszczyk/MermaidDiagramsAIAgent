@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opis → diagram</title>
+<style>
+  :root { --bg:#f4f5fb; --card:#fff; --ink:#171a2b; --muted:#6b7089; --line:#e4e6f0; --accent:#5b4bdb; --accent2:#8b5cf6; --soft:#efedff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1020; --card:#191b30; --ink:#eceefb; --muted:#9a9fbd; --line:#2b2e4a; --accent:#8b7cf6; --accent2:#a78bfa; --soft:#262449; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 32px 60px; color:#fff; background:linear-gradient(120deg,#3b2fb0,#6d4ae8 55%,#a855f7); }
+  header h1 { margin:0; font-size:26px; letter-spacing:-.02em; }
+  header p { margin:4px 0 0; opacity:.85; }
+  main { display:grid; grid-template-columns:minmax(320px,420px) 1fr; gap:20px; max-width:1400px; margin:-36px auto 32px; padding:0 24px; align-items:start; }
+  @media (max-width:880px) { main { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 10px 30px rgba(25,20,80,.08); min-width:0; }
+  h2 { margin:0 0 10px; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  textarea, select { width:100%; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  textarea { min-height:170px; resize:vertical; }
+  textarea:focus, select:focus, button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  button { font:inherit; cursor:pointer; color:inherit; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 18px; }
+  .chip { border:0; background:var(--soft); color:var(--accent); border-radius:999px; padding:4px 12px; font-size:13px; }
+  .modes { display:grid; gap:8px; margin:6px 0 18px; }
+  .modes label { display:flex; gap:10px; border:1px solid var(--line); border-radius:10px; padding:9px 12px; cursor:pointer; }
+  .modes label:has(input:checked) { border-color:var(--accent); background:var(--soft); }
+  .modes small { display:block; color:var(--muted); }
+  input[type=radio] { accent-color:var(--accent); }
+  #go { width:100%; border:0; border-radius:12px; padding:13px; font-weight:600; color:#fff; background:linear-gradient(120deg,var(--accent),var(--accent2)); }
+  #go:disabled { opacity:.6; cursor:wait; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .bar h2 { margin:0; }
+  .tool { border:1px solid var(--line); background:transparent; border-radius:8px; padding:4px 11px; font-size:13px; }
+  .tool:disabled { opacity:.4; cursor:default; }
+  #stage { min-height:420px; max-height:75vh; overflow:auto; display:flex; border-radius:12px; border:1px solid var(--line);
+    background:#fff radial-gradient(#d9dbe8 1px, transparent 1px) 0 0/18px 18px; color:#5d6178; }
+  #stage > * { margin:auto; }
+  #stage img { padding:20px; }
+  #stage .message { text-align:center; padding:30px; max-width:520px; white-space:pre-wrap; }
+  .spinner { width:38px; height:38px; margin:0 auto 14px; border-radius:50%; border:4px solid #e4e0ff; border-top-color:#5b4bdb; animation:spin .9s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation-duration:3s; } }
+  pre { margin:0; font:13px/1.55 ui-monospace, Menlo, monospace; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg); border-radius:10px; padding:14px; }
+  section { margin-top:22px; }
+  details { border:1px solid var(--line); border-radius:10px; margin-bottom:8px; }
+  summary { cursor:pointer; padding:10px 14px; font-weight:600; }
+  summary span { color:var(--muted); font-weight:400; margin-left:8px; }
+  details pre { margin:0 10px 10px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Opis procesu → diagram</h1>
+  <p>Napisz po polsku, jak coś przebiega, a lokalny model narysuje to w Mermaid.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Opis procesu</h2>
+    <textarea id="description" placeholder="Opisz kroki, warunki i kto co komu wysyła…"></textarea>
+    <div class="chips" id="examples"></div>
+    <h2>Model rysujący</h2>
+    <select id="model" aria-label="Model rysujący"></select>
+    <section>
+      <h2>Poprawianie diagramu</h2>
+      <div class="modes">
+        <label><input type="radio" name="mode" value="none" checked><div>Bez agenta<small>jedno wywołanie, najszybciej</small></div></label>
+        <label><input type="radio" name="mode" value="model"><div>Agent<small>model sam wybiera narzędzia</small></div></label>
+        <label><input type="radio" name="mode" value="fixed"><div>Stała kolejność<small>sprawdzenie i jedna poprawka</small></div></label>
+      </div>
+    </section>
+    <button id="go">Generuj diagram</button>
+  </div>
+
+  <div class="card">
+    <div class="bar">
+      <h2>Diagram</h2>
+      <div>
+        <button class="tool" id="out" title="Pomniejsz" disabled>−</button>
+        <button class="tool" id="in" title="Powiększ" disabled>+</button>
+        <button class="tool" id="download" disabled>Pobierz SVG</button>
+      </div>
+    </div>
+    <div id="stage" role="status"><div class="message">Tu pojawi się diagram.<br>Wybierz przykład po lewej albo wpisz własny opis.</div></div>
+    <section id="codeBox" hidden>
+      <div class="bar"><h2>Kod Mermaid</h2><button class="tool" id="copy">Kopiuj</button></div>
+      <pre id="code"></pre>
+    </section>
+    <section id="steps" hidden></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const EXAMPLES = {
+  "Reklamacja": "Klient składa reklamację w sklepie. Sprzedawca sprawdza, czy klient ma paragon. Jeśli nie ma, reklamacja zostaje odrzucona. Jeśli ma, sprzedawca przyjmuje towar i przekazuje go do serwisu. Serwis ocenia, czy wadę da się naprawić. Jeśli tak, towar jest naprawiany, a jeśli nie, klient dostaje zwrot pieniędzy. Na koniec klient jest informowany o wyniku.",
+  "Urlop": "Pracownik wypełnia wniosek o urlop i wysyła go do kierownika. Kierownik sprawdza, czy w tym terminie jest zastępstwo. Jeśli nie ma, prosi pracownika o inny termin i pracownik poprawia wniosek. Jeśli jest, zatwierdza wniosek, a kadry wpisują urlop do systemu.",
+  "Nie proces": "Uważam, że jesień to najpiękniejsza pora roku, zwłaszcza w górach."
+};
+const TOOLS = {lint:"Kontrola struktury", compare:"Porównanie z opisem", render:"Sprawdzenie renderowania", edit:"Poprawka", finish:"Zakończenie", "":"Odpowiedź bez narzędzia"};
+let svg = "", zoom = 1, timer;
+
+function add(parent, tag, text = "", className = "") {
+  const node = parent.appendChild(document.createElement(tag));
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function message(text, busy) {
+  $("stage").replaceChildren();
+  const box = add($("stage"), "div", "", "message");
+  if (busy) add(box, "div", "", "spinner");
+  return add(box, "div", text);
+}
+for (const [name, text] of Object.entries(EXAMPLES)) {
+  const chip = add($("examples"), "button", name, "chip");
+  chip.onclick = () => { $("description").value = text; $("description").focus(); };
+}
+fetch("/models").then(r => r.json()).then(names => names.forEach(name => add($("model"), "option", name)))
+  .catch(() => message("Nie udało się pobrać listy modeli. Czy Ollama działa?"));
+
+function setTools(on) { for (const id of ["in", "out", "download"]) $(id).disabled = !on; }
+function resize() {
+  const img = $("stage").querySelector("img");
+  if (img) img.style.width = img.dataset.width * zoom + "px";
+}
+$("in").onclick = () => { zoom *= 1.25; resize(); };
+$("out").onclick = () => { zoom /= 1.25; resize(); };
+$("download").onclick = () => {
+  const link = document.createElement("a");
+  link.href = "data:image/svg+xml;base64," + svg;
+  link.download = "diagram.svg";
+  link.click();
+};
+$("copy").onclick = async () => {
+  await navigator.clipboard.writeText($("code").textContent);
+  $("copy").textContent = "Skopiowano";
+  setTimeout(() => $("copy").textContent = "Kopiuj", 1500);
+};
+
+$("go").onclick = async () => {
+  const description = $("description").value.trim();
+  if (!description) return void message("Wpisz opis procesu albo wybierz przykład.");
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  $("go").disabled = true;
+  setTools(false);
+  $("codeBox").hidden = $("steps").hidden = true;
+  const label = message("", true), started = Date.now();
+  const tick = () => label.textContent = `Rysuję… ${Math.round((Date.now() - started) / 1000)} s` + (mode === "none" ? "" : "\nAgent może potrzebować kilku minut.");
+  tick();
+  timer = setInterval(tick, 1000);
+  try {
+    const response = await fetch("/generate", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({description, model: $("model").value, mode}),
+    });
+    const data = await response.json();
+    clearInterval(timer);
+    show(data);
+  } catch (error) {
+    clearInterval(timer);
+    message("Błąd: " + error.message);
+  }
+  $("go").disabled = false;
+};
+
+function show(data) {
+  if (data.code === undefined) return void message("Błąd: " + data.error);
+  if (data.refusal) message("Ten tekst nie opisuje procesu, więc nie ma czego rysować.");
+  else if (!data.svg) message("Model napisał kod z błędem składni, więc diagram się nie renderuje. Spróbuj trybu „Agent” albo innego opisu.\n\n" + data.error.split("\nParser.")[0].split("\n").slice(0, 2).join("\n"));
+  else {
+    svg = data.svg;
+    zoom = 1;
+    $("stage").replaceChildren();
+    const img = add($("stage"), "img");
+    img.alt = "Diagram procesu";
+    img.onload = () => {
+      // small diagrams are enlarged, large ones fitted to the width
+      const room = $("stage").clientWidth - 40;
+      // the SVG has a relative width, so its real size is read from the viewBox
+      const viewBox = atob(data.svg).match(/viewBox="\S+ \S+ ([\d.]+) ([\d.]+)"/);
+      const width = viewBox ? +viewBox[1] : img.naturalWidth, height = viewBox ? +viewBox[2] : img.naturalHeight;
+      img.dataset.width = Math.min(room, width * 1.5, width * (window.innerHeight * 0.7) / height);
+      resize();
+      setTools(true);
+    };
+    img.src = "data:image/svg+xml;base64," + svg;
+  }
+  $("codeBox").hidden = false;
+  $("code").textContent = data.code;
+  $("steps").replaceChildren();
+  $("steps").hidden = !data.trace.length;
+  if (data.trace.length) add($("steps"), "h2", "Kroki agenta");
+  data.trace.forEach((step, i) => {
+    const details = add($("steps"), "details");
+    const summary = add(details, "summary", `${i + 1}. ${TOOLS[step.tool] || step.tool}`);
+    add(summary, "span", step.tool);
+    add(details, "pre", [step.arguments, step.result].filter(Boolean).join("\n\n") || "—");
+  });
+}
+</script>
+</body>
+</html>

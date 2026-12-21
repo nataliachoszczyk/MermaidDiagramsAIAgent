@@ -1,0 +1,2617 @@
+{
+  "config": {
+    "date": "2026-12-17T00:11:48",
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "model_digest": "aa7252f68dda4d25dfffa65b3760af6d2c3231a140c0060c78d444686d98a374",
+    "setting": "zero-shot",
+    "shots": null,
+    "shots_sha256": null,
+    "shot_ids": [],
+    "base_url": "http://localhost:11434/v1/",
+    "kaggle_proxy": false,
+    "replay": null,
+    "temperature": 0.0,
+    "seed": 0,
+    "max_tokens": 1024,
+    "no_think": false,
+    "limit": null,
+    "sample": null,
+    "ids": null,
+    "system_prompt": "You convert a description of a process into a Mermaid diagram.\n\nRules:\n- Choose the diagram type by who acts in the description:\n  - one person or team, or nobody named (steps, conditions, going back to an earlier step): `flowchart TD`;\n  - several named participants such as a user, an app, a service or a database that send or return things to one another, also when there are conditions: `sequenceDiagram`, one line per message in the form A->>B: text.\n- Output only the Mermaid code: no code fences, no explanations, no text before or after the diagram.\n- Keywords are lowercase. Put labels with special characters in double quotes. Never use `end` as a node id.\n- Keep the labels in the language of the description.\n- If the text does not describe a process, answer exactly: BRAK_PROCESU\n",
+    "system_prompt_sha256": "45e98198b8a14f0426f63a28a1662cf9b80f39f5744281bb94bb701cc71b189d",
+    "data": "data/pilot/pilot_pl.jsonl",
+    "data_sha256": "5f478f83796552163894688902231a1be6b35c9d59b038887209255500e3e774",
+    "matching": "embedding",
+    "embedding_model": "bge-m3:latest",
+    "embedding_base_url": "http://localhost:11434/v1/",
+    "embedding_model_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "threshold": 0.7,
+    "mmdc": "11.17.1",
+    "git_commit": "28599624c199bedb23a178bb1c9838cd709ce509"
+  },
+  "summary": {
+    "overall": {
+      "n": 22,
+      "n_refusal": 0,
+      "mermaid_only": 0.9090909090909091,
+      "render_rate": 0.9545454545454546,
+      "type_acc": 1,
+      "node_f1": 0.8276280411688598,
+      "edge_f1": 0.6859346870371471,
+      "shape_acc": 0.7459269566412423,
+      "node_f1_rendering_only": 0.8670389002721388,
+      "edge_f1_rendering_only": 0.7185982435627255,
+      "refusal_acc": null,
+      "truncated": 0,
+      "cost_usd": null
+    },
+    "by_diagram_type": {
+      "flowchart": {
+        "n": 22,
+        "n_refusal": 0,
+        "mermaid_only": 0.9090909090909091,
+        "render_rate": 0.9545454545454546,
+        "type_acc": 1,
+        "node_f1": 0.8276280411688598,
+        "edge_f1": 0.6859346870371471,
+        "shape_acc": 0.7459269566412423,
+        "node_f1_rendering_only": 0.8670389002721388,
+        "edge_f1_rendering_only": 0.7185982435627255,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_difficulty": {
+      "hard": {
+        "n": 6,
+        "n_refusal": 0,
+        "mermaid_only": 0.8333333333333334,
+        "render_rate": 1,
+        "type_acc": 1,
+        "node_f1": 0.828532646078285,
+        "edge_f1": 0.6350258124943787,
+        "shape_acc": 0.7890211640211641,
+        "node_f1_rendering_only": 0.828532646078285,
+        "edge_f1_rendering_only": 0.6350258124943787,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      },
+      "medium": {
+        "n": 16,
+        "n_refusal": 0,
+        "mermaid_only": 0.9375,
+        "render_rate": 0.9375,
+        "type_acc": 1,
+        "node_f1": 0.8272888143278253,
+        "edge_f1": 0.7050255149906852,
+        "shape_acc": 0.7286892736892737,
+        "node_f1_rendering_only": 0.8824414019496803,
+        "edge_f1_rendering_only": 0.7520272159900643,
+        "refusal_acc": null,
+        "truncated": 0,
+        "cost_usd": null
+      }
+    },
+    "by_description_style": {}
+  },
+  "examples": [
+    {
+      "id": "pilot-flow-0001",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Użytkownik zaczyna od podania swojego adresu e-mail. System sprawdza, czy adres jest poprawny. Jeśli tak, wysyła na niego link do resetu hasła. Użytkownik szuka linku w skrzynce odbiorczej, klika go i wpisuje nowe hasło. Nowe hasło jest weryfikowane, po czym reset kończy się powodzeniem i proces się kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Podaj adres e-mail]\n B --> C{Czy adres e-mail jest poprawny?}\n C -->|Tak| D[Wyślij link do resetu hasła na e-mail]\n D --> E[Sprawdź link w skrzynce odbiorczej]\n E --> F[Kliknij link]\n F --> G[Wpisz nowe hasło]\n G --> H[Zweryfikuj nowe hasło]\n H --> I[Reset zakończony powodzeniem]\n I --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    Uzytkownik->\"Podaje adres e-mail\"\n    \"Adres e-mail\" --> \"System sprawdza, czy adres jest poprawny\"\n    \"System sprawdza, czy adres jest poprawny\" -->|Tak| \"System wysyła link do resetu hasła\"\n    \"System wysyła link do resetu hasła\" --> \"Użytkownik szuka linku w skrzynce odbiorczej\"\n    \"Użytkownik szuka linku w skrzynce odbiorczej\" --> \"Użytkownik klika link\"\n    \"Użytkownik klika link\" --> \"Użytkownik wpisuje nowe hasło\"\n    \"Użytkownik wpisuje nowe hasło\" --> \"System weryfikuje nowe hasło\"\n    \"System weryfikuje nowe hasło\" -->|Powodzenie| \"Reset hasła kończy się powodzeniem\"",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 219,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 43.48,
+      "code": "flowchart TD\n    Uzytkownik->\"Podaje adres e-mail\"\n    \"Adres e-mail\" --> \"System sprawdza, czy adres jest poprawny\"\n    \"System sprawdza, czy adres jest poprawny\" -->|Tak| \"System wysyła link do resetu hasła\"\n    \"System wysyła link do resetu hasła\" --> \"Użytkownik szuka linku w skrzynce odbiorczej\"\n    \"Użytkownik szuka linku w skrzynce odbiorczej\" --> \"Użytkownik klika link\"\n    \"Użytkownik klika link\" --> \"Użytkownik wpisuje nowe hasło\"\n    \"Użytkownik wpisuje nowe hasło\" --> \"System weryfikuje nowe hasło\"\n    \"System weryfikuje nowe hasło\" -->|Powodzenie| \"Reset hasła kończy się powodzeniem\"",
+      "render_error": "Error: Parse error on line 3:\n... adres e-mail\"    \"Adres e-mail\" --> \"S\n----------------------^\nExpecting 'SQE', 'DOUBLECIRCLEEND', 'PE', '-)', 'STADIUMEND', 'SUBROUTINEEND', 'PIPE', 'CYLINDEREND', 'DIAMOND_STOP', 'TAGEND', 'TRAPEND', 'INVTRAPEND', 'UNICODE_TEXT', 'TEXT', 'TAGSTART', got 'STR'\nParser.parseError (https://mermaid-cli-intercept.invalid/Users/olabuczma/.nvm/versions/node/v20.19.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/mermaid/dist/chunks/mermaid.esm/chunk-6HLVECFW.mjs:1523:21)\n    at #evaluate (file:///Users/olabuczma/.nvm/versions/node/v20.19.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/ExecutionContext.js:388:19)\n    at async ExecutionContext.evaluate (file:///Users/olabuczma/.nvm/versions/node/v20.19.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/ExecutionContext.js:274:16)\n    at async IsolatedWorld.evaluate (file:///Users/olabuczma/.nvm/versions/node/v20.19.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/IsolatedWorld.js:102:16)\n    at async CdpJSHandle.evaluate (file:///Users/olabuczma/.nvm/versions/node/v20.19.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/esm/puppeteer/api/JSHandle.js:146:20)\n    at async CdpElementHandle.evaluate (file:///Users/olabuczma/.nvm/versions/node/v20.19.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/esm/puppeteer/api/ElementHandle.js:343:20)\n    at async CdpElementHandle.$eval (file:///Users/olabuczma/.nvm/versions/node/v20.19.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/esm/puppeteer/api/ElementHandle.js:497:24)\n    at async CdpFrame.$eval (file:///Users/olabuczma/.nvm/versions/node/v20.19.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:464:20)\n    at async CdpPage.$eval (file:///Users/olabuczma/.nvm/versions/node/v20.19.0/lib/",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": false,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": false,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edge": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "shape_acc": null,
+        "node_pairs": [],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0002",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Najpierw klonujemy repozytorium. Potem sprawdzamy, czy gałąź jest chroniona. Jeśli tak, potrzebna jest ręczna akceptacja i na tym proces się kończy. Jeśli nie, pomijamy zabezpieczenie, uruchamiamy testy jednostkowe, budujemy artefakty i wdrażamy je na środowisko testowe. Następnie sprawdzamy, czy wdrożenie się powiodło. Gdy się udało, testujemy środowisko i kończymy. Gdy się nie udało, przywracamy poprzednią wersję i też kończymy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Sklonuj repozytorium]\n B --> C{Czy gałąź jest chroniona?}\n C -->|Tak| D[Wymagana ręczna akceptacja]\n D --> Z([Koniec])\n C -->|Nie| E[Pomiń zabezpieczenie]\n E --> F[Uruchom testy jednostkowe]\n F --> G[Zbuduj artefakty]\n G --> H[Wdróż na środowisko testowe]\n H --> I{Czy wdrożenie się powiodło?}\n I -->|Tak| J[Przetestuj środowisko]\n J --> Z([Koniec])\n I -->|Nie| K[Przywróć poprzednią wersję]\n K --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Najpierw klonujemy repozytorium] --> B[Sprawdzamy, czy gałąź jest chroniona]\n    B -->|Tak| C[Potrzebna jest ręczna akceptacja]\n    C --> D[Proces się kończy]\n    B -->|Nie| E[Pomijamy zabezpieczenie]\n    E --> F[Uruchamiamy testy jednostkowe]\n    F --> G[Budujemy artefakty]\n    G --> H[Wdrażamy je na środowisko testowe]\n    H --> I[Sprawdzamy, czy wdrożenie się powiodło]\n    I -->|Tak| J[Testujemy środowisko]\n    J --> K[Proces się kończy]\n    I -->|Nie| L[Przywracamy poprzednią wersję]\n    L --> M[Proces się kończy]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 206,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 34.18,
+      "code": "flowchart TD\n    A[Najpierw klonujemy repozytorium] --> B[Sprawdzamy, czy gałąź jest chroniona]\n    B -->|Tak| C[Potrzebna jest ręczna akceptacja]\n    C --> D[Proces się kończy]\n    B -->|Nie| E[Pomijamy zabezpieczenie]\n    E --> F[Uruchamiamy testy jednostkowe]\n    F --> G[Budujemy artefakty]\n    G --> H[Wdrażamy je na środowisko testowe]\n    H --> I[Sprawdzamy, czy wdrożenie się powiodło]\n    I -->|Tak| J[Testujemy środowisko]\n    J --> K[Proces się kończy]\n    I -->|Nie| L[Przywracamy poprzednią wersję]\n    L --> M[Proces się kończy]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1": 0.8799999999999999
+        },
+        "edge": {
+          "precision": 0.8333333333333334,
+          "recall": 0.7692307692307693,
+          "f1": 0.8
+        },
+        "shape_acc": 0.7272727272727273,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Najpierw klonujemy repozytorium",
+            "reference_label": "Sklonuj repozytorium",
+            "method": "embedding",
+            "similarity": 0.7268,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy gałąź jest chroniona",
+            "reference_label": "Czy gałąź jest chroniona?",
+            "method": "embedding",
+            "similarity": 0.8747,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Potrzebna jest ręczna akceptacja",
+            "reference_label": "Wymagana ręczna akceptacja",
+            "method": "embedding",
+            "similarity": 0.9228,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "Z",
+            "predicted_label": "Proces się kończy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7352,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Pomijamy zabezpieczenie",
+            "reference_label": "Pomiń zabezpieczenie",
+            "method": "embedding",
+            "similarity": 0.7295,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Uruchamiamy testy jednostkowe",
+            "reference_label": "Uruchom testy jednostkowe",
+            "method": "embedding",
+            "similarity": 0.8462,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Budujemy artefakty",
+            "reference_label": "Zbuduj artefakty",
+            "method": "embedding",
+            "similarity": 0.8625,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Wdrażamy je na środowisko testowe",
+            "reference_label": "Wdróż na środowisko testowe",
+            "method": "embedding",
+            "similarity": 0.7383,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "I",
+            "predicted_label": "Sprawdzamy, czy wdrożenie się powiodło",
+            "reference_label": "Czy wdrożenie się powiodło?",
+            "method": "embedding",
+            "similarity": 0.8729,
+            "matched": true
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "J",
+            "predicted_label": "Testujemy środowisko",
+            "reference_label": "Przetestuj środowisko",
+            "method": "embedding",
+            "similarity": 0.8812,
+            "matched": true
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "A",
+            "predicted_label": "Proces się kończy",
+            "reference_label": "Start",
+            "method": "embedding",
+            "similarity": 0.5085,
+            "matched": false
+          },
+          {
+            "predicted_id": "L",
+            "reference_id": "K",
+            "predicted_label": "Przywracamy poprzednią wersję",
+            "reference_label": "Przywróć poprzednią wersję",
+            "method": "embedding",
+            "similarity": 0.896,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0003",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Proces zaczyna się od rozpoczęcia odprawy. Sprawdzamy, czy pasażer ma bagaż. Jeśli ma, trzeba przygotować bagaż i wrócić do rozpoczęcia odprawy. Jeśli nie ma, wymagana jest kontrola bagażu, potem pasażer odbiera bagaż na lotnisku i przechodzi do strefy odlotów. Dalej jest krok odbioru bagażu i karty pokładowej, a na końcu pasażer otrzymuje kartę pokładową i proces się kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Rozpoczęcie odprawy]\n B --> C{Czy pasażer ma bagaż?}\n C -->|Tak| D[Przygotuj bagaż]\n D --> B\n C -->|Nie| E[Wymagana kontrola bagażu]\n E --> F[Odbierz bagaż na lotnisku]\n F --> G[Przejdź do strefy odlotów]\n G --> H[Odbiór bagażu i karta pokładowa]\n H --> I[Pasażer otrzymuje kartę pokładową]\n I --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Rozeznanie odprawy] --> B{Czy pasażer ma bagaż?}\n    B -- Tak --> C[Przygotowanie bagażu]\n    C --> B\n    B -- Nie --> D[Kontrola bagażu]\n    D --> E[Pasazer odbiera bagaż na lotnisku]\n    E --> F[Przechodzenie do strefy odlotów]\n    F --> G[Odbiór bagażu i karty pokładowej]\n    G --> H[Pasazer otrzymuje kartę pokładową]\n    H --> I[Koniec procesu]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 147,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 23.29,
+      "code": "flowchart TD\n    A[Rozeznanie odprawy] --> B{Czy pasażer ma bagaż?}\n    B -- Tak --> C[Przygotowanie bagażu]\n    C --> B\n    B -- Nie --> D[Kontrola bagażu]\n    D --> E[Pasazer odbiera bagaż na lotnisku]\n    E --> F[Przechodzenie do strefy odlotów]\n    F --> G[Odbiór bagażu i karty pokładowej]\n    G --> H[Pasazer otrzymuje kartę pokładową]\n    H --> I[Koniec procesu]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526316
+        },
+        "edge": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8,
+          "f1": 0.8421052631578948
+        },
+        "shape_acc": 0.8888888888888888,
+        "node_pairs": [
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy pasażer ma bagaż?",
+            "reference_label": "Czy pasażer ma bagaż?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Rozeznanie odprawy",
+            "reference_label": "Rozpoczęcie odprawy",
+            "method": "embedding",
+            "similarity": 0.7679,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przygotowanie bagażu",
+            "reference_label": "Przygotuj bagaż",
+            "method": "embedding",
+            "similarity": 0.9368,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Kontrola bagażu",
+            "reference_label": "Wymagana kontrola bagażu",
+            "method": "embedding",
+            "similarity": 0.8854,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Pasazer odbiera bagaż na lotnisku",
+            "reference_label": "Odbierz bagaż na lotnisku",
+            "method": "embedding",
+            "similarity": 0.8021,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Przechodzenie do strefy odlotów",
+            "reference_label": "Przejdź do strefy odlotów",
+            "method": "embedding",
+            "similarity": 0.9056,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "H",
+            "predicted_label": "Odbiór bagażu i karty pokładowej",
+            "reference_label": "Odbiór bagażu i karta pokładowa",
+            "method": "embedding",
+            "similarity": 0.9791,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "I",
+            "predicted_label": "Pasazer otrzymuje kartę pokładową",
+            "reference_label": "Pasażer otrzymuje kartę pokładową",
+            "method": "embedding",
+            "similarity": 0.9961,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "Z",
+            "predicted_label": "Koniec procesu",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7887,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0004",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Na początku wczytujemy oryginalny obraz i sprawdzamy, czy przekroczono limit rozmiaru. Jeśli tak, zmniejszamy obraz do limitu, generujemy miniaturę i kończymy. Jeśli nie, nic nie robimy z obrazem, generujemy miniaturę (to osobny krok w tej gałęzi), zapisujemy miniatury i kończymy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Wczytaj oryginalny obraz]\n B --> C{Czy przekroczono limit rozmiaru?}\n C -->|Tak| D[Zmniejsz obraz do limitu]\n D --> E[Wygeneruj miniaturę]\n E --> Z([Koniec])\n C -->|Nie| F[Nic nie rób]\n F --> G[Wygeneruj miniaturę]\n G --> H[Zapisz miniatury]\n H --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Na początku wczytujemy oryginalny obraz] --> B[Sprawdzamy, czy przekroczono limit rozmiaru]\n    B -->|Tak| C[Zmniejszamy obraz do limitu]\n    C --> D[Generujemy miniaturę]\n    D --> E[Kończymy]\n    B -->|Nie| F[Generujemy miniaturę]\n    F --> G[Zapisujemy miniatury]\n    G --> E",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 110,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 16.51,
+      "code": "flowchart TD\n    A[Na początku wczytujemy oryginalny obraz] --> B[Sprawdzamy, czy przekroczono limit rozmiaru]\n    B -->|Tak| C[Zmniejszamy obraz do limitu]\n    C --> D[Generujemy miniaturę]\n    D --> E[Kończymy]\n    B -->|Nie| F[Generujemy miniaturę]\n    F --> G[Zapisujemy miniatury]\n    G --> E",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "f1": 0.8750000000000001
+        },
+        "edge": {
+          "precision": 0.8571428571428571,
+          "recall": 0.6666666666666666,
+          "f1": 0.75
+        },
+        "shape_acc": 0.7142857142857143,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Na początku wczytujemy oryginalny obraz",
+            "reference_label": "Wczytaj oryginalny obraz",
+            "method": "embedding",
+            "similarity": 0.7394,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy przekroczono limit rozmiaru",
+            "reference_label": "Czy przekroczono limit rozmiaru?",
+            "method": "embedding",
+            "similarity": 0.8831,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Zmniejszamy obraz do limitu",
+            "reference_label": "Zmniejsz obraz do limitu",
+            "method": "embedding",
+            "similarity": 0.929,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Generujemy miniaturę",
+            "reference_label": "Wygeneruj miniaturę",
+            "method": "embedding",
+            "similarity": 0.9156,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "Z",
+            "predicted_label": "Kończymy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.751,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Generujemy miniaturę",
+            "reference_label": "Wygeneruj miniaturę",
+            "method": "embedding",
+            "similarity": 0.9156,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "H",
+            "predicted_label": "Zapisujemy miniatury",
+            "reference_label": "Zapisz miniatury",
+            "method": "embedding",
+            "similarity": 0.7974,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0005",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Zaczynamy od zebrania szczegółów zgłoszenia. Potem sprawdzamy, czy zgłoszenie ma wysoki priorytet. Jeśli tak, następuje eskalacja o wysokim priorytecie i proces się kończy. Jeśli nie, zgłoszenie trafia do standardowej obsługi, zostaje przypisane do członka zespołu, a potem zamknięte.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Zbierz szczegóły zgłoszenia]\n B --> C{Czy zgłoszenie ma wysoki priorytet?}\n C -->|Tak| D[Eskalacja o wysokim priorytecie]\n D --> Z([Koniec])\n C -->|Nie| E[Standardowa obsługa]\n E --> F[Przypisz do członka zespołu]\n F --> G[Zamknij zgłoszenie]\n G --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Zbieranie szczegółów zgłoszenia] --> B[Sprawdzenie, czy zgłoszenie ma wysoki priorytet]\n    B -->|Tak| C[Eskalacja o wysokim priorytecie]\n    C --> D[Koniec]\n    B -->|Nie| E[Zgłoszenie trafia do standardowej obsługi]\n    E --> F[Przypisanie do członka zespołu]\n    F --> G[Zamknięcie]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 110,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 20.91,
+      "code": "flowchart TD\n    A[Zbieranie szczegółów zgłoszenia] --> B[Sprawdzenie, czy zgłoszenie ma wysoki priorytet]\n    B -->|Tak| C[Eskalacja o wysokim priorytecie]\n    C --> D[Koniec]\n    B -->|Nie| E[Zgłoszenie trafia do standardowej obsługi]\n    E --> F[Przypisanie do członka zespołu]\n    F --> G[Zamknięcie]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "f1": 0.7999999999999999
+        },
+        "edge": {
+          "precision": 0.8333333333333334,
+          "recall": 0.625,
+          "f1": 0.7142857142857143
+        },
+        "shape_acc": 0.6666666666666666,
+        "node_pairs": [
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Eskalacja o wysokim priorytecie",
+            "reference_label": "Eskalacja o wysokim priorytecie",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Zbieranie szczegółów zgłoszenia",
+            "reference_label": "Zbierz szczegóły zgłoszenia",
+            "method": "embedding",
+            "similarity": 0.8566,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzenie, czy zgłoszenie ma wysoki priorytet",
+            "reference_label": "Czy zgłoszenie ma wysoki priorytet?",
+            "method": "embedding",
+            "similarity": 0.8946,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Zgłoszenie trafia do standardowej obsługi",
+            "reference_label": "Standardowa obsługa",
+            "method": "embedding",
+            "similarity": 0.7601,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Przypisanie do członka zespołu",
+            "reference_label": "Przypisz do członka zespołu",
+            "method": "embedding",
+            "similarity": 0.9372,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Zamknięcie",
+            "reference_label": "Zamknij zgłoszenie",
+            "method": "embedding",
+            "similarity": 0.6836,
+            "matched": false
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0006",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Najpierw kontaktujemy się z klientem i sprawdzamy, czy termin wizyty jest dostępny. Jeśli jest, rezerwujemy wizytę, wysyłamy e-mail z potwierdzeniem i kończymy. Jeśli nie, proponujemy inny termin i pytamy, czy klient chce przypomnienie. Jeśli chce, ustawiamy przypomnienie, potwierdzamy jego ustawienie, wysyłamy e-mail z przypomnieniem, oznaczamy wizytę jako zakończoną i kończymy.",
+      "expected_mermaid": "flowchart TD\nA([Start]) --> B[Skontaktuj się z klientem]\nB --> C{Czy termin wizyty jest dostępny?}\nC -->|Tak| D[Zarezerwuj wizytę]\nD --> E[Wyślij e-mail z potwierdzeniem]\nE --> Z([Koniec])\nC -->|Nie| F[Zaproponuj inny termin]\nF --> G{Czy klient chce przypomnienie?}\nG -->|Tak| H[Ustaw przypomnienie]\nH --> I[Potwierdź ustawienie przypomnienia]\nI --> J[Wyślij e-mail z przypomnieniem]\nJ --> K[Oznacz wizytę jako zakończoną]\nK --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Kontaktujemy się z klientem] --> B[Sprawdzamy, czy termin wizyty jest dostępny]\n    B -->|Tak| C[Rezerwujemy wizytę]\n    C --> D[Wysyłamy e-mail z potwierdzeniem]\n    D --> E[Kończymy]\n    B -->|Nie| F[Proponujemy inny termin]\n    F --> G[Pytamy, czy klient chce przypomnienie]\n    G -->|Tak| H[Ustawiamy przypomnienie]\n    H --> I[Potwierdzamy ustawienie przypomnienia]\n    I --> J[Wysyłamy e-mail z przypomnieniem]\n    J --> K[Oznaczamy wizytę jako zakończoną]\n    K --> E\n    G -->|Nie| E",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 205,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 35.08,
+      "code": "flowchart TD\n    A[Kontaktujemy się z klientem] --> B[Sprawdzamy, czy termin wizyty jest dostępny]\n    B -->|Tak| C[Rezerwujemy wizytę]\n    C --> D[Wysyłamy e-mail z potwierdzeniem]\n    D --> E[Kończymy]\n    B -->|Nie| F[Proponujemy inny termin]\n    F --> G[Pytamy, czy klient chce przypomnienie]\n    G -->|Tak| H[Ustawiamy przypomnienie]\n    H --> I[Potwierdzamy ustawienie przypomnienia]\n    I --> J[Wysyłamy e-mail z przypomnieniem]\n    J --> K[Oznaczamy wizytę jako zakończoną]\n    K --> E\n    G -->|Nie| E",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348
+        },
+        "edge": {
+          "precision": 0.9166666666666666,
+          "recall": 0.9166666666666666,
+          "f1": 0.9166666666666666
+        },
+        "shape_acc": 0.7272727272727273,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Kontaktujemy się z klientem",
+            "reference_label": "Skontaktuj się z klientem",
+            "method": "embedding",
+            "similarity": 0.8965,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy termin wizyty jest dostępny",
+            "reference_label": "Czy termin wizyty jest dostępny?",
+            "method": "embedding",
+            "similarity": 0.9007,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Rezerwujemy wizytę",
+            "reference_label": "Zarezerwuj wizytę",
+            "method": "embedding",
+            "similarity": 0.8976,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Wysyłamy e-mail z potwierdzeniem",
+            "reference_label": "Wyślij e-mail z potwierdzeniem",
+            "method": "embedding",
+            "similarity": 0.9332,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "Z",
+            "predicted_label": "Kończymy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.751,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Proponujemy inny termin",
+            "reference_label": "Zaproponuj inny termin",
+            "method": "embedding",
+            "similarity": 0.8695,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Pytamy, czy klient chce przypomnienie",
+            "reference_label": "Czy klient chce przypomnienie?",
+            "method": "embedding",
+            "similarity": 0.934,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Ustawiamy przypomnienie",
+            "reference_label": "Ustaw przypomnienie",
+            "method": "embedding",
+            "similarity": 0.8647,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "I",
+            "predicted_label": "Potwierdzamy ustawienie przypomnienia",
+            "reference_label": "Potwierdź ustawienie przypomnienia",
+            "method": "embedding",
+            "similarity": 0.9206,
+            "matched": true
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "J",
+            "predicted_label": "Wysyłamy e-mail z przypomnieniem",
+            "reference_label": "Wyślij e-mail z przypomnieniem",
+            "method": "embedding",
+            "similarity": 0.9366,
+            "matched": true
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "K",
+            "predicted_label": "Oznaczamy wizytę jako zakończoną",
+            "reference_label": "Oznacz wizytę jako zakończoną",
+            "method": "embedding",
+            "similarity": 0.9192,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0007",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Użytkownik zamawia taksówkę. System sprawdza, czy użytkownik się spieszy. Jeśli tak, przydziela najszybszego dostępnego kierowcę. Jeśli nie, wybiera najbliższego kierowcę z najniższą ceną. W obu przypadkach proces się na tym kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Zamów taksówkę]\n B --> C{Czy użytkownik się spieszy?}\n C -->|Tak| D[Przydziel najszybszego dostępnego kierowcę]\n C -->|Nie| E[Wybierz najbliższego kierowcę z najniższą ceną]\n D --> Z([Koniec])\n E --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    Uzytkownik_zamawia_taksowe --> System_sprawdza_czy_uzytkownik_spieszy\n    System_sprawdza_czy_uzytkownik_spieszy -->|Tak| Przydziela_najszybszego_kierowcę\n    System_sprawdza_czy_uzytkownik_spieszy -->|Nie| Wybiera_najblizszego_kierowcę_z_najnizsza_cena\n    Przydziela_najszybszego_kierowcę --> Koniec\n    Wybiera_najblizszego_kierowcę_z_najnizsza_cena --> Koniec",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 160,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 24.91,
+      "code": "flowchart TD\n    Uzytkownik_zamawia_taksowe --> System_sprawdza_czy_uzytkownik_spieszy\n    System_sprawdza_czy_uzytkownik_spieszy -->|Tak| Przydziela_najszybszego_kierowcę\n    System_sprawdza_czy_uzytkownik_spieszy -->|Nie| Wybiera_najblizszego_kierowcę_z_najnizsza_cena\n    Przydziela_najszybszego_kierowcę --> Koniec\n    Wybiera_najblizszego_kierowcę_z_najnizsza_cena --> Koniec",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "shape_acc": 0.6,
+        "node_pairs": [
+          {
+            "predicted_id": "Koniec",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "Uzytkownik_zamawia_taksowe",
+            "reference_id": "B",
+            "predicted_label": "Uzytkownik_zamawia_taksowe",
+            "reference_label": "Zamów taksówkę",
+            "method": "embedding",
+            "similarity": 0.7505,
+            "matched": true
+          },
+          {
+            "predicted_id": "System_sprawdza_czy_uzytkownik_spieszy",
+            "reference_id": "C",
+            "predicted_label": "System_sprawdza_czy_uzytkownik_spieszy",
+            "reference_label": "Czy użytkownik się spieszy?",
+            "method": "embedding",
+            "similarity": 0.8098,
+            "matched": true
+          },
+          {
+            "predicted_id": "Przydziela_najszybszego_kierowcę",
+            "reference_id": "D",
+            "predicted_label": "Przydziela_najszybszego_kierowcę",
+            "reference_label": "Przydziel najszybszego dostępnego kierowcę",
+            "method": "embedding",
+            "similarity": 0.8821,
+            "matched": true
+          },
+          {
+            "predicted_id": "Wybiera_najblizszego_kierowcę_z_najnizsza_cena",
+            "reference_id": "E",
+            "predicted_label": "Wybiera_najblizszego_kierowcę_z_najnizsza_cena",
+            "reference_label": "Wybierz najbliższego kierowcę z najniższą ceną",
+            "method": "embedding",
+            "similarity": 0.9235,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0008",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "System sprawdza role użytkownika, a potem ustala, czy dana rola ma uprawnienia. Jeśli ma, przyznaje dostęp, a jeśli nie, odmawia dostępu. Potem proces się kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Sprawdź role użytkownika]\n B --> C{Czy rola ma uprawnienia?}\n C -->|Tak| D[Przyznaj dostęp]\n C -->|Nie| E[Odmów dostępu]\n D --> Z([Koniec])\n E --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[System sprawdza role użytkownika] --> B{Czy rola ma uprawnienia?}\n    B -- Tak --> C[Przyznaje dostęp]\n    B -- Nie --> D[Odmawia dostępu]\n    C --> E[Koniec]\n    D --> E",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 70,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 11.09,
+      "code": "flowchart TD\n    A[System sprawdza role użytkownika] --> B{Czy rola ma uprawnienia?}\n    B -- Tak --> C[Przyznaje dostęp]\n    B -- Nie --> D[Odmawia dostępu]\n    C --> E[Koniec]\n    D --> E",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "shape_acc": 0.8,
+        "node_pairs": [
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy rola ma uprawnienia?",
+            "reference_label": "Czy rola ma uprawnienia?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "System sprawdza role użytkownika",
+            "reference_label": "Sprawdź role użytkownika",
+            "method": "embedding",
+            "similarity": 0.8666,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przyznaje dostęp",
+            "reference_label": "Przyznaj dostęp",
+            "method": "embedding",
+            "similarity": 0.8845,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Odmawia dostępu",
+            "reference_label": "Odmów dostępu",
+            "method": "embedding",
+            "similarity": 0.8731,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0009",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Zaczynamy od rozpoczęcia przebiegu testów i pytamy, czy testy są automatyczne. Jeśli tak, testy automatyczne kończą się powodzeniem i proces się kończy. Jeśli nie, są dwie osobne ścieżki. W pierwszej kontynuujemy testami ręcznymi, testy ręczne zostają zaliczone i kończymy. W drugiej testy automatyczne się nie powiodły, więc potrzebne są testy ręczne, które też zostają zaliczone (osobny krok), i kończymy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Rozpocznij przebieg testów]\n B --> C{Czy testy są automatyczne?}\n C -->|Tak| D[Testy automatyczne zakończone powodzeniem]\n D --> Z([Koniec])\n C -->|Nie| E[Kontynuuj testami ręcznymi]\n E --> F[Testy ręczne zaliczone]\n F --> Z([Koniec])\n C -->|Nie| G[Testy automatyczne nie powiodły się]\n G --> H[Potrzebne testy ręczne]\n H --> I[Testy ręczne zaliczone]\n I --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[ Rozpoczęcie przebiegu testów ] --> B{ Czy testy są automatyczne? }\n    B -- Tak --> C[ Testy automatyczne kończą się powodzeniem ]\n    B -- Nie --> D[ Kontynuujemy testami ręcznymi ]\n    D --> E[ Testy ręczne zostają zaliczone ]\n    E --> F[ Koniec ]\n    B -- Nie --> G[ Testy automatyczne się nie powiodły ]\n    G --> H[ Potrzebne są testy ręczne ]\n    H --> I[ Testy ręczne zostają zaliczone ]\n    I --> F",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 152,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 25.81,
+      "code": "flowchart TD\n    A[ Rozpoczęcie przebiegu testów ] --> B{ Czy testy są automatyczne? }\n    B -- Tak --> C[ Testy automatyczne kończą się powodzeniem ]\n    B -- Nie --> D[ Kontynuujemy testami ręcznymi ]\n    D --> E[ Testy ręczne zostają zaliczone ]\n    E --> F[ Koniec ]\n    B -- Nie --> G[ Testy automatyczne się nie powiodły ]\n    G --> H[ Potrzebne są testy ręczne ]\n    H --> I[ Testy ręczne zostają zaliczone ]\n    I --> F",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526316
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "f1": 0.9
+        },
+        "shape_acc": 0.8888888888888888,
+        "node_pairs": [
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy testy są automatyczne?",
+            "reference_label": "Czy testy są automatyczne?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Rozpoczęcie przebiegu testów",
+            "reference_label": "Rozpocznij przebieg testów",
+            "method": "embedding",
+            "similarity": 0.9036,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Testy automatyczne kończą się powodzeniem",
+            "reference_label": "Testy automatyczne zakończone powodzeniem",
+            "method": "embedding",
+            "similarity": 0.9155,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Kontynuujemy testami ręcznymi",
+            "reference_label": "Kontynuuj testami ręcznymi",
+            "method": "embedding",
+            "similarity": 0.9032,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Testy ręczne zostają zaliczone",
+            "reference_label": "Testy ręczne zaliczone",
+            "method": "embedding",
+            "similarity": 0.8758,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Testy automatyczne się nie powiodły",
+            "reference_label": "Testy automatyczne nie powiodły się",
+            "method": "embedding",
+            "similarity": 0.9969,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Potrzebne są testy ręczne",
+            "reference_label": "Potrzebne testy ręczne",
+            "method": "embedding",
+            "similarity": 0.9799,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "I",
+            "predicted_label": "Testy ręczne zostają zaliczone",
+            "reference_label": "Testy ręczne zaliczone",
+            "method": "embedding",
+            "similarity": 0.8758,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0010",
+      "diagram_type": "flowchart",
+      "difficulty": "hard",
+      "description_style": null,
+      "description": "Klient podaje dane osobowe, a system sprawdza, czy polisa jest ważna. Jeśli jest, klient składa formularz roszczenia, wniosek zostaje rozpatrzony i zapada decyzja, czy roszczenie spełnia wymagania. Jeśli spełnia, roszczenie jest akceptowane, wysyłamy e-mail z akceptacją i kończymy. Jeśli nie spełnia, roszczenie jest odrzucane, podajemy uzasadnienie odmowy, wysyłamy e-mail z odmową i kończymy. Gdy polisa nie jest ważna, w osobnej gałęzi dzieją się te same trzy rzeczy: odrzucenie roszczenia, uzasadnienie odmowy i e-mail z odmową, po czym proces się kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Podaj dane osobowe]\n B --> C{Czy polisa jest ważna?}\n C -->|Tak| D[Złóż formularz roszczenia]\n D --> E[Rozpatrz wniosek]\n E --> F{Czy roszczenie spełnia wymagania?}\n F -->|Tak| G[Zaakceptuj roszczenie]\n G --> H[Wyślij e-mail z akceptacją]\n H --> Z([Koniec])\n F -->|Nie| I[Odrzuć roszczenie]\n I --> J[Podaj uzasadnienie odmowy]\n J --> K[Wyślij e-mail z odmową]\n K --> Z([Koniec])\n C -->|Nie| L[Odrzuć roszczenie]\n L --> M[Podaj uzasadnienie odmowy]\n M --> N[Wyślij e-mail z odmową]\n N --> Z([Koniec])",
+      "raw_output": "```mermaid\nflowchart TD\n    A[Klient podaje dane osobowe] --> B[System sprawdza, czy polisa jest ważna]\n    B -->|Tak| C[Klient składa formularz roszczenia]\n    B -->|Nie| D[Odrzucenie roszczenia<br>Podajemy uzasadnienie odmowy<br>Wysyłamy e-mail z odmową<br>Kończymy]\n    C --> E[Wniosek zostaje rozpatrzony]\n    E --> F[Zapada decyzja, czy roszczenie spełnia wymagania]\n    F -->|Tak| G[Rozszczenie jest akceptowane<br>Wysyłamy e-mail z akceptacją<br>Kończymy]\n    F -->|Nie| D\n```",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 188,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 28.47,
+      "code": "flowchart TD\n    A[Klient podaje dane osobowe] --> B[System sprawdza, czy polisa jest ważna]\n    B -->|Tak| C[Klient składa formularz roszczenia]\n    B -->|Nie| D[Odrzucenie roszczenia<br>Podajemy uzasadnienie odmowy<br>Wysyłamy e-mail z odmową<br>Kończymy]\n    C --> E[Wniosek zostaje rozpatrzony]\n    E --> F[Zapada decyzja, czy roszczenie spełnia wymagania]\n    F -->|Tak| G[Rozszczenie jest akceptowane<br>Wysyłamy e-mail z akceptacją<br>Kończymy]\n    F -->|Nie| D",
+      "render_error": "",
+      "score": {
+        "mermaid_only": false,
+        "fenced": true,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8571428571428571,
+          "recall": 0.4,
+          "f1": 0.5454545454545455
+        },
+        "edge": {
+          "precision": 0.2857142857142857,
+          "recall": 0.125,
+          "f1": 0.17391304347826086
+        },
+        "shape_acc": 0.8333333333333334,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Klient podaje dane osobowe",
+            "reference_label": "Podaj dane osobowe",
+            "method": "embedding",
+            "similarity": 0.7963,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "System sprawdza, czy polisa jest ważna",
+            "reference_label": "Czy polisa jest ważna?",
+            "method": "embedding",
+            "similarity": 0.6897,
+            "matched": false
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Klient składa formularz roszczenia",
+            "reference_label": "Złóż formularz roszczenia",
+            "method": "embedding",
+            "similarity": 0.8371,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "K",
+            "predicted_label": "Odrzucenie roszczenia Podajemy uzasadnienie odmowy Wysyłamy e-mail z odmową Kończymy",
+            "reference_label": "Wyślij e-mail z odmową",
+            "method": "embedding",
+            "similarity": 0.7368,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Wniosek zostaje rozpatrzony",
+            "reference_label": "Rozpatrz wniosek",
+            "method": "embedding",
+            "similarity": 0.8093,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Zapada decyzja, czy roszczenie spełnia wymagania",
+            "reference_label": "Czy roszczenie spełnia wymagania?",
+            "method": "embedding",
+            "similarity": 0.8101,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "H",
+            "predicted_label": "Rozszczenie jest akceptowane Wysyłamy e-mail z akceptacją Kończymy",
+            "reference_label": "Wyślij e-mail z akceptacją",
+            "method": "embedding",
+            "similarity": 0.7489,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0011",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Wczytujemy plik CSV i sprawdzamy, czy dane są poprawne. Jeśli tak, przetwarzamy dane CSV, zapisujemy je w bazie danych i kończymy. Jeśli nie, obsługujemy błędy, zapisujemy je w logu, pokazujemy użytkownikowi błędne wiersze i zapisujemy te wiersze. Użytkownik przegląda je i poprawia, po czym ponawiamy import, czyli wracamy do wczytania pliku CSV.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Wczytaj plik CSV]\n B --> C{Czy dane CSV są poprawne?}\n C -->|Tak| D[Przetwórz dane CSV]\n D --> E[Zapisz w bazie danych]\n E --> Z([Koniec])\n C -->|Nie| F[Obsłuż błędy]\n F --> G[Zapisz błędy w logu]\n G --> H[Pokaż użytkownikowi błędne wiersze]\n H --> I[Zapisz błędne wiersze]\n I --> J[Przejrzyj i popraw błędne wiersze]\n J --> K[Ponów import]\n K --> B\nZ([Koniec])",
+      "raw_output": "flowchart TD\n    A[Wczytujemy plik CSV] --> B[Sprawdzamy, czy dane są poprawne]\n    B -->|Tak| C[Przetwarzamy dane CSV]\n    C --> D[Zapisujemy dane w bazie danych]\n    D --> E[Kończymy]\n    B -->|Nie| F[Obsługujemy błędy]\n    F --> G[Zapisujemy błędy w logu]\n    F --> H[Pokazujemy użytkownikowi błędne wiersze]\n    F --> I[Zapisujemy błędy wiersze]\n    H --> J[Użytkownik przegląda i poprawia błędy]\n    J --> A[Wracamy do wczytania pliku CSV]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 166,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 24.55,
+      "code": "flowchart TD\n    A[Wczytujemy plik CSV] --> B[Sprawdzamy, czy dane są poprawne]\n    B -->|Tak| C[Przetwarzamy dane CSV]\n    C --> D[Zapisujemy dane w bazie danych]\n    D --> E[Kończymy]\n    B -->|Nie| F[Obsługujemy błędy]\n    F --> G[Zapisujemy błędy w logu]\n    F --> H[Pokazujemy użytkownikowi błędne wiersze]\n    F --> I[Zapisujemy błędy wiersze]\n    H --> J[Użytkownik przegląda i poprawia błędy]\n    J --> A[Wracamy do wczytania pliku CSV]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.8181818181818182
+        },
+        "edge": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454
+        },
+        "shape_acc": 0.7777777777777778,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Wracamy do wczytania pliku CSV",
+            "reference_label": "Wczytaj plik CSV",
+            "method": "embedding",
+            "similarity": 0.8299,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy dane są poprawne",
+            "reference_label": "Czy dane CSV są poprawne?",
+            "method": "embedding",
+            "similarity": 0.7346,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przetwarzamy dane CSV",
+            "reference_label": "Przetwórz dane CSV",
+            "method": "embedding",
+            "similarity": 0.8501,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Zapisujemy dane w bazie danych",
+            "reference_label": "Zapisz w bazie danych",
+            "method": "embedding",
+            "similarity": 0.8906,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "Z",
+            "predicted_label": "Kończymy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.751,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Obsługujemy błędy",
+            "reference_label": "Obsłuż błędy",
+            "method": "embedding",
+            "similarity": 0.8174,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Zapisujemy błędy w logu",
+            "reference_label": "Zapisz błędy w logu",
+            "method": "embedding",
+            "similarity": 0.9266,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Pokazujemy użytkownikowi błędne wiersze",
+            "reference_label": "Pokaż użytkownikowi błędne wiersze",
+            "method": "embedding",
+            "similarity": 0.9044,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "I",
+            "predicted_label": "Zapisujemy błędy wiersze",
+            "reference_label": "Zapisz błędne wiersze",
+            "method": "embedding",
+            "similarity": 0.8519,
+            "matched": true
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "J",
+            "predicted_label": "Użytkownik przegląda i poprawia błędy",
+            "reference_label": "Przejrzyj i popraw błędne wiersze",
+            "method": "embedding",
+            "similarity": 0.6538,
+            "matched": false
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0012",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Najpierw zbieramy szczegóły i sprawdzamy, czy priorytet jest wysoki. Jeśli tak, tworzymy nowe zgłoszenie i kończymy. Jeśli nie, segregujemy zgłoszenia i sprawdzamy, czy zgłoszenie było już wcześniej przypisane. Jeśli było, przypisujemy je ponownie, a jeśli nie, przypisujemy je do programisty. W obu przypadkach proces się kończy.",
+      "expected_mermaid": "flowchart TD\nA([Start]) --> B[Zbierz szczegóły]\nB --> C{Czy priorytet jest wysoki?}\nC -->|Tak| D[Utwórz nowe zgłoszenie]\nD --> Z([Koniec])\nC -->|Nie| E[Posegreguj zgłoszenia]\nE --> F{Czy było już przypisane?}\nF -->|Tak| G[Przypisz zgłoszenie ponownie]\nG --> Z([Koniec])\nF -->|Nie| H[Przypisz do programisty]\nH --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Zbieramy szczegóły] --> B[Sprawdzamy, czy priorytet jest wysoki]\n    B -->|Tak| C[Tworzymy nowe zgłoszenie]\n    C --> D[Kończymy]\n    B -->|Nie| E[Segregujemy zgłoszenia]\n    E --> F[Sprawdzamy, czy zgłoszenie było już wcześniej przypisane]\n    F -->|Tak| G[Przypisujemy je ponownie]\n    G --> D\n    F -->|Nie| H[Przypisujemy je do programisty]\n    H --> D",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 146,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 21.32,
+      "code": "flowchart TD\n    A[Zbieramy szczegóły] --> B[Sprawdzamy, czy priorytet jest wysoki]\n    B -->|Tak| C[Tworzymy nowe zgłoszenie]\n    C --> D[Kończymy]\n    B -->|Nie| E[Segregujemy zgłoszenia]\n    E --> F[Sprawdzamy, czy zgłoszenie było już wcześniej przypisane]\n    F -->|Tak| G[Przypisujemy je ponownie]\n    G --> D\n    F -->|Nie| H[Przypisujemy je do programisty]\n    H --> D",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526316
+        },
+        "shape_acc": 0.625,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Zbieramy szczegóły",
+            "reference_label": "Zbierz szczegóły",
+            "method": "embedding",
+            "similarity": 0.8295,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy priorytet jest wysoki",
+            "reference_label": "Czy priorytet jest wysoki?",
+            "method": "embedding",
+            "similarity": 0.8983,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Tworzymy nowe zgłoszenie",
+            "reference_label": "Utwórz nowe zgłoszenie",
+            "method": "embedding",
+            "similarity": 0.9021,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "Z",
+            "predicted_label": "Kończymy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.751,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Segregujemy zgłoszenia",
+            "reference_label": "Posegreguj zgłoszenia",
+            "method": "embedding",
+            "similarity": 0.8702,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Sprawdzamy, czy zgłoszenie było już wcześniej przypisane",
+            "reference_label": "Czy było już przypisane?",
+            "method": "embedding",
+            "similarity": 0.7549,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Przypisujemy je ponownie",
+            "reference_label": "Przypisz zgłoszenie ponownie",
+            "method": "embedding",
+            "similarity": 0.7964,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Przypisujemy je do programisty",
+            "reference_label": "Przypisz do programisty",
+            "method": "embedding",
+            "similarity": 0.8375,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0013",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "System tworzy link do pobrania i sprawdza, czy użytkownik jest zalogowany. Zalogowanemu wysyła link do pobrania e-mailem, a niezalogowanego przekierowuje na stronę logowania. Potem proces się kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Utwórz link do pobrania]\n B --> C{Czy użytkownik jest zalogowany?}\n C -->|Tak| D[Wyślij link do pobrania e-mailem]\n C -->|Nie| E[Przekieruj na stronę logowania]\n D --> Z([Koniec])\n E --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[System tworzy link do pobrania] --> B{Czy użytkownik jest zalogowany?}\n    B -- Tak --> C[Zalogowanemu wysyła link do pobrania e-mailem]\n    B -- Nie --> D[Przekierowuje niezalogowanego na stronę logowania]\n    C --> E[Koniec]\n    D --> E",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 89,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 13.22,
+      "code": "flowchart TD\n    A[System tworzy link do pobrania] --> B{Czy użytkownik jest zalogowany?}\n    B -- Tak --> C[Zalogowanemu wysyła link do pobrania e-mailem]\n    B -- Nie --> D[Przekierowuje niezalogowanego na stronę logowania]\n    C --> E[Koniec]\n    D --> E",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "edge": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "shape_acc": 0.8,
+        "node_pairs": [
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy użytkownik jest zalogowany?",
+            "reference_label": "Czy użytkownik jest zalogowany?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "System tworzy link do pobrania",
+            "reference_label": "Utwórz link do pobrania",
+            "method": "embedding",
+            "similarity": 0.7568,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Zalogowanemu wysyła link do pobrania e-mailem",
+            "reference_label": "Wyślij link do pobrania e-mailem",
+            "method": "embedding",
+            "similarity": 0.7261,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Przekierowuje niezalogowanego na stronę logowania",
+            "reference_label": "Przekieruj na stronę logowania",
+            "method": "embedding",
+            "similarity": 0.7416,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0014",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Na początku sprawdzamy, czy kwota zwrotu przekracza limit. Jeśli tak, pytamy, czy klient jest VIP-em. Dla klienta VIP zwrot zostaje zatwierdzony, a dla zwykłego klienta zwrot również zostaje zatwierdzony, ale jako osobny wynik. Oba wyniki kończą proces.",
+      "expected_mermaid": "flowchart TD\nA([Start]) --> B[Sprawdź, czy kwota zwrotu przekracza limit]\nB -->|Tak| C{Czy klient jest VIP-em?}\nC -->|Tak| D[Zwrot dla klienta VIP zatwierdzony]\nD --> Z([Koniec])\nC -->|Nie| E[Zwrot dla zwykłego klienta zatwierdzony]\nE --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Sprawdzamy, czy kwota zwrotu przekracza limit] -->|Tak| B[Pytamy, czy klient jest VIP-em]\n    A -->|Nie| C[Proces kończy się]\n    B -->|Tak| D[Zwrot zatwierdzony dla VIP]\n    B -->|Nie| E[Zwrot zatwierdzony dla zwykłego klienta jako osobny wynik]\n    D --> F[Proces kończy się]\n    E --> F[Proces kończy się]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 125,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 19.68,
+      "code": "flowchart TD\n    A[Sprawdzamy, czy kwota zwrotu przekracza limit] -->|Tak| B[Pytamy, czy klient jest VIP-em]\n    A -->|Nie| C[Proces kończy się]\n    B -->|Tak| D[Zwrot zatwierdzony dla VIP]\n    B -->|Nie| E[Zwrot zatwierdzony dla zwykłego klienta jako osobny wynik]\n    D --> F[Proces kończy się]\n    E --> F[Proces kończy się]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334
+        },
+        "edge": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "shape_acc": 0.6,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Sprawdzamy, czy kwota zwrotu przekracza limit",
+            "reference_label": "Sprawdź, czy kwota zwrotu przekracza limit",
+            "method": "embedding",
+            "similarity": 0.9686,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Pytamy, czy klient jest VIP-em",
+            "reference_label": "Czy klient jest VIP-em?",
+            "method": "embedding",
+            "similarity": 0.9147,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "Z",
+            "predicted_label": "Proces kończy się",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7409,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "D",
+            "predicted_label": "Zwrot zatwierdzony dla VIP",
+            "reference_label": "Zwrot dla klienta VIP zatwierdzony",
+            "method": "embedding",
+            "similarity": 0.9351,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Zwrot zatwierdzony dla zwykłego klienta jako osobny wynik",
+            "reference_label": "Zwrot dla zwykłego klienta zatwierdzony",
+            "method": "embedding",
+            "similarity": 0.8158,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "A",
+            "predicted_label": "Proces kończy się",
+            "reference_label": "Start",
+            "method": "embedding",
+            "similarity": 0.5041,
+            "matched": false
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0015",
+      "diagram_type": "flowchart",
+      "difficulty": "hard",
+      "description_style": null,
+      "description": "Przyjmujemy wniosek urlopowy i sprawdzamy, czy rodzaj urlopu jest zatwierdzony. Jeśli tak, zatwierdzamy wniosek i kończymy. Jeśli nie, pytamy, czy pracownik ma przełożonego. Jeśli ma, pytamy, czy przełożony się zgadza. Zgoda przełożonego oznacza zatwierdzenie wniosku i koniec. Bez niej sprawdzamy, czy kierownik wyraził zgodę: jeśli tak, wniosek jest zatwierdzany. Jeśli nie, sprawdzamy jeszcze, czy jest zgoda działu wyższego szczebla. Gdy jest, zatwierdzamy wniosek, a gdy jej nie ma, odrzucamy wniosek urlopowy. Każde zatwierdzenie to osobny krok w swojej gałęzi, a wszystkie ścieżki prowadzą do końca.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Przyjmij wniosek urlopowy]\n B --> C{Czy rodzaj urlopu jest zatwierdzony?}\n C -->|Tak| D[Zatwierdź wniosek urlopowy]\n D --> Z([Koniec])\n C -->|Nie| E{Czy masz przełożonego?}\n E -->|Tak| F{Czy przełożony się zgadza?}\n F -->|Tak| G[Zatwierdź wniosek urlopowy]\n G --> Z([Koniec])\n F -->|Nie| H{Czy kierownik wyraził zgodę?}\n H -->|Tak| I[Zatwierdź wniosek urlopowy]\n I --> Z([Koniec])\n H -->|Nie| J{Czy jest zgoda działu wyższego szczebla?}\n J -->|Tak| K[Zatwierdź wniosek urlopowy]\n K --> Z([Koniec])\n J -->|Nie| L[Odrzuć wniosek urlopowy]\n L --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Przyjmujemy wniosek urlopowy] --> B{Czy rodzaj urlopu jest zatwierdzony?}\n    B -- Tak --> C[Zatwierdzamy wniosek]\n    B -- Nie --> D{Czy pracownik ma przełożonego?}\n    D -- Tak --> E{Czy przełożony się zgadza?}\n    E -- Tak --> C\n    E -- Nie --> F{Czy kierownik wyraził zgodę?}\n    F -- Tak --> C\n    F -- Nie --> G{Czy jest zgoda działu wyższego szczebla?}\n    G -- Tak --> C\n    G -- Nie --> H[Odrzucamy wniosek urlopowy]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 176,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 31.17,
+      "code": "flowchart TD\n    A[Przyjmujemy wniosek urlopowy] --> B{Czy rodzaj urlopu jest zatwierdzony?}\n    B -- Tak --> C[Zatwierdzamy wniosek]\n    B -- Nie --> D{Czy pracownik ma przełożonego?}\n    D -- Tak --> E{Czy przełożony się zgadza?}\n    E -- Tak --> C\n    E -- Nie --> F{Czy kierownik wyraził zgodę?}\n    F -- Tak --> C\n    F -- Nie --> G{Czy jest zgoda działu wyższego szczebla?}\n    G -- Tak --> C\n    G -- Nie --> H[Odrzucamy wniosek urlopowy]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.6153846153846154,
+          "f1": 0.761904761904762
+        },
+        "edge": {
+          "precision": 0.7,
+          "recall": 0.4375,
+          "f1": 0.5384615384615384
+        },
+        "shape_acc": 1.0,
+        "node_pairs": [
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy rodzaj urlopu jest zatwierdzony?",
+            "reference_label": "Czy rodzaj urlopu jest zatwierdzony?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Czy przełożony się zgadza?",
+            "reference_label": "Czy przełożony się zgadza?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "H",
+            "predicted_label": "Czy kierownik wyraził zgodę?",
+            "reference_label": "Czy kierownik wyraził zgodę?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "J",
+            "predicted_label": "Czy jest zgoda działu wyższego szczebla?",
+            "reference_label": "Czy jest zgoda działu wyższego szczebla?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Przyjmujemy wniosek urlopowy",
+            "reference_label": "Przyjmij wniosek urlopowy",
+            "method": "embedding",
+            "similarity": 0.9184,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Zatwierdzamy wniosek",
+            "reference_label": "Zatwierdź wniosek urlopowy",
+            "method": "embedding",
+            "similarity": 0.7855,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Czy pracownik ma przełożonego?",
+            "reference_label": "Czy masz przełożonego?",
+            "method": "embedding",
+            "similarity": 0.8944,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "L",
+            "predicted_label": "Odrzucamy wniosek urlopowy",
+            "reference_label": "Odrzuć wniosek urlopowy",
+            "method": "embedding",
+            "similarity": 0.9325,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0016",
+      "diagram_type": "flowchart",
+      "difficulty": "hard",
+      "description_style": null,
+      "description": "Klient przegląda obecny plan i ustalamy, czy chodzi o zmianę na niższy plan. Jeśli nie, klient wybiera nowy plan, aktualizujemy dane subskrypcji i przychodzi potwierdzenie. Pytamy, czy klient otrzymał potwierdzenie: jeśli tak, to koniec, a jeśli nie, kontaktuje się z pomocą techniczną i wracamy do tego pytania. Jeśli to zmiana na niższy plan, klient przegląda warunki takiej zmiany, potwierdza ją i aktualizujemy dane subskrypcji (osobny krok). Pytamy, czy klient potwierdził: jeśli tak, to koniec, a jeśli nie, kontaktuje się z pomocą techniczną (znów osobny krok) i wracamy do tego pytania.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Przejrzyj obecny plan]\n B --> C{Czy to zmiana na niższy plan?}\n C -->|Nie| D[Wybierz nowy plan]\n D --> E[Zaktualizuj dane subskrypcji]\n E --> F[Otrzymano potwierdzenie]\n F --> G{Czy otrzymałeś potwierdzenie?}\n G -->|Tak| Z([Koniec])\n G -->|Nie| H[Skontaktuj się z pomocą techniczną]\n H --> G\n C -->|Tak| I[Przejrzyj warunki zmiany na niższy plan]\n I --> J[Potwierdź zmianę na niższy plan]\n J --> K[Zaktualizuj dane subskrypcji]\n K --> L{Czy potwierdziłeś?}\n L -->|Tak| Z([Koniec])\n L -->|Nie| M[Skontaktuj się z pomocą techniczną]\n M --> L",
+      "raw_output": "flowchart TD\n    A[Klient przegląda obecny plan] --> B{Czy chodzi o zmianę na niższy plan?}\n    B -- Nie --> C[Klient wybiera nowy plan]\n    C --> D[Actualizujemy dane subskrypcji]\n    D --> E[Potwierdzenie]\n    E --> F{Czy klient otrzymał potwierdzenie?}\n    F -- Tak --> G[Koniec]\n    F -- Nie --> H[Kontakt z pomocą techniczną]\n    H --> F\n\n    B -- Tak --> I[Klient przegląda warunki zmiany na niższy plan]\n    I --> J[Klient potwierdza zmianę]\n    J --> K[Actualizujemy dane subskrypcji]\n    K --> L{Czy klient potwierdził?}\n    L -- Tak --> M[Koniec]\n    L -- Nie --> N[Kontakt z pomocą techniczną]\n    N --> L",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 219,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 38.73,
+      "code": "flowchart TD\n    A[Klient przegląda obecny plan] --> B{Czy chodzi o zmianę na niższy plan?}\n    B -- Nie --> C[Klient wybiera nowy plan]\n    C --> D[Actualizujemy dane subskrypcji]\n    D --> E[Potwierdzenie]\n    E --> F{Czy klient otrzymał potwierdzenie?}\n    F -- Tak --> G[Koniec]\n    F -- Nie --> H[Kontakt z pomocą techniczną]\n    H --> F\n\n    B -- Tak --> I[Klient przegląda warunki zmiany na niższy plan]\n    I --> J[Klient potwierdza zmianę]\n    J --> K[Actualizujemy dane subskrypcji]\n    K --> L{Czy klient potwierdził?}\n    L -- Tak --> M[Koniec]\n    L -- Nie --> N[Kontakt z pomocą techniczną]\n    N --> L",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571
+        },
+        "edge": {
+          "precision": 0.8,
+          "recall": 0.75,
+          "f1": 0.7741935483870969
+        },
+        "shape_acc": 0.9166666666666666,
+        "node_pairs": [
+          {
+            "predicted_id": "G",
+            "reference_id": "Z",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Klient przegląda obecny plan",
+            "reference_label": "Przejrzyj obecny plan",
+            "method": "embedding",
+            "similarity": 0.7925,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy chodzi o zmianę na niższy plan?",
+            "reference_label": "Czy to zmiana na niższy plan?",
+            "method": "embedding",
+            "similarity": 0.9805,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Klient wybiera nowy plan",
+            "reference_label": "Wybierz nowy plan",
+            "method": "embedding",
+            "similarity": 0.7967,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Actualizujemy dane subskrypcji",
+            "reference_label": "Zaktualizuj dane subskrypcji",
+            "method": "embedding",
+            "similarity": 0.8972,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "Potwierdzenie",
+            "reference_label": "Otrzymano potwierdzenie",
+            "method": "embedding",
+            "similarity": 0.8431,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Czy klient otrzymał potwierdzenie?",
+            "reference_label": "Czy otrzymałeś potwierdzenie?",
+            "method": "embedding",
+            "similarity": 0.9204,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Kontakt z pomocą techniczną",
+            "reference_label": "Skontaktuj się z pomocą techniczną",
+            "method": "embedding",
+            "similarity": 0.9299,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "I",
+            "predicted_label": "Klient przegląda warunki zmiany na niższy plan",
+            "reference_label": "Przejrzyj warunki zmiany na niższy plan",
+            "method": "embedding",
+            "similarity": 0.8272,
+            "matched": true
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "J",
+            "predicted_label": "Klient potwierdza zmianę",
+            "reference_label": "Potwierdź zmianę na niższy plan",
+            "method": "embedding",
+            "similarity": 0.6807,
+            "matched": false
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "K",
+            "predicted_label": "Actualizujemy dane subskrypcji",
+            "reference_label": "Zaktualizuj dane subskrypcji",
+            "method": "embedding",
+            "similarity": 0.8972,
+            "matched": true
+          },
+          {
+            "predicted_id": "L",
+            "reference_id": "L",
+            "predicted_label": "Czy klient potwierdził?",
+            "reference_label": "Czy potwierdziłeś?",
+            "method": "embedding",
+            "similarity": 0.8127,
+            "matched": true
+          },
+          {
+            "predicted_id": "M",
+            "reference_id": "A",
+            "predicted_label": "Koniec",
+            "reference_label": "Start",
+            "method": "embedding",
+            "similarity": 0.5577,
+            "matched": false
+          },
+          {
+            "predicted_id": "N",
+            "reference_id": "M",
+            "predicted_label": "Kontakt z pomocą techniczną",
+            "reference_label": "Skontaktuj się z pomocą techniczną",
+            "method": "embedding",
+            "similarity": 0.9299,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0017",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Łączymy się z bazą danych i sprawdzamy, czy kopia zapasowa się powiodła. Jeśli tak, przeprowadzamy weryfikację i przy wyniku pozytywnym przechodzimy do pytania, czy weryfikacja się powiodła. Jeśli kopia się nie powiodła, od razu przechodzimy do tego samego pytania. Gdy weryfikacja się powiodła, proces się kończy.",
+      "expected_mermaid": "flowchart TD\nA([Start])\nB[Połącz się z bazą danych]\nC{Czy kopia zapasowa się powiodła?}\nD[Przeprowadź weryfikację]\nE{Czy weryfikacja się powiodła?}\nZ([Koniec])\n\n A --> B\n B --> C\n C -->|Tak| D\n C -->|Nie| E\n D -->|Tak| E\n E -->|Tak| Z",
+      "raw_output": "flowchart TD\n    A[Łączymy się z bazą danych] --> B[Sprawdzamy, czy kopia zapasowa się powiodła]\n    B -->|Tak| C[Przeprowadzamy weryfikację]\n    C --> D[Pytanie: czy weryfikacja się powiodła?]\n    D -->|Tak| E[Proces się kończy]\n    D -->|Nie| B\n    B -->|Nie| D",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 110,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 18.45,
+      "code": "flowchart TD\n    A[Łączymy się z bazą danych] --> B[Sprawdzamy, czy kopia zapasowa się powiodła]\n    B -->|Tak| C[Przeprowadzamy weryfikację]\n    C --> D[Pytanie: czy weryfikacja się powiodła?]\n    D -->|Tak| E[Proces się kończy]\n    D -->|Nie| B\n    B -->|Nie| D",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "edge": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334
+        },
+        "shape_acc": 0.4,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Łączymy się z bazą danych",
+            "reference_label": "Połącz się z bazą danych",
+            "method": "embedding",
+            "similarity": 0.8801,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy kopia zapasowa się powiodła",
+            "reference_label": "Czy kopia zapasowa się powiodła?",
+            "method": "embedding",
+            "similarity": 0.8509,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przeprowadzamy weryfikację",
+            "reference_label": "Przeprowadź weryfikację",
+            "method": "embedding",
+            "similarity": 0.8731,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Pytanie: czy weryfikacja się powiodła?",
+            "reference_label": "Czy weryfikacja się powiodła?",
+            "method": "embedding",
+            "similarity": 0.9659,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "Z",
+            "predicted_label": "Proces się kończy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7352,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0018",
+      "diagram_type": "flowchart",
+      "difficulty": "hard",
+      "description_style": null,
+      "description": "Najpierw rozpoznajemy prośbę użytkownika i sprawdzamy, czy to zapytanie. Jeśli tak, tworzymy zapytanie wyszukiwania, przeszukujemy bazę danych, pobieramy i przetwarzamy wyniki, klasyfikujemy typ odpowiedzi, generujemy odpowiedź e-mail, planujemy wysyłkę e-maila i kończymy zadanie. Potem sprawdzamy, czy potrzebny jest dalszy kontakt. Jeśli tak, planujemy go, zapisujemy jego szczegóły, przechodzimy do kroku o nazwie Koniec i proces się kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Rozpoznaj prośbę użytkownika]\n B --> C{Czy to zapytanie?}\n C -->|Tak| D[Utwórz zapytanie wyszukiwania]\n D --> E[Przeszukaj bazę danych]\n E --> F[Pobierz i przetwórz wyniki]\n F --> G[Sklasyfikuj typ odpowiedzi]\n G --> H[Wygeneruj odpowiedź e-mail]\n H --> I[Zaplanuj wysyłkę e-maila]\n I --> J[Zakończ zadanie]\n J --> K{Czy potrzebny jest dalszy kontakt?}\n K -->|Tak| L[Zaplanuj dalszy kontakt]\n L --> M[Zapisz szczegóły dalszego kontaktu]\n M --> N[Koniec]\n N --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[rozpoznajemy prośbę użytkownika] --> B{czy to zapytanie?}\n    B -- tak --> C[tworzymy zapytanie wyszukiwania]\n    C --> D[przeszukujemy bazę danych]\n    D --> E[pobieramy i przetwarzamy wyniki]\n    E --> F[klasyfikujemy typ odpowiedzi]\n    F --> G[generujemy odpowiedź e-mail]\n    G --> H[planujemy wysyłkę e-maila]\n    H --> I[koniec zadania]\n    I --> J{czy potrzebny jest dalszy kontakt?}\n    J -- tak --> K[planujemy dalszy kontakt]\n    K --> L[zapisujemy szczegóły]\n    L --> M[przechodzimy do Koniec]\n    M --> N[Koniec]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 197,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 32.96,
+      "code": "flowchart TD\n    A[rozpoznajemy prośbę użytkownika] --> B{czy to zapytanie?}\n    B -- tak --> C[tworzymy zapytanie wyszukiwania]\n    C --> D[przeszukujemy bazę danych]\n    D --> E[pobieramy i przetwarzamy wyniki]\n    E --> F[klasyfikujemy typ odpowiedzi]\n    F --> G[generujemy odpowiedź e-mail]\n    G --> H[planujemy wysyłkę e-maila]\n    H --> I[koniec zadania]\n    I --> J{czy potrzebny jest dalszy kontakt?}\n    J -- tak --> K[planujemy dalszy kontakt]\n    K --> L[zapisujemy szczegóły]\n    L --> M[przechodzimy do Koniec]\n    M --> N[Koniec]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104
+        },
+        "edge": {
+          "precision": 0.8461538461538461,
+          "recall": 0.7857142857142857,
+          "f1": 0.8148148148148148
+        },
+        "shape_acc": 0.9285714285714286,
+        "node_pairs": [
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "czy to zapytanie?",
+            "reference_label": "Czy to zapytanie?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "K",
+            "predicted_label": "czy potrzebny jest dalszy kontakt?",
+            "reference_label": "Czy potrzebny jest dalszy kontakt?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "N",
+            "reference_id": "N",
+            "predicted_label": "Koniec",
+            "reference_label": "Koniec",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "rozpoznajemy prośbę użytkownika",
+            "reference_label": "Rozpoznaj prośbę użytkownika",
+            "method": "embedding",
+            "similarity": 0.915,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "tworzymy zapytanie wyszukiwania",
+            "reference_label": "Utwórz zapytanie wyszukiwania",
+            "method": "embedding",
+            "similarity": 0.8781,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "przeszukujemy bazę danych",
+            "reference_label": "Przeszukaj bazę danych",
+            "method": "embedding",
+            "similarity": 0.8372,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "F",
+            "predicted_label": "pobieramy i przetwarzamy wyniki",
+            "reference_label": "Pobierz i przetwórz wyniki",
+            "method": "embedding",
+            "similarity": 0.8371,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "klasyfikujemy typ odpowiedzi",
+            "reference_label": "Sklasyfikuj typ odpowiedzi",
+            "method": "embedding",
+            "similarity": 0.8885,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "H",
+            "predicted_label": "generujemy odpowiedź e-mail",
+            "reference_label": "Wygeneruj odpowiedź e-mail",
+            "method": "embedding",
+            "similarity": 0.8683,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "I",
+            "predicted_label": "planujemy wysyłkę e-maila",
+            "reference_label": "Zaplanuj wysyłkę e-maila",
+            "method": "embedding",
+            "similarity": 0.8771,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "J",
+            "predicted_label": "koniec zadania",
+            "reference_label": "Zakończ zadanie",
+            "method": "embedding",
+            "similarity": 0.8017,
+            "matched": true
+          },
+          {
+            "predicted_id": "K",
+            "reference_id": "L",
+            "predicted_label": "planujemy dalszy kontakt",
+            "reference_label": "Zaplanuj dalszy kontakt",
+            "method": "embedding",
+            "similarity": 0.8705,
+            "matched": true
+          },
+          {
+            "predicted_id": "L",
+            "reference_id": "M",
+            "predicted_label": "zapisujemy szczegóły",
+            "reference_label": "Zapisz szczegóły dalszego kontaktu",
+            "method": "embedding",
+            "similarity": 0.7567,
+            "matched": true
+          },
+          {
+            "predicted_id": "M",
+            "reference_id": "Z",
+            "predicted_label": "przechodzimy do Koniec",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.773,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0019",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Klient dokonuje zakupu. Jeśli tak, sprawdzamy, czy produkt cyfrowy jest dostępny. Gdy jest, pobieranie się rozpoczyna, potem się kończy i proces jest zakończony. Gdy nie jest, klient kontaktuje się z obsługą, pojawia się błąd przetwarzania płatności, klient kontaktuje się z obsługą po raz drugi (osobny krok) i proces się kończy.",
+      "expected_mermaid": "flowchart TD\nA([Start]) --> B[Klient dokonuje zakupu]\nB -->|Tak| C{Czy produkt cyfrowy jest dostępny?}\nC -->|Tak| D[Pobieranie się rozpoczyna]\nD --> E[Pobieranie zakończone]\nE --> Z([Koniec])\nC -->|Nie| F[Skontaktuj się z obsługą]\nF --> G[Błąd przetwarzania płatności]\nG --> H[Skontaktuj się z obsługą]\nH --> Z([Koniec])",
+      "raw_output": "```mermaid\nflowchart TD\n    A[Klient dokonuje zakupu] --> B{Czy produkt cyfrowy jest dostępny?}\n    B -- Tak --> C[Pobieranie się rozpoczyna]\n    C --> D[Pobieranie się kończy]\n    D --> E[Zakończenie procesu]\n    B -- Nie --> F[Błąd przetwarzania płatności]\n    F --> G[Klient kontaktuje się z obsługą]\n    G --> H[Klient kontaktuje się z obsługą po raz drugi]\n    H --> I[Zakończenie procesu]\n```",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 135,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 23.29,
+      "code": "flowchart TD\n    A[Klient dokonuje zakupu] --> B{Czy produkt cyfrowy jest dostępny?}\n    B -- Tak --> C[Pobieranie się rozpoczyna]\n    C --> D[Pobieranie się kończy]\n    D --> E[Zakończenie procesu]\n    B -- Nie --> F[Błąd przetwarzania płatności]\n    F --> G[Klient kontaktuje się z obsługą]\n    G --> H[Klient kontaktuje się z obsługą po raz drugi]\n    H --> I[Zakończenie procesu]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": false,
+        "fenced": true,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.7777777777777778,
+          "recall": 0.7777777777777778,
+          "f1": 0.7777777777777778
+        },
+        "edge": {
+          "precision": 0.5,
+          "recall": 0.4444444444444444,
+          "f1": 0.47058823529411764
+        },
+        "shape_acc": 0.8571428571428571,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Klient dokonuje zakupu",
+            "reference_label": "Klient dokonuje zakupu",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Czy produkt cyfrowy jest dostępny?",
+            "reference_label": "Czy produkt cyfrowy jest dostępny?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Pobieranie się rozpoczyna",
+            "reference_label": "Pobieranie się rozpoczyna",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "G",
+            "predicted_label": "Błąd przetwarzania płatności",
+            "reference_label": "Błąd przetwarzania płatności",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "E",
+            "predicted_label": "Pobieranie się kończy",
+            "reference_label": "Pobieranie zakończone",
+            "method": "embedding",
+            "similarity": 0.7411,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "Z",
+            "predicted_label": "Zakończenie procesu",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7283,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "F",
+            "predicted_label": "Klient kontaktuje się z obsługą",
+            "reference_label": "Skontaktuj się z obsługą",
+            "method": "embedding",
+            "similarity": 0.7921,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Klient kontaktuje się z obsługą po raz drugi",
+            "reference_label": "Skontaktuj się z obsługą",
+            "method": "embedding",
+            "similarity": 0.6811,
+            "matched": false
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "A",
+            "predicted_label": "Zakończenie procesu",
+            "reference_label": "Start",
+            "method": "embedding",
+            "similarity": 0.5349,
+            "matched": false
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0020",
+      "diagram_type": "flowchart",
+      "difficulty": "hard",
+      "description_style": null,
+      "description": "Pobieramy dane logowania użytkownika i sprawdzamy, czy jest uwierzytelniony. Jeśli tak, weryfikujemy kwotę transakcji i sprawdzamy, czy transakcja mieści się w limitach. Jeśli tak, sprawdzamy historię oszustw i ustalamy, czy transakcja jest oznaczona do weryfikacji. Oznaczoną transakcję odrzucamy, a nieoznaczoną akceptujemy. W obu przypadkach proces się kończy.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Pobierz dane logowania użytkownika]\n B --> C{Czy użytkownik jest uwierzytelniony?}\n C -->|Tak| D[Zweryfikuj kwotę transakcji]\n D --> E{Czy transakcja mieści się w limitach?}\n E -->|Tak| F[Sprawdź historię oszustw]\n F --> G{Czy transakcja jest oznaczona do weryfikacji?}\n G -->|Tak| H[Odrzuć transakcję]\n G -->|Nie| I[Zaakceptuj transakcję]\n H --> Z([Koniec])\n I --> Z([Koniec])",
+      "raw_output": "flowchart TD\n    A[Pobieramy dane logowania użytkownika] --> B[Sprawdzamy, czy jest uwierzytelniony]\n    B -->|Tak| C[Weryfikujemy kwotę transakcji]\n    B -->|Nie| D[Proces się kończy]\n    C --> E[Sprawdzamy, czy transakcja mieści się w limitach]\n    E -->|Tak| F[Sprawdzamy historię oszustw]\n    E -->|Nie| D[Proces się kończy]\n    F --> G[Ustalamy, czy transakcja jest oznaczona do weryfikacji]\n    G -->|Tak| H[Odrzucamy transakcję]\n    G -->|Nie| I[Akceptujemy transakcję]\n    H --> J[Proces się kończy]\n    I --> J[Proces się kończy]",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 209,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 34.67,
+      "code": "flowchart TD\n    A[Pobieramy dane logowania użytkownika] --> B[Sprawdzamy, czy jest uwierzytelniony]\n    B -->|Tak| C[Weryfikujemy kwotę transakcji]\n    B -->|Nie| D[Proces się kończy]\n    C --> E[Sprawdzamy, czy transakcja mieści się w limitach]\n    E -->|Tak| F[Sprawdzamy historię oszustw]\n    E -->|Nie| D[Proces się kończy]\n    F --> G[Ustalamy, czy transakcja jest oznaczona do weryfikacji]\n    G -->|Tak| H[Odrzucamy transakcję]\n    G -->|Nie| I[Akceptujemy transakcję]\n    H --> J[Proces się kończy]\n    I --> J[Proces się kończy]",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        },
+        "edge": {
+          "precision": 0.6363636363636364,
+          "recall": 0.7,
+          "f1": 0.6666666666666666
+        },
+        "shape_acc": 0.5555555555555556,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Pobieramy dane logowania użytkownika",
+            "reference_label": "Pobierz dane logowania użytkownika",
+            "method": "embedding",
+            "similarity": 0.89,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy jest uwierzytelniony",
+            "reference_label": "Czy użytkownik jest uwierzytelniony?",
+            "method": "embedding",
+            "similarity": 0.8696,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Weryfikujemy kwotę transakcji",
+            "reference_label": "Zweryfikuj kwotę transakcji",
+            "method": "embedding",
+            "similarity": 0.9374,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "Z",
+            "predicted_label": "Proces się kończy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7352,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Sprawdzamy, czy transakcja mieści się w limitach",
+            "reference_label": "Czy transakcja mieści się w limitach?",
+            "method": "embedding",
+            "similarity": 0.8959,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Sprawdzamy historię oszustw",
+            "reference_label": "Sprawdź historię oszustw",
+            "method": "embedding",
+            "similarity": 0.9197,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Ustalamy, czy transakcja jest oznaczona do weryfikacji",
+            "reference_label": "Czy transakcja jest oznaczona do weryfikacji?",
+            "method": "embedding",
+            "similarity": 0.9127,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "H",
+            "predicted_label": "Odrzucamy transakcję",
+            "reference_label": "Odrzuć transakcję",
+            "method": "embedding",
+            "similarity": 0.9196,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "I",
+            "predicted_label": "Akceptujemy transakcję",
+            "reference_label": "Zaakceptuj transakcję",
+            "method": "embedding",
+            "similarity": 0.9058,
+            "matched": true
+          },
+          {
+            "predicted_id": "J",
+            "reference_id": "A",
+            "predicted_label": "Proces się kończy",
+            "reference_label": "Start",
+            "method": "embedding",
+            "similarity": 0.5085,
+            "matched": false
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0021",
+      "diagram_type": "flowchart",
+      "difficulty": "medium",
+      "description_style": null,
+      "description": "Po starcie wysyłamy e-mail z linkiem do resetu i sprawdzamy, czy użytkownik jest zweryfikowany. Jeśli tak, oznaczamy go jako zweryfikowanego. Następnie sprawdzamy, czy użytkownik kliknął link. Jeśli kliknął, resetujemy hasło, wylogowujemy użytkownika i kończymy. Jeśli nie kliknął, wracamy na sam początek.",
+      "expected_mermaid": "flowchart TD\nA([Start])\nB[Wyślij e-mail z linkiem do resetu]\nC{Czy użytkownik jest zweryfikowany?}\nD[Oznacz użytkownika jako zweryfikowanego]\nE{Czy użytkownik kliknął link?}\nF[Zresetuj hasło]\nG[Wyloguj użytkownika]\nZ([Koniec])\n\n A --> B\n B --> C\n C -->|Tak| D\n D --> E\n E -->|Tak| F\n E -->|Nie| A\n F --> G\n G --> Z",
+      "raw_output": "flowchart TD\n    A[Po starcie wysyłamy e-mail z linkiem do resetu] --> B[Sprawdzamy, czy użytkownik jest zweryfikowany]\n    B --> C{Czy użytkownik jest zweryfikowany?}\n    C -- Tak --> D[Oznaczamy go jako zweryfikowanego]\n    C -- Nie --> A\n    D --> E[Sprawdzamy, czy użytkownik kliknął link]\n    E --> F{Czy użytkownik kliknął link?}\n    F -- Tak --> G[Resetujemy hasło]\n    G --> H[Wylogowujemy użytkownika]\n    H --> I[Kończymy]\n    F -- Nie --> A",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 159,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 25.22,
+      "code": "flowchart TD\n    A[Po starcie wysyłamy e-mail z linkiem do resetu] --> B[Sprawdzamy, czy użytkownik jest zweryfikowany]\n    B --> C{Czy użytkownik jest zweryfikowany?}\n    C -- Tak --> D[Oznaczamy go jako zweryfikowanego]\n    C -- Nie --> A\n    D --> E[Sprawdzamy, czy użytkownik kliknął link]\n    E --> F{Czy użytkownik kliknął link?}\n    F -- Tak --> G[Resetujemy hasło]\n    G --> H[Wylogowujemy użytkownika]\n    H --> I[Kończymy]\n    F -- Nie --> A",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1": 0.823529411764706
+        },
+        "edge": {
+          "precision": 0.3,
+          "recall": 0.375,
+          "f1": 0.33333333333333326
+        },
+        "shape_acc": 0.8571428571428571,
+        "node_pairs": [
+          {
+            "predicted_id": "C",
+            "reference_id": "C",
+            "predicted_label": "Czy użytkownik jest zweryfikowany?",
+            "reference_label": "Czy użytkownik jest zweryfikowany?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "E",
+            "predicted_label": "Czy użytkownik kliknął link?",
+            "reference_label": "Czy użytkownik kliknął link?",
+            "method": "exact",
+            "similarity": 1.0,
+            "matched": true
+          },
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Po starcie wysyłamy e-mail z linkiem do resetu",
+            "reference_label": "Wyślij e-mail z linkiem do resetu",
+            "method": "embedding",
+            "similarity": 0.8439,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "D",
+            "predicted_label": "Sprawdzamy, czy użytkownik jest zweryfikowany",
+            "reference_label": "Oznacz użytkownika jako zweryfikowanego",
+            "method": "embedding",
+            "similarity": 0.8464,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "A",
+            "predicted_label": "Sprawdzamy, czy użytkownik kliknął link",
+            "reference_label": "Start",
+            "method": "embedding",
+            "similarity": 0.4774,
+            "matched": false
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "F",
+            "predicted_label": "Resetujemy hasło",
+            "reference_label": "Zresetuj hasło",
+            "method": "embedding",
+            "similarity": 0.897,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "G",
+            "predicted_label": "Wylogowujemy użytkownika",
+            "reference_label": "Wyloguj użytkownika",
+            "method": "embedding",
+            "similarity": 0.8605,
+            "matched": true
+          },
+          {
+            "predicted_id": "I",
+            "reference_id": "Z",
+            "predicted_label": "Kończymy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.751,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    },
+    {
+      "id": "pilot-flow-0022",
+      "diagram_type": "flowchart",
+      "difficulty": "hard",
+      "description_style": null,
+      "description": "Zbieramy dane i sprawdzamy, czy są czyste. Jeśli tak, przekształcamy je i sprawdzamy, czy są gotowe do załadowania. Jeśli tak, ładujemy dane do hurtowni i sprawdzamy, czy ładowanie się powiodło. Jeśli się powiodło, proces się kończy. Jeśli nie, zgłaszamy błąd i ponawiamy próbę, wracając do pytania, czy dane są czyste.",
+      "expected_mermaid": "flowchart TD\n A([Start]) --> B[Zbierz dane]\n B --> C{Czy dane są czyste?}\n C -->|Tak| D[Przekształć dane]\n D --> E{Czy dane są gotowe do załadowania?}\n E -->|Tak| F[Załaduj dane do hurtowni]\n F --> G{Czy ładowanie się powiodło?}\n G -->|Tak| Z([Koniec])\n G -->|Nie| H[Zgłoś błąd i ponów próbę]\n H --> C",
+      "raw_output": "flowchart TD\n    A[Zbieramy dane] --> B[Sprawdzamy, czy są czyste]\n    B -->|Tak| C[Przekształcamy je]\n    B -->|Nie| D[Zgłoszamy błąd i ponawiamy próbę]\n    D --> B\n    C --> E[Sprawdzamy, czy są gotowe do załadowania]\n    E -->|Tak| F[Ładujemy dane do hurtowni]\n    E -->|Nie| D\n    F --> G[Sprawdzamy, czy ładowanie się powiodło]\n    G -->|Tak| H[Proces się kończy]\n    G -->|Nie| D",
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "completion_tokens": 158,
+      "reasoning_tokens": null,
+      "cost_usd": null,
+      "latency_s": 26.93,
+      "code": "flowchart TD\n    A[Zbieramy dane] --> B[Sprawdzamy, czy są czyste]\n    B -->|Tak| C[Przekształcamy je]\n    B -->|Nie| D[Zgłoszamy błąd i ponawiamy próbę]\n    D --> B\n    C --> E[Sprawdzamy, czy są gotowe do załadowania]\n    E -->|Tak| F[Ładujemy dane do hurtowni]\n    E -->|Nie| D\n    F --> G[Sprawdzamy, czy ładowanie się powiodło]\n    G -->|Tak| H[Proces się kończy]\n    G -->|Nie| D",
+      "render_error": "",
+      "score": {
+        "mermaid_only": true,
+        "fenced": false,
+        "extra_text": false,
+        "renders": true,
+        "predicted_type": "flowchart",
+        "type_ok": true,
+        "parsed": true,
+        "parse_warnings": [],
+        "node": {
+          "precision": 1.0,
+          "recall": 0.8888888888888888,
+          "f1": 0.9411764705882353
+        },
+        "edge": {
+          "precision": 0.8,
+          "recall": 0.8888888888888888,
+          "f1": 0.8421052631578948
+        },
+        "shape_acc": 0.5,
+        "node_pairs": [
+          {
+            "predicted_id": "A",
+            "reference_id": "B",
+            "predicted_label": "Zbieramy dane",
+            "reference_label": "Zbierz dane",
+            "method": "embedding",
+            "similarity": 0.802,
+            "matched": true
+          },
+          {
+            "predicted_id": "B",
+            "reference_id": "C",
+            "predicted_label": "Sprawdzamy, czy są czyste",
+            "reference_label": "Czy dane są czyste?",
+            "method": "embedding",
+            "similarity": 0.7522,
+            "matched": true
+          },
+          {
+            "predicted_id": "C",
+            "reference_id": "D",
+            "predicted_label": "Przekształcamy je",
+            "reference_label": "Przekształć dane",
+            "method": "embedding",
+            "similarity": 0.7121,
+            "matched": true
+          },
+          {
+            "predicted_id": "D",
+            "reference_id": "H",
+            "predicted_label": "Zgłoszamy błąd i ponawiamy próbę",
+            "reference_label": "Zgłoś błąd i ponów próbę",
+            "method": "embedding",
+            "similarity": 0.8729,
+            "matched": true
+          },
+          {
+            "predicted_id": "E",
+            "reference_id": "E",
+            "predicted_label": "Sprawdzamy, czy są gotowe do załadowania",
+            "reference_label": "Czy dane są gotowe do załadowania?",
+            "method": "embedding",
+            "similarity": 0.8006,
+            "matched": true
+          },
+          {
+            "predicted_id": "F",
+            "reference_id": "F",
+            "predicted_label": "Ładujemy dane do hurtowni",
+            "reference_label": "Załaduj dane do hurtowni",
+            "method": "embedding",
+            "similarity": 0.9332,
+            "matched": true
+          },
+          {
+            "predicted_id": "G",
+            "reference_id": "G",
+            "predicted_label": "Sprawdzamy, czy ładowanie się powiodło",
+            "reference_label": "Czy ładowanie się powiodło?",
+            "method": "embedding",
+            "similarity": 0.8851,
+            "matched": true
+          },
+          {
+            "predicted_id": "H",
+            "reference_id": "Z",
+            "predicted_label": "Proces się kończy",
+            "reference_label": "Koniec",
+            "method": "embedding",
+            "similarity": 0.7352,
+            "matched": true
+          }
+        ],
+        "message_pairs": [],
+        "refusal_ok": null
+      }
+    }
+  ]
+}

@@ -330,12 +330,42 @@ its hash, date and git commit (`replay`), and the server of the run that asked t
 - Backends: MLX (`mlx-lm`) on Apple Silicon, PEFT/Unsloth on NVIDIA. Same data files and config for both.
 - Checkpoint selection: best `node_f1` on `val`, not lowest val loss.
 - Export: merge adapter, convert to GGUF, register in Ollama, evaluate with the same script as the base model.
+- Local install: `uv run --group export install-model` does the same export on any machine (CPU), from a Hugging
+  Face repo of the adapter or a local adapter folder, so that the evaluated model can be run in `uv run demo`
+  without Kaggle. Same `train.export` code and quantization as in `kaggle-finetune`; tested end to end on a tiny
+  random Qwen3 and on lora-2000 (2026-12-21). The Modelfile also sets `prompts/system.txt` as the default system
+  prompt, so a bare `ollama run` answers with Mermaid; a system message in the request replaces it (checked
+  2026-12-21), so `evaluate` and the demo send exactly what they sent before.
 
 ## 6. Planned experiments
 
 - E1: base model zero-shot and few-shot; large model as upper bound.
 - E2: fine-tuned model; data size 500 / 1,000 / 2,000, for Qwen3 4B and Qwen3 1.7B (results: `docs/raport_e2.md`).
-- E3: self-repair loop — on render failure the model gets the `mmdc` error and retries (max 3); compare with E2.
+- E3: agent with tools — the model chooses how to check and repair its diagram (§6.1); compare with E2.
+
+### 6.1 E3: agent with tools
+
+A repair of render errors alone cannot gain much: 4B LoRA 2000 fails to render 1 of 125 golden diagrams.
+
+- The drawing model (LoRA) drafts a diagram; a **controller** (base Qwen3 4B instruct, native tool calling) chooses
+  one tool per turn: `render`, `lint`, `compare`, `edit(instruction)`, `finish`; at most 4 calls. `compare` and
+  `edit` are answered by the **editor** (default: the controller). Prompts: `prompts/agent_*.txt`.
+- Temperature 0, seed 0. A refusal is not repaired. If the final diagram does not render, the last version that
+  did is returned.
+- Compared: E2 (the draft), `--agent fixed` (the code runs `render` and `lint`, and one `edit` if they report
+  something) and `--agent model`. The run file keeps the draft, its score and every tool call.
+- `lint` has a rule for a "Sprawdź …" step before a decision (E2 report §5.3). The habit was found by looking at
+  golden results, so results are also reported with `--no-check-step`.
+- Agent prompts are tuned on `val` only.
+- Options added after the first full run (off by default, so that it can be repeated):
+  - `--agent code`: no model; quote labels of a diagram that does not render, then drop repeated "Sprawdź …" steps
+    (not with `--no-check-step`). `--code-fixes` does the same before the tools of `fixed` or `model`.
+  - `--edit-gate`: refuse an edit that changes the diagram type, removes a node or connection the instruction does
+    not name, or adds lint problems.
+  - `--compare steps`: the editor lists the steps of the description (`prompts/agent_steps.txt`, it does not see the
+    diagram) and the code matches them to labels by embeddings; missing and extra labels only.
+- **[OPEN]** `val` is too easy to tune the agent on (LoRA node F1 0.996 there); a separate development set with
+  harder descriptions is needed.
 
 Ideas, not decided (**[OPEN]**):
 
