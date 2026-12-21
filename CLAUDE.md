@@ -8,16 +8,16 @@ Specification (data formats, metrics, training setup, open decisions): `docs/des
 changing data, evaluation or training code, and update it when a decision changes.
 
 ## Repository layout
-Package: `src/mermaiddiagramsaiagent/`. Items marked *(planned)* do not exist yet.
+Package: `src/mermaiddiagramsaiagent/`.
 - `data/README.md` – sources, licenses, attribution and how each data file was made
 - `data/raw/` – public source datasets, downloaded at pinned revisions (gitignored)
 - `data/pilot/` – 22 diagrams from the RonnieAllen `test` split for checking the pipeline; not for reported numbers:
   - `pilot_en.jsonl` – one-line prompts as descriptions, so node/edge F1 on it is meaningless
   - `pilot_en_described.jsonl` – English step-by-step descriptions
   - `pilot_pl.jsonl` – Polish labels and descriptions; the main pilot until the golden set exists
-- `data/golden/` – test set, JSONL in the `docs/design.md` §2.2 format *(planned)*
-- `data/shots/shots_pl.jsonl` – 3 few-shot examples outside the golden set (temporary, until `val` exists; §4.1)
-- `data/synthetic/` – generated training and validation data *(planned)*
+- `data/golden/` – test set, JSONL in the `docs/design.md` §2.2 format
+- `data/shots/shots_pl.jsonl` – 3 few-shot examples outside the golden set (used by every few-shot run; §4.1)
+- `data/synthetic/` – generated training and validation data
 - `prompts/system.txt` – system prompt shared by every model and stage
 - `prompts/describe.txt` – prompt for generating descriptions from diagrams (`uv run describe`)
 - `prompts/golden.txt` – prompt for translating a source diagram and describing it (`uv run build-golden`)

@@ -218,8 +218,8 @@ Not done yet: deduplication against the golden set (§2.1), a human read of a tr
 - Same system prompt for every model and stage (stored in `prompts/system.txt`).
 - `zero-shot`: system prompt + description.
 - `few-shot`: system prompt + k = 3 fixed examples taken from `val` (never golden) + description; each example is
-  a user turn (description) and an assistant turn (diagram). Until `val` exists the examples are
-  `data/shots/shots_pl.jsonl`: two flowcharts from RonnieAllen `validation` lines 7 and 9 (not used by the golden
+  a user turn (description) and an assistant turn (diagram). The examples were fixed before `val` existed, and
+  every reported few-shot run uses them: `data/shots/shots_pl.jsonl`: two flowcharts from RonnieAllen `validation` lines 7 and 9 (not used by the golden
   set; texts translated, a missing branch added to each) and one hand-written sequence diagram on a topic absent
   from golden, one per description style (`brief`, `natural`, `structured`). Description embedding similarity to
   every golden record (bge-m3) is at most 0.84, below the 0.9 dedup threshold. `evaluate` refuses examples that
@@ -341,7 +341,8 @@ its hash, date and git commit (`replay`), and the server of the run that asked t
 
 - E1: base model zero-shot and few-shot; large model as upper bound.
 - E2: fine-tuned model; data size 500 / 1,000 / 2,000, for Qwen3 4B and Qwen3 1.7B (results: `docs/raport_e2.md`).
-- E3: agent with tools — the model chooses how to check and repair its diagram (§6.1); compare with E2.
+- E3: agent with tools — the model chooses how to check and repair its diagram (§6.1); compare with E2 (results:
+  `docs/raport_e3.md`).
 
 ### 6.1 E3: agent with tools
 
@@ -356,7 +357,8 @@ A repair of render errors alone cannot gain much: 4B LoRA 2000 fails to render 1
   something) and `--agent model`. The run file keeps the draft, its score and every tool call.
 - `lint` has a rule for a "Sprawdź …" step before a decision (E2 report §5.3). The habit was found by looking at
   golden results, so results are also reported with `--no-check-step`.
-- Agent prompts are tuned on `val` only.
+- Agent prompts were not tuned: `val` is too easy for it (see the [OPEN] item below), and golden is never used
+  for tuning.
 - Options added after the first full run (off by default, so that it can be repeated):
   - `--agent code`: no model; quote labels of a diagram that does not render, then drop repeated "Sprawdź …" steps
     (not with `--no-check-step`). `--code-fixes` does the same before the tools of `fixed` or `model`.
@@ -364,6 +366,9 @@ A repair of render errors alone cannot gain much: 4B LoRA 2000 fails to render 1
     not name, or adds lint problems.
   - `--compare steps`: the editor lists the steps of the description (`prompts/agent_steps.txt`, it does not see the
     diagram) and the code matches them to labels by embeddings; missing and extra labels only.
+- Result (E3 report §8): no variant with a model in the loop clearly beats the draft. The proposed final version is
+  `--agent code --no-check-step` (labels quoted when the diagram does not render): render 1.000, node / edge F1
+  0.930 / 0.800, against 0.992, 0.922 / 0.792 for the draft.
 - **[OPEN]** `val` is too easy to tune the agent on (LoRA node F1 0.996 there); a separate development set with
   harder descriptions is needed.
 
@@ -411,3 +416,4 @@ Ideas, not decided (**[OPEN]**):
 | 2026-11-29 | New synthetic records go to their own file (`train_more2.jsonl`), drawn after `train.jsonl` | Keeps 500 ⊂ 1,000 ⊂ 2,000, so a size step adds records and does not swap them |
 | 2026-11-29 | Qwen3-1.7B fine-tuned too, with thinking off | Weakest base model in E1 (0.23 / 0.12 zero-shot on GPU), so the effect of fine-tuning is largest; evaluated exactly as its E1 baseline |
 | 2026-11-29 | No review of synthetic records by a hosted model | Team decision; the automatic filters and the round trip are the quality check |
+| 2026-12-21 | The fine-tuned 4B LoRA 2000 is published on Hugging Face (`mkan1ewski/mermaid-qwen3-4b-lora-2000`: adapter and GGUF q8_0); `uv run demo` pulls it | Anyone can run the evaluated model with one command, without Kaggle or a GPU; the GGUF is exported by the code of `kaggle-finetune` |

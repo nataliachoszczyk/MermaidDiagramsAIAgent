@@ -44,9 +44,12 @@ Temperatura 0, seed 0. Prompty: `prompts/agent_control.txt`, `agent_compare.txt`
 
 ## 3. Interfejs
 
-**Strona demo** (`uv run demo`, potem `http://127.0.0.1:8000`):
+**Strona demo** (`uv run demo`; instrukcja uruchomienia w `README.md`). Przy pierwszym starcie polecenie pobiera
+do Ollamy model po LoRA z Hugging Face (`hf.co/mkan1ewski/mermaid-qwen3-4b-lora-2000:Q8_0`) i bazowy Qwen3 4B,
+z postępem w terminalu, a potem samo otwiera stronę `http://127.0.0.1:8000`:
 
-- pole na opis procesu i wybór modelu rysującego spośród modeli na serwerze;
+- pole na opis procesu (z przykładami) i wybór modelu rysującego spośród modeli na serwerze; model po LoRA jest
+  pierwszy;
 - wybór trybu: „Bez agenta”, „Agent” (`model`) albo „Stała kolejność” (`fixed`);
 - wynik: diagram z powiększaniem i pobieraniem SVG, kod Mermaid z kopiowaniem, kroki agenta.
 
@@ -173,5 +176,10 @@ Warianty z modelem, bez reguły „Sprawdź …” (joby `cpu-*`, połówki gold
 - Agent: narzędzia i ich schematy, pętla z natywnym tool calling, tryb `fixed` jako punkt odniesienia
   (`src/mermaiddiagramsaiagent/agent/`).
 - `evaluate --agent`: szkic, ślad wywołań i podsumowanie zmian w pliku przebiegu.
-- Strona demo (`uv run demo`).
+- Strona demo (`uv run demo`), która sama pobiera brakujące modele.
 - Poprawki z §6 z testami.
+- Model po LoRA (2000) na Hugging Face: `mkan1ewski/mermaid-qwen3-4b-lora-2000`, z adapterem LoRA i gotowym
+  GGUF q8_0. GGUF powstał tym samym kodem eksportu co w E2. Repozytorium zawiera też szablon czatu bazowego
+  modelu z Ollamy i prompt systemowy z `prompts/system.txt` jako domyślny.
+- `uv run --group export install-model`: łączy adapter z wagami bazowymi i rejestruje model w lokalnej Ollamie
+  tak jak w `kaggle-finetune`, bez Kaggle i GPU.
