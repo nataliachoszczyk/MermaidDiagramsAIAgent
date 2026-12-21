@@ -22,7 +22,9 @@ Reports (in Polish): [E1](docs/raport_e1.md) (data, baselines), [E2](docs/raport
 ## Try it
 
 Install once: [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com) (keep it running) and the Mermaid
-CLI (`npm install -g @mermaid-js/mermaid-cli`, needs Node.js). Then, in the folder of this repository:
+CLI (`npm install -g @mermaid-js/mermaid-cli`, needs Node.js). The models need about 9 GB of disk and, once loaded,
+about 5 GB of RAM each: 8 GB of RAM is enough without the agent, the agent modes load the second model as well (16 GB
+advisable). Then, in the folder of this repository:
 
 ```
 uv run demo
@@ -32,9 +34,6 @@ The first start downloads the two models the page uses, about 4.3 GB each, with 
 fine-tuned model (from Hugging Face) and the base model (the agent of E3). Then the page opens in the browser
 (http://127.0.0.1:8000). Write a Polish description of a process or click an example, then "Generuj diagram".
 Later starts download nothing.
-
-If the demo stops with "mmdc cannot render" and "Could not find chrome-headless-shell", install the browser of the
-Mermaid CLI once, as in the Setup section of [CLAUDE.md](CLAUDE.md).
 
 ## More
 
